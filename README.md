@@ -1,17 +1,25 @@
 # Data-Intensive Systems Project
 
-This project contains a React/Vite frontend and an Express/TypeScript backend.
+This repository contains a React/TypeScript frontend and an Express/TypeScript backend.
+
+## Project structure
+
+- `frontend/` - React application built with Vite
+- `server/src/` - Express API and its routes, middleware, and models
+- Root `package.json` - commands for running the frontend and backend together
+
+Build output is generated in `frontend/dist/` and `server/dist/`; these folders are not source files and should not be committed.
 
 ## Prerequisites
 
-- Node.js and npm
+- Node.js `^20.19.0` or `>=22.12.0` and npm
 - MongoDB running locally
 
-The backend expects MongoDB at `mongodb://localhost:27017/ProjectDB`.
+The backend connects to a local MongoDB database. Its connection string is currently configured in `server/src/server.ts`.
 
-## Installation
+## Install dependencies
 
-From the project root, install dependencies for the root runner, frontend, and backend:
+Install the dependencies from each package directory using the lockfiles:
 
 ```powershell
 npm ci
@@ -19,42 +27,48 @@ npm ci --prefix frontend
 npm ci --prefix server
 ```
 
-The root package includes `concurrently`, which is used to start the frontend and backend together.
+This installs the root `concurrently` runner and the dependencies declared for the frontend and backend. No separate global package installation is needed.
 
-## Configuration
+## Configure the backend
 
-Backend settings can be overridden with environment variables in `server/.env`:
+The backend loads optional environment variables from `server/.env`. The `PORT` variable can be used to configure its listening port; otherwise, the default in `server/src/server.ts` is used. Keep local environment files private and do not commit them.
 
-- `PORT` - backend port (defaults to `1234`)
-- `NODE_ENV` - environment mode, such as `development` or `production`
+## Run the application
 
-Do not commit `server/.env`. The MongoDB connection is currently configured directly in `server/src/server.ts`.
-
-## Run the application concurrently
-
-Make sure MongoDB is running, then start both applications from the project root:
+Start MongoDB, then from the repository root run:
 
 ```powershell
 npm run dev
 ```
 
-This runs the following two npm scripts concurrently:
+This starts the backend and Vite frontend concurrently. Vite prints the frontend URL in the terminal. Press `Ctrl+C` to stop both processes.
 
-- `npm run server` - starts the Express backend with `tsx watch`
-- `npm run frontend` - starts the Vite frontend
-
-The backend uses port `1234` by default. Vite prints the frontend URL in the terminal, normally `http://localhost:5173`. Press `Ctrl+C` to stop both processes.
-
-## Run applications individually
-
-Backend only:
+To run either application by itself:
 
 ```powershell
 npm run server
+npm run frontend
 ```
 
-Frontend only:
+## Build and checks
+
+Run these commands from the repository root:
 
 ```powershell
-npm run frontend
+npm run build --prefix frontend
+npm run lint --prefix frontend
+npm run typecheck --prefix server
+npm run build --prefix server
+```
+
+After building the backend, it can be started with:
+
+```powershell
+npm start --prefix server
+```
+
+To preview the production frontend build locally:
+
+```powershell
+npm run preview --prefix frontend
 ```

@@ -1,11 +1,21 @@
-import './App.tsx'
+import { Suspense } from 'react'
+import { BrowserRouter, Route, Routes } from "react-router-dom"
 
+// Container imports
+import FrontPageContainer from './containers/FrontPageContainer'
 
 function App() {
   return (
-      <div className="App">
-        <h1>DIS_Project_Part2</h1>
-      </div>
+       <Suspense fallback="loading...">
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element= {
+                <FrontPageContainer />
+              }>
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </Suspense>
   )
 }
 
