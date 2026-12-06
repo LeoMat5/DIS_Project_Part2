@@ -1,7 +1,6 @@
 import express, { Express, Request, Response } from "express"
-// import router from "./src/routes/index"
-// import userRouter from "./src/routes/user"
-// import morgan from "morgan"
+import router from "./routes/index"
+import morgan from "morgan"
 import path from "path"
 import mongoose, { Connection } from "mongoose"
 import cors, {CorsOptions} from 'cors'
@@ -22,14 +21,13 @@ database.on("error", console.error.bind(console, "MongoDB connection error"))
 // Middleware
 app.use(express.json())
 app.use(express.urlencoded({extended: false}))
-// app.use(morgan("dev"))
+app.use(morgan("dev"))
 app.use(express.static(path.join(__dirname, "../client/build")))
 checkDevProd()
 
 // Routes
-// app.use("/api/", router)
-// app.use("/api/user", userRouter)
-// app.use("/uploads", express.static("uploads"))
+app.use("/api/", router)
+
 
 // Listeners
 app.listen(port, () => {
