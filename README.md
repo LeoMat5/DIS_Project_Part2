@@ -19,9 +19,9 @@ The backend connects to a local MongoDB database. Its connection string is curre
 
 ## Install dependencies
 
-Install the dependencies from each package directory using the lockfiles:
+The project has three npm packages: the root runner, the frontend, and the backend. Install each package's locked dependencies from the repository root:
 
-```powershell
+```sh
 npm ci
 npm ci --prefix frontend
 npm ci --prefix server
@@ -29,46 +29,60 @@ npm ci --prefix server
 
 This installs the root `concurrently` runner and the dependencies declared for the frontend and backend. No separate global package installation is needed.
 
-## Configure the backend
+## Frontend
 
-The backend loads optional environment variables from `server/.env`. The `PORT` variable can be used to configure its listening port; otherwise, the default in `server/src/server.ts` is used. Keep local environment files private and do not commit them.
+The frontend is built with React, TypeScript, and Vite. Its development server supports hot module replacement, and ESLint is configured for linting.
 
-## Run the application
+Run the frontend by itself from the repository root:
 
-Start MongoDB, then from the repository root run:
-
-```powershell
-npm run dev
-```
-
-This starts the backend and Vite frontend concurrently. Vite prints the frontend URL in the terminal. Press `Ctrl+C` to stop both processes.
-
-To run either application by itself:
-
-```powershell
-npm run server
+```sh
 npm run frontend
 ```
 
-## Build and checks
+Build and lint the frontend:
 
-Run these commands from the repository root:
-
-```powershell
+```sh
 npm run build --prefix frontend
 npm run lint --prefix frontend
+```
+
+Preview a production build locally:
+
+```sh
+npm run preview --prefix frontend
+```
+
+## Backend
+
+The backend is an Express API written in TypeScript. It uses Mongoose to connect to MongoDB.
+
+The backend loads optional environment variables from `server/.env`. The `PORT` variable can be used to configure its listening port; otherwise, the default in `server/src/server.ts` is used. Keep local environment files private and do not commit them.
+
+Run the backend by itself from the repository root:
+
+```sh
+npm run server
+```
+
+Type-check and build the backend:
+
+```sh
 npm run typecheck --prefix server
 npm run build --prefix server
 ```
 
-After building the backend, it can be started with:
+After building, start the backend with:
 
-```powershell
+```sh
 npm start --prefix server
 ```
 
-To preview the production frontend build locally:
+## Run both applications
 
-```powershell
-npm run preview --prefix frontend
+Start MongoDB, then from the repository root run:
+
+```sh
+npm run dev
 ```
+
+This starts the backend and Vite frontend concurrently. Vite prints the frontend URL in the terminal. Press `Ctrl+C` to stop both processes.
