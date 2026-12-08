@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1924.37" height="1140.97" viewBox="0 0 1924.37 1140.97" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="image-box">
+<rect id="Image" x="1.84676" y="19.8758" width="1922.53" height="1121.1" fill="#C4C4C4"/>
+<path id="Sahdow" d="M1322.54 0H0V1140.97H1322.54V0Z" fill="url(#paint0_linear_0_10)"/>
+<path id="Shadow" d="M1322.54 0H0V1140.97H1322.54V0Z" fill="url(#paint1_linear_0_10)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_10" x1="0.000417204" y1="419.06" x2="1322.54" y2="419.06" gradientUnits="userSpaceOnUse">
+<stop stop-color="#3D3D3D"/>
+<stop offset="1" stop-color="#3D3D3D" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_10" x1="0.000417204" y1="419.06" x2="1322.54" y2="419.06" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0A0930"/>
+<stop offset="1" stop-color="#0A0930" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
