@@ -1,9 +1,11 @@
 // import React from 'react'
+import { useNavigate } from "react-router-dom"
 
-const HospitalStaffContainer = () => {
+export default function HospitalStaffContainer() {  
+  const navigate = useNavigate()
+
   return (
-    <div>HospitalStaffContainer</div>
+    // Tähän tulee komponentteja tuosta components kansiosta.
+    <div>StaffContainer</div>
   )
 }
-
-export default HospitalStaffContainer

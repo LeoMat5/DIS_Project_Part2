@@ -1,21 +1,18 @@
 // import React from 'react'
 import heroArt from "../assets/51495.svg";
-// import clinicianIcon from "../assets/bbb9b.svg";
-// import patientIcon from "../assets/5ae78.svg";
-// import Brand from "../components/Brand";
-// import type { Screen } from "../types";
-
-// type FrontPageContainerProps = {
-//   navigate: (screen: Screen) => void;
-// };
+import clinicianIcon from "../assets/bbb9b.svg";
+import patientIcon from "../assets/5ae78.svg";
+import Brand from "../components/Brand";
+import { useNavigate } from "react-router-dom"
 
 
-const FrontPageContainer = () => {
-  
+export default function FrontPageContainer() {
+    const navigate = useNavigate()
+
     return (
     <main className="landing">
       <header className="landing__nav">
-        {/* <button className="brand-button" onClick={() => navigate("home")} aria-label="TETIKanta home">
+        <button className="brand-button" onClick={() => navigate("/home")} aria-label="TETIKanta home">
           <Brand />
         </button>
         <nav aria-label="Main navigation">
@@ -23,10 +20,10 @@ const FrontPageContainer = () => {
           <a href="#services">Services</a>
           <a href="#publishing">Publishing</a>
           <a href="#api">API</a>
-          <button className="nav-login" onClick={() => navigate("login")}>
+          <button className="nav-login" onClick={() => navigate("/login")}>
             Login
           </button>
-        </nav> */}
+        </nav>
       </header>
 
       <section className="hero" id="about">
@@ -42,19 +39,17 @@ const FrontPageContainer = () => {
             <br className="desktop-only" /> own healthcare records.
           </p>
           <div className="hero__actions">
-            {/* <button className="hero-button hero-button--light" onClick={() => navigate("clinician")}>
+            <button className="hero-button hero-button--light" onClick={() => navigate("/clinician")}>
               <img src={clinicianIcon} alt="" />
               <span>For medical personnel</span>
             </button>
-            <button className="hero-button hero-button--outline" onClick={() => navigate("patient")}>
+            <button className="hero-button hero-button--outline" onClick={() => navigate("/customer")}>
               <img src={patientIcon} alt="" />
               <span>For patients</span>
-            </button> */}
+            </button>
           </div>
         </div>
       </section>
     </main>
   );
 }
-
-export default FrontPageContainer

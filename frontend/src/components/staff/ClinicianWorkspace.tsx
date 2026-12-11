@@ -1,8 +1,8 @@
 import { useState } from "react";
-import Sidebar from "./Sidebar";
-import PatientOverview from "./PatientOverview";
+import Sidebar from "../Sidebar";
+import PatientOverview from "../customer/PatientOverview";
 
-export default function ClinicianWorkspace({ navigate }: { navigate: (screen: Screen) => void }) {
+export default function ClinicianWorkspace({ navigate }: { navigate: (screen: "home") => void }) {
   const [active, setActive] = useState("Overview");
   return (
     <main className="workspace">

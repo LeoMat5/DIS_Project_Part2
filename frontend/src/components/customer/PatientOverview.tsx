@@ -1,6 +1,6 @@
 import { useMemo } from "react";
-import MunicipalitySelect from "./MunicipalitySelect";
-import SearchField from "./SearchField";
+import MunicipalitySelect from "../MunicipalitySelect";
+import SearchField from "../SearchField";
 
 ////////////////////////// Placeholderit / Testaukseen / Poistetaan lopuksi ////////////////////////////
 

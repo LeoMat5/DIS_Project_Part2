@@ -1,4 +1,4 @@
-import addRecordIcon from "./assets/a53db.svg";
+import addRecordIcon from "../assets/a53db.svg";
 
 export default function DataSection({
   title,

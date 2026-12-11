@@ -9,7 +9,7 @@ export default function Sidebar({
   mode: "patient" | "clinician";
   active: string;
   setActive: (value: string) => void;
-  navigate: (screen: Screen) => void;
+  navigate: (screen: "home") => void;
 }) {
   const items =
     mode === "patient"
@@ -18,9 +18,9 @@ export default function Sidebar({
 
   return (
     <aside className="sidebar">
-      {/* <button className="brand-button" onClick={() => navigate("home")}>
+      <button className="brand-button" onClick={() => navigate("home")}>
         <Brand compact />
-      </button> */}
+      </button>
       <nav aria-label={`${mode} navigation`}>
         {items.map((item) => (
           <button

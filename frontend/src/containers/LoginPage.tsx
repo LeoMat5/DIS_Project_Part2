@@ -1,18 +1,20 @@
 import { useState } from "react";
-// import Brand from "../components/Brand";
-import bankChevron from "./assets/1b97e.svg";
+import Brand from "../components/Brand";
+import bankChevron from "../assets/1b97e.svg";
 import loginPanelShape from "../assets/59745.svg";
+import { useNavigate } from "react-router-dom"
 
-export default function Login({ navigate }: { navigate: (screen: Screen) => void }) {
+export default function Login() {
+  const navigate = useNavigate()
   const [bank, setBank] = useState("");
   const [open, setOpen] = useState(true);
 
   return (
     <main className="login-page">
       <section className="login-brand">
-        {/* <button className="brand-button" onClick={() => navigate("home")}>
+        <button className="brand-button" onClick={() => navigate("/home")}>
           <Brand />
-        </button> */}
+        </button>
       </section>
       <section className="login-panel">
         <img className="login-panel__shape" src={loginPanelShape} alt="" />
@@ -20,7 +22,7 @@ export default function Login({ navigate }: { navigate: (screen: Screen) => void
           className="login-form"
           onSubmit={(event) => {
             event.preventDefault();
-            // navigate(bank === "Äs-pankki" ? "clinician" : "patient");
+            navigate(bank === "Äs-pankki" ? "clinician" : "patient");
           }}
         >
           <h1>Sign-in</h1>
