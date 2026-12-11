@@ -1,8 +1,9 @@
 import express, { Express, Request, Response } from "express"
-import indexRouter from "./routes/index"
 import adminRouter from "./routes/admin"
 import staffRouter from "./routes/staff"
 import customerRouter from "./routes/customer"
+import { authenticate_token } from "./middleware/validators/authenticate"
+import { authorize } from "./middleware/validators/authorize"
 import morgan from "morgan"
 import path from "path"
 import mongoose, { Connection } from "mongoose"
@@ -28,11 +29,24 @@ app.use(morgan("dev"))
 app.use(express.static(path.join(__dirname, "../client/build")))
 checkDevProd()
 
-// Routes
-app.use("/api/index", indexRouter)
-app.use("/api/staff", staffRouter)
-app.use("/api/admin", adminRouter)
-app.use("/api/customer", customerRouter)
+// Protected routes
+app.use("/api/admin",
+    authenticate_token,
+    // authorize("admin"),
+    adminRouter
+)
+
+app.use("/api/customer",
+    authenticate_token,
+    // authorize("customer"),
+    customerRouter
+)
+
+app.use("/api/staff",
+    authenticate_token,
+    // authorize("staff"),
+    staffRouter
+)
 
 // Listeners
 app.listen(port, () => {

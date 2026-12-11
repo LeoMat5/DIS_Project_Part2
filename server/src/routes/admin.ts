@@ -1,5 +1,6 @@
+// Muokatkaa oman tarpeen mukaan
 import { Request, Response, Router } from "express"
-// import { DataFile, IDataFile } from "../Mongo/models/DataFile"
+import { Admin, IAdmin} from "../models/admin"
 
 const adminRouter: Router = Router()
 
