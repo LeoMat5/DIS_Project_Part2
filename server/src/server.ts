@@ -1,5 +1,8 @@
 import express, { Express, Request, Response } from "express"
-import router from "./routes/index"
+import indexRouter from "./routes/index"
+import adminRouter from "./routes/admin"
+import staffRouter from "./routes/staff"
+import customerRouter from "./routes/customer"
 import morgan from "morgan"
 import path from "path"
 import mongoose, { Connection } from "mongoose"
@@ -26,8 +29,10 @@ app.use(express.static(path.join(__dirname, "../client/build")))
 checkDevProd()
 
 // Routes
-app.use("/api/", router)
-
+app.use("/api/index", indexRouter)
+app.use("/api/staff", staffRouter)
+app.use("/api/admin", adminRouter)
+app.use("/api/customer", customerRouter)
 
 // Listeners
 app.listen(port, () => {
