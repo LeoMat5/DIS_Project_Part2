@@ -8,6 +8,7 @@ import AdminPageContainer from "./containers/AdminPage.tsx"
 import StaffPageContainer from "./containers/StaffPage.tsx"
 import CustomerPageContainer from "./containers/CustomerPage.tsx"
 
+// Pathing system to navigate the frontend pages.
 function App() {
   return (
        <Suspense fallback="loading...">

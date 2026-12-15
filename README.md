@@ -86,3 +86,15 @@ npm run dev
 ```
 
 This starts the backend and Vite frontend concurrently. Vite prints the frontend URL in the terminal. Press `Ctrl+C` to stop both processes.
+
+## Prototyping hardcoded account and password for Medical staff
+Work account: staff
+Password: pass
+
+## Prototyping hardcoded account and password for Admin
+Work account: admin
+Password: apass
+
+## Prototyping hardcoded account and password for Admin
+Bank Number: 123
+Password: 321

@@ -1,4 +1,5 @@
 import express, { Express, Request, Response } from "express"
+import loginRouter from "./routes/login"
 import adminRouter from "./routes/admin"
 import staffRouter from "./routes/staff"
 import customerRouter from "./routes/customer"
@@ -28,6 +29,9 @@ app.use(express.urlencoded({extended: false}))
 app.use(morgan("dev"))
 app.use(express.static(path.join(__dirname, "../client/build")))
 checkDevProd()
+
+// Login Route
+app.use("/api/", loginRouter)
 
 // Protected routes
 app.use("/api/admin",
