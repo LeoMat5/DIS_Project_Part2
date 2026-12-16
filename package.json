@@ -12,6 +12,9 @@
     "db:ekarjala1": "mongod --port 27019 --dbpath ./mongodb/ekarjala1 --replSet ekarjalaRS",
     "db:ekarjala2": "mongod --port 27020 --dbpath ./mongodb/ekarjala2 --replSet ekarjalaRS",
     "db:ekarjala3": "mongod --port 27021 --dbpath ./mongodb/ekarjala3 --replSet ekarjalaRS",
+    "db:setup": "node -e \"['login','hus','ekarjala1','ekarjala2','ekarjala3'].forEach(dir => require('fs').mkdirSync('./mongodb/' + dir, { recursive: true }))\"",
+    "predb:start": "npm run db:setup",
+
     "db:start": "concurrently \"npm:db:login\" \"npm:db:hus\" \"npm:db:ekarjala1\" \"npm:db:ekarjala2\" \"npm:db:ekarjala3\"",
     "dev": "concurrently \"npm:server\" \"npm:frontend\" \"npm:db:start\""
   },

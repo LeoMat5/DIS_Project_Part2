@@ -70,7 +70,13 @@ The MongoDB instances must be running first. To start the databases independentl
 npm run db:start
 ```
 
-Keep that terminal open, then start the backend in another terminal with `npm run server`. To run the frontend separately as well, use `npm run frontend` in a third terminal.
+Before starting, `npm run db:start` automatically creates the required `mongodb/` data directories using its `predb:start` lifecycle script. You do not need to create these directories manually. If you want to set them up in advance, run:
+
+```sh
+npm run db:setup
+```
+
+Keep the database terminal open, then start the backend in another terminal with `npm run server`. To run the frontend separately as well, use `npm run frontend` in a third terminal.
 
 Type-check and build the backend:
 
