@@ -1,6 +1,6 @@
 import { Request, Response, Router } from "express"
 import bcrypt from "bcrypt"
-import { getOrCreateAdmin, getOrCreateStaff, getOrCreateCustomer } from "../middleware/utility/DummyCredentials";
+import { getOrCreateAdmin, getOrCreateStaff, getOrCreateCustomer } from "../middleware/utility/dummyCredentials";
 
 const loginRouter: Router = Router()
 
