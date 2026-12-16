@@ -1,41 +1,32 @@
-// Muokatkaa oman tarpeen mukaan
-import { Request, Response, Router } from "express"
-import { Customer, ICustomer} from "../models/customer"
-import jwt, { JwtPayload } from 'jsonwebtoken'
-import { authenticate_token } from "../middleware/validators/authenticate";
+import { CustomRequest } from "../middleware/validators/authenticate"
+import { Customer } from "../models/customer"
 
-// for user  validation
-interface CustomRequest extends Request {
-	user?: JwtPayload;
-}
+import { Response, Router } from "express"
 
 const customerRouter: Router = Router()
 
-// Gets all the files the user owns or can edit
-// User has to be logged in
-customerRouter.post("/api/customer/:id", authenticate_token, async (req: CustomRequest, res: Response) => {
+customerRouter.get("/", async (req: CustomRequest, res: Response) => {
 	try {
 		if (!req.user) {
-			return res.status(403).json({ message: "Token not found." })
+			return res.status(401).json({ message: "Token not found." })
 		}
 
-		const userID = req.user._id
-
-		// file.userID is unique
-		const File_list: ICustomer[] = await Customer.find({
-			$or: [
-				{ userID }
-			]
-		})
-
-		if (File_list.length === 0) {
-			return res.status(200).json({ msg: "Files not found" })
+		if (req.user.role !== "customer") {
+			return res.status(403).json({ message: "Customer access required." })
 		}
 
-		return res.json(File_list)
+		const customer = await Customer.findById(req.user.userId)
+			.select("_id, fullName, address, dateOfBirth, medicalHistory, prescriptions")
 
-	} catch (error: any) {
-		return res.json({ message: "Internal server error" })
+		if (!customer) {
+			return res.status(404).json({ message: "Customer not found." })
+		}
+
+		return res.json({ customer })
+
+	} catch (error) {
+		console.error("Error fetching customer profile:", error)
+		return res.status(500).json({ message: "Internal server error." })
 	}
 })
 

@@ -6,6 +6,7 @@ interface ICustomer extends Document {
     fullName: string
     address: string
     dateOfBirth: Date
+    dateOfBirth?: Date
     password: string
     accessRole: string
     serviceHistory: [String]
