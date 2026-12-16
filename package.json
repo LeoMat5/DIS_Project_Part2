@@ -7,7 +7,13 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "server": "npm run dev --prefix server",
     "frontend": "npm run dev --prefix frontend",
-    "dev": "concurrently \"npm run server\" \"npm run frontend\""
+    "db:login": "mongod --port 27017 --dbpath ./mongodb/login",
+    "db:hus": "mongod --port 27018 --dbpath ./mongodb/hus",
+    "db:ekarjala1": "mongod --port 27019 --dbpath ./mongodb/ekarjala1 --replSet ekarjalaRS",
+    "db:ekarjala2": "mongod --port 27020 --dbpath ./mongodb/ekarjala2 --replSet ekarjalaRS",
+    "db:ekarjala3": "mongod --port 27021 --dbpath ./mongodb/ekarjala3 --replSet ekarjalaRS",
+    "db:start": "concurrently \"npm:db:login\" \"npm:db:hus\" \"npm:db:ekarjala1\" \"npm:db:ekarjala2\" \"npm:db:ekarjala3\"",
+    "dev": "concurrently \"npm:server\" \"npm:frontend\" \"npm:db:start\""
   },
   "keywords": [],
   "author": "",

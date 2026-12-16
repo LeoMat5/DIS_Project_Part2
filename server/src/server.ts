@@ -16,12 +16,21 @@ dotenv.config()
 const app: Express = express()
 const port: number = parseInt(process.env.PORT as string) || 1234
 
-// Database
-const mongoDB: string = "mongodb://localhost:27017/ProjectDB"
-mongoose.connect(mongoDB)
+// Database connection
+const mongoDatabase: string = "mongodb://localhost:27017/mongoDB"
+mongoose.connect(mongoDatabase)
 mongoose.Promise = Promise
 const database: Connection = mongoose.connection
-database.on("error", console.error.bind(console, "MongoDB connection error"))
+database.on("error", console.error.bind(console, "database connection error"))
+
+// Individual Databases
+const loginDatabase = mongoose.createConnection("mongodb://localhost:27017/LoginDB")
+const husDatabase = mongoose.createConnection("mongodb://localhost:27018/husDB")
+
+// https://www.mongodb.com/docs/manual/replication/
+// "Replica sets provide redundancy and high availability"
+// Database set
+const eKarjalaDatabase = mongoose.createConnection("mongodb://localhost:27019,localhost:27020,localhost:27021/EKarjalaDB?replicaSet=ekarjalaRS")
 
 // Middleware
 app.use(express.json())
