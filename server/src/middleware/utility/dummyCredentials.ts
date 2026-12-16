@@ -48,6 +48,7 @@ export const getOrCreateCustomer = async () => {
     }
 
     return await Customer.create({
+        userID: "123",
         fullName: "Test Customer",
         address: "Yliopistonkatu 34, 53850 Lappeenranta",
         // dateOfBirth: "06.06.2021",
