@@ -13,9 +13,9 @@ Build output is generated in `frontend/dist/` and `server/dist/`; these folders 
 ## Prerequisites
 
 - Node.js `^20.19.0` or `>=22.12.0` and npm
-- MongoDB running locally
+- MongoDB installed locally, with `mongod` available on `PATH`
 
-The backend connects to a local MongoDB database. Its connection string is currently configured in `server/src/server.ts`.
+The backend connects to local MongoDB instances on ports `27017`–`27021`. The connection strings are configured in `server/src/server.ts`.
 
 ## Install dependencies
 
@@ -64,6 +64,20 @@ Run the backend by itself from the repository root:
 npm run server
 ```
 
+The MongoDB instances must be running first. To start the databases independently, open a terminal at the repository root and run:
+
+```sh
+npm run db:start
+```
+
+Before starting, `npm run db:start` automatically creates the required `mongodb/` data directories using its `predb:start` lifecycle script. You do not need to create these directories manually. If you want to set them up in advance, run:
+
+```sh
+npm run db:setup
+```
+
+Keep the database terminal open, then start the backend in another terminal with `npm run server`. To run the frontend separately as well, use `npm run frontend` in a third terminal.
+
 Type-check and build the backend:
 
 ```sh
@@ -79,13 +93,13 @@ npm start --prefix server
 
 ## Run both applications
 
-Start MongoDB, then from the repository root run:
+To start the databases, backend, and frontend together from the repository root, run:
 
 ```sh
 npm run dev
 ```
 
-This starts the backend and Vite frontend concurrently. Vite prints the frontend URL in the terminal. Press `Ctrl+C` to stop both processes.
+This starts the MongoDB instances, backend, and Vite frontend concurrently. Do not also run `npm run db:start` when using this command. Vite prints the frontend URL in the terminal. Press `Ctrl+C` to stop all processes.
 
 ## Prototyping hardcoded account and password for Medical staff
 Work account: staff

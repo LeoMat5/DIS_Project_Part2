@@ -97,8 +97,8 @@ export default function Login() {
             setLoginError(successful ? "" : "Login failed. Check your username and password.")
           }}
         >
-          <h5>Check hardcoded credentials from README rows 90-100. Admin uses Staff login with its own credentials</h5>
-          <h1>{step === "role" ? "Sign-in" : step === "staff-login" ? "Medical personnel" : "Patient sign-in"}</h1>
+          <h5>Check hardcoded credentials from end of README. Admin uses Staff login with its own credentials</h5>
+          <h1>{step === "role" ? "Sign-in" : step === "staff-login" ? "Staff sign-in" : "Patient sign-in"}</h1>
 
           {step === "role" && (
             <div style={{ display: "grid", gap: "16px" }}>
