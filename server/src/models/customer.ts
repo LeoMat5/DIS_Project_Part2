@@ -5,11 +5,9 @@ interface ICustomer extends Document {
     userID: string
     fullName: string
     address: string
-    dateOfBirth: Date
     dateOfBirth?: Date
     password: string
     accessRole: string
-    serviceHistory: [String]
     medicalHistory: [String]
     prescriptions: [String]
 }
@@ -18,6 +16,7 @@ let customerSchema = new Schema({
     userID: { type: String, required: true, unique: true },
     fullName: {type: String, required: true},
     address: {type: String, required: true},
+    dateOfBirth: {type: Date, required: false},
     password: {type: String, required: true},
     accessRole: {type: String, enum: ["customer"], default: "customer", required: true, immutable: true},
     medicalHistory: { type: [String], required: false, default: [] },
