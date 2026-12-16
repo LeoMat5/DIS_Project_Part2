@@ -4,7 +4,7 @@ import adminRouter from "./routes/admin"
 import staffRouter from "./routes/staff"
 import customerRouter from "./routes/customer"
 import { authenticate_token } from "./middleware/validators/authenticate"
-import { authorize } from "./middleware/validators/authorize"
+import { authorize_role } from "./middleware/validators/authorize"
 import morgan from "morgan"
 import path from "path"
 import mongoose, { Connection } from "mongoose"
@@ -45,19 +45,19 @@ app.use("/api/", loginRouter)
 // Protected routes
 app.use("/api/admin",
     authenticate_token,
-    // authorize("admin"),
+    authorize_role("admin"),
     adminRouter
 )
 
 app.use("/api/customer",
     authenticate_token,
-    // authorize("customer"),
+    // authorize_role("customer"),
     customerRouter
 )
 
 app.use("/api/staff",
     authenticate_token,
-    // authorize("staff"),
+    // authorize_role("staff"),
     staffRouter
 )
 
@@ -79,4 +79,11 @@ function checkDevProd() {
             res.sendFile(path.resolve("../..", "client", "build", "index.html"))
         })
     }
+}
+
+// Exports
+export const databases = {
+    login: loginDatabase,
+    hus: husDatabase,
+    ekarjala: eKarjalaDatabase
 }

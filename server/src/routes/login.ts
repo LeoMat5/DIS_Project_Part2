@@ -1,6 +1,8 @@
 import { Request, Response, Router } from "express"
 import bcrypt from "bcrypt"
-import { getOrCreateAdmin, getOrCreateStaff, getOrCreateCustomer } from "../middleware/utility/dummyCredentials";
+import { getOrCreateAdmin, getOrCreateStaff, getOrCreateCustomer } from "../middleware/utility/dummyCredentials"
+import { JWT_SECRET } from "../middleware/validators/authenticate"
+import jwt from "jsonwebtoken"
 
 const loginRouter: Router = Router()
 
@@ -46,10 +48,23 @@ loginRouter.post("/login", async (req: Request, res: Response) => {
             });
         }
 
+        const token = jwt.sign(
+            {
+                userId: existingUser._id.toString(),
+                role: existingUser.accessRole
+            },
+            JWT_SECRET,
+            {
+                expiresIn: "1h",
+                algorithm: "HS256"
+            }
+        )
+
         return res.status(200).json({
             success: true,
             userId: existingUser._id,
-            role: existingUser.accessRole
+            role: existingUser.accessRole,
+            token: token
         });
 
     } catch (error) {
