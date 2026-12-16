@@ -10,10 +10,13 @@ interface ICustomer extends Document {
 }
 
 let customerSchema = new Schema({
-    fullName: {type: String, required: true, unique: true},
-    address: {type: String, required: true , unique: true},
+    fullName: {type: String, required: true},
+    address: {type: String, required: true},
     password: {type: String, required: true},
-    accessRole: {type: String, enum: ["customer"], default: "customer", required: true, immutable: true}
+    accessRole: {type: String, enum: ["customer"], default: "customer", required: true, immutable: true},
+    serviceHistory: { type: [String], required: false, default: [] },
+    medicalHistory: { type: [String], required: false, default: [] },
+    presciptions: { type: [String], required: false, default: [] }
 })                                                
 
 
