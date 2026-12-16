@@ -1,7 +1,7 @@
 // Muokatkaa oman tarpeen mukaan
 import mongoose, {Document, Schema} from "mongoose"
 
-interface IServices extends Document {
+interface IMedicalRecord extends Document {
 	serviceName: string
 	municipality: string
 	location: string
@@ -14,8 +14,8 @@ let serviceSchema = new Schema({
 })                                                
 
 
-const Services: mongoose.Model<IServices> = mongoose.model<IServices>(
-	"Services", serviceSchema)
+const MedicalRecord: mongoose.Model<IMedicalRecord> = mongoose.model<IMedicalRecord>(
+	"MedicalRecord", serviceSchema)
 
-export { Services }
-export type { IServices }
+export { MedicalRecord }
+export type { IMedicalRecord }
