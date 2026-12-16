@@ -30,6 +30,47 @@ export default function AdminPageContainer() {
   //     return results;
   //   }
 
+  // const patientDatabases = [
+  //   databases.hus,
+  //   databases.ekarjala
+  // ]
+
+  // const patientStatistics = await Promise.all(
+  //     patientDatabases.map(async connection => {
+  //         if (!connection.db) {
+  //             throw new Error("Database unavailable")
+  //         }
+
+  //         const totalPatients = await connection.db
+  //             .collection("patients")
+  //             .countDocuments()
+
+  //         return {
+  //             database: connection.name,
+  //             totalPatients
+  //         }
+  //     })
+  // )
+
+  // const statistics = await connection.db
+  //   .collection("patients")
+  //   .aggregate([
+  //       {
+  //           $group: {
+  //               _id: "$municipality",
+  //               totalPatients: { $sum: 1 }
+  //           }
+  //       },
+  //       {
+  //           $project: {
+  //               _id: 0,
+  //               municipality: "$_id",
+  //               totalPatients: 1
+  //           }
+  //       }
+  //   ])
+  //   .toArray()
+
   return (
     <main className="workspace">
       <aside className="sidebar">
