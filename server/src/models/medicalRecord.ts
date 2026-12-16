@@ -2,20 +2,24 @@
 import mongoose, {Document, Schema} from "mongoose"
 
 interface IMedicalRecord extends Document {
-	serviceName: string
-	municipality: string
-	location: string
+	Date: string
+	Record: string
+	RecordedBy: string
+	Municipality: string
+	details: string
 }
 
-let serviceSchema = new Schema({
-	serviceName: {type: String, required: true},
-	municipality: {type: String, required: true},
-	location: {type: String, required: true},
+let MedicalRecordSchema = new Schema({
+	Date: {type: String, required: true},
+	Record: {type: String, required: true},
+	RecordedBy: {type: String, required: true},
+	Municipality: {type: String, required: true},
+	details: {type: String, required: false}
 })                                                
 
 
 const MedicalRecord: mongoose.Model<IMedicalRecord> = mongoose.model<IMedicalRecord>(
-	"MedicalRecord", serviceSchema)
+	"MedicalRecord", MedicalRecordSchema)
 
 export { MedicalRecord }
 export type { IMedicalRecord }
