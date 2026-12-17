@@ -48,11 +48,12 @@ export const getOrCreateCustomer = async () => {
     }
 
     return await Customer.create({
-        userID: 123,
-        fullName: "Test Customer",
+        userID: 2,
+        fullName: "Matti Mattila",
         address: "Yliopistonkatu 34, 53850 Lappeenranta",
-        // dateOfBirth: "06.06.2021",
-        password: await bcrypt.hash("321", 12),
+        dateOfBirth: "14.3.1995",
+        bankNumber: await bcrypt.hash("67128", 12),
+        password: await bcrypt.hash("9273", 12),
         accessRole: "customer"
     });
 };
