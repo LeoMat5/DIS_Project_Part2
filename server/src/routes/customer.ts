@@ -1,5 +1,7 @@
 import { CustomRequest } from "../middleware/validators/authenticate"
 import { Customer } from "../models/customer"
+import { MedicalRecord } from "../models/medicalRecord"
+import { Prescription } from "../models/prescription"
 
 import { Response, Router } from "express"
 
@@ -11,17 +13,12 @@ customerRouter.get("/", async (req: CustomRequest, res: Response) => {
 			return res.status(401).json({ message: "Token not found." })
 		}
 
-		if (req.user.role !== "customer") {
-			return res.status(403).json({ message: "Customer access required." })
-		}
-
 		const customer = await Customer.findById(req.user.userId)
-			.select("_id, fullName, address, dateOfBirth, medicalHistory, prescriptions")
+			.select("_id, fullName, address, dateOfBirth")
 
 		if (!customer) {
 			return res.status(404).json({ message: "Customer not found." })
 		}
-
 		return res.json({ customer })
 
 	} catch (error) {
@@ -30,5 +27,48 @@ customerRouter.get("/", async (req: CustomRequest, res: Response) => {
 	}
 })
 
+customerRouter.get("/prescriptions", async (req: CustomRequest, res: Response) => {
+	try {
+		if (!req.user) {
+			return res.status(401).json({ message: "Token not found." })
+		}
+
+		const customer = await Customer.findById(req.user.userId).select("_id")
+		if (!customer) {
+			return res.status(404).json({ message: "Customer not found." })
+		}
+
+		const prescriptions = await Prescription.find({
+			customerId: customer._id
+		}).select("Date Medicine RecordedBy Municipality details")
+
+		return res.json({ prescriptions })
+	} catch (error) {
+		console.error("Error fetching customer prescriptions:", error)
+		return res.status(500).json({ message: "Internal server error." })
+	}
+})
+
+customerRouter.get("/medicalHistory", async (req: CustomRequest, res: Response) => {
+	try {
+		if (!req.user) {
+			return res.status(401).json({ message: "Token not found." })
+		}
+
+		const customer = await Customer.findById(req.user.userId).select("_id")
+		if (!customer) {
+			return res.status(404).json({ message: "Customer not found." })
+		}
+
+		const medicalHistory = await MedicalRecord.find({
+			customerId: customer._id
+		}).select("Date Record RecordedBy Municipality details")
+
+		return res.json({ medicalHistory })
+	} catch (error) {
+		console.error("Error fetching customer medical history:", error)
+		return res.status(500).json({ message: "Internal server error." })
+	}
+})
 
 export default customerRouter

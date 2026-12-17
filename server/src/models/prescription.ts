@@ -2,19 +2,21 @@
 import mongoose, {Document, Schema} from "mongoose"
 
 interface IPrescription extends Document {
+	CustomerID: mongoose.Types.ObjectId
 	Date: string
 	Medicine: string
 	RecordedBy: string
 	Municipality: string
-	details: string
+	Details: string
 }
 
 let serviceSchema = new Schema({
+	CustomerID: { type: Schema.Types.ObjectId, required: true },
 	Date: {type: String, required: true},
 	Medicine: {type: String, required: true},
 	RecordedBy: {type: String, required: true},
 	Municipality: {type: String, required: true},
-	details: {type: String, required: false}
+	Details: {type: String, required: false}
 })                                                
 
 

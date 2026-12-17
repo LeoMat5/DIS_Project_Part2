@@ -2,6 +2,7 @@
 import mongoose, {Document, Schema} from "mongoose"
 
 interface IMedicalRecord extends Document {
+	CustomerID: mongoose.Types.ObjectId
 	Date: string
 	Record: string
 	RecordedBy: string
@@ -10,6 +11,7 @@ interface IMedicalRecord extends Document {
 }
 
 let MedicalRecordSchema = new Schema({
+	CustomerID: {type: Schema.Types.ObjectId, required: true},
 	Date: {type: String, required: true},
 	Record: {type: String, required: true},
 	RecordedBy: {type: String, required: true},
