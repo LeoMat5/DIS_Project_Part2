@@ -371,6 +371,21 @@
   font-size: 28px;
   letter-spacing: -0.7px;
 }
+.care-area-select {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 600 16px/1.4 "Inter:Semi Bold", Arial, sans-serif;
+}
+.care-area-select select {
+  height: 36px;
+  border: 1px solid #e2e7ee;
+  border-radius: 7px;
+  padding: 6px 10px;
+  background: white;
+  color: inherit;
+  font: 400 16px/1 "Inter:Regular", Arial, sans-serif;
+}
 .municipality {
   display: flex;
   align-items: center;

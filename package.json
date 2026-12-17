@@ -7,6 +7,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "server": "npm run dev --prefix server",
     "frontend": "npm run dev --prefix frontend",
+    "db:seed": "node server/scripts/seed.cjs",
     "db:login": "mongod --port 27017 --dbpath ./mongodb/login",
     "db:hus": "mongod --port 27018 --dbpath ./mongodb/hus",
     "db:ekarjala1": "mongod --port 27019 --dbpath ./mongodb/ekarjala1 --replSet ekarjalaRS",

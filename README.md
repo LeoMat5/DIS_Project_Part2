@@ -76,6 +76,24 @@ Before starting, `npm run db:start` automatically creates the required `mongodb/
 npm run db:setup
 ```
 
+### Seed MongoDB from CSV files
+
+With the MongoDB instances running, seed the databases from the CSV files in `data/`:
+
+```sh
+npm run db:seed
+```
+
+The seed script reads `customers.csv`, `eKarjalaMedicalRecords.csv`, `husMedicalRecords.csv`, and `prescriptions.csv`. It writes customers to `loginDB`, and regional medical records and prescriptions to `eKarjalaDB` and `husDB`. The `ekarjalaRS` replica set must be initialized and available before seeding.
+
+To validate the CSV files and preview eligible and skipped record counts without writing to MongoDB, run:
+
+```sh
+npm run db:seed -- --check
+```
+
+Seeding is additive: records with existing matching IDs are skipped, not updated or deleted. Prescription rows are assigned to a region based on the medical-record CSVs; rows with an unknown customer or ambiguous/no matching region are reported as skipped and remain unchanged in the source CSVs.
+
 Keep the database terminal open, then start the backend in another terminal with `npm run server`. To run the frontend separately as well, use `npm run frontend` in a third terminal.
 
 Type-check and build the backend:
@@ -101,6 +119,9 @@ npm run dev
 
 This starts the MongoDB instances, backend, and Vite frontend concurrently. Do not also run `npm run db:start` when using this command. Vite prints the frontend URL in the terminal. Press `Ctrl+C` to stop all processes.
 
+## Newest and valid credentials
+Can be found from either data file (server) or from server/middleware/utility/dummyCredentials.ts
+
 ## Prototyping hardcoded account and password for Medical staff
 Work account: staff
 Password: pass
@@ -109,6 +130,6 @@ Password: pass
 Work account: admin
 Password: apass
 
-## Prototyping hardcoded account and password for Admin
-Bank Number: 123
-Password: 321
+## Prototyping hardcoded account and password for Customer
+Bank Number: 67128
+Password: 9273

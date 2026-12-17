@@ -4,6 +4,7 @@ import bankChevron from "../assets/1b97e.svg";
 import { useNavigate } from "react-router-dom";
 
 type LoginStep = "role" | "patient-bank" | "staff-login" | "patient-login";
+type LoginRole = "admin" | "staff" | "customer";
 
 const credentialInputStyle = {
   boxSizing: "border-box" as const,
@@ -21,7 +22,9 @@ export default function Login() {
   const [step, setStep] = useState<LoginStep>("role")
   const [bank, setBank] = useState("")
   const [open, setOpen] = useState(false)
+  const [role, setRole] = useState<LoginRole>("staff")
   const [username, setUsername] = useState("")
+  const [bankNumber, setBankNumber] = useState("")
   const [password, setPassword] = useState("")
   const [loginError, setLoginError] = useState("")
 
@@ -33,7 +36,9 @@ export default function Login() {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
+                role,
                 username,
+                bankNumber: role === "customer" ? bankNumber : "",
                 password
             })
         })
@@ -44,16 +49,20 @@ export default function Login() {
 
         const responseObject = await response.json()
 
-        // If the login was a success, return true so we know if we swap to login requiring page
         localStorage.setItem("token", responseObject.token)
 
-        // Then navigate to the correct page.
-        if (username == "admin") {
-          navigate("/admin")
-        } else if (username == "staff") {
-          navigate("/staff")
-        } else if (username == "123") {
-          navigate("/customer")
+        switch (responseObject.role) {
+          case "admin":
+            navigate("/admin")
+            break
+          case "staff":
+            navigate("/staff")
+            break
+          case "customer":
+            navigate("/customer")
+            break
+          default:
+            throw new Error("Invalid role in login response")
         }
         return(true)
 
@@ -102,7 +111,11 @@ export default function Login() {
 
           {step === "role" && (
             <div style={{ display: "grid", gap: "16px" }}>
-              <button className="login-submit" type="button" onClick={() => setStep("staff-login")}>
+              <button className="login-submit" type="button" onClick={() => {
+                setRole("staff")
+                setUsername("")
+                setStep("staff-login")
+              }}>
                 For staff
               </button>
               <button
@@ -111,6 +124,8 @@ export default function Login() {
                 onClick={() => {
                   setStep("patient-bank");
                   setOpen(true);
+                  setRole("customer")
+                  setBankNumber("")
                 }}
               >
                 For patients
@@ -172,6 +187,7 @@ export default function Login() {
                 placeholder="Work account"
                 onChange={(e) => {
                   setUsername(e.target.value)
+                  setRole(e.target.value === "admin" ? "admin" : "staff")
                   setLoginError("")
                 }}
                 required
@@ -204,7 +220,7 @@ export default function Login() {
                 autoComplete="username"
                 placeholder="Bank number"
                 onChange={(e) => {
-                  setUsername(e.target.value)
+                  setBankNumber(e.target.value)
                   setLoginError("")
                 }}
                 required

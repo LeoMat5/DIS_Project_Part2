@@ -9,9 +9,9 @@ const loginRouter: Router = Router()
 // Login 
 loginRouter.post("/login", async (req: Request, res: Response) => {
     try {
-        const { username, password } = req.body;
+        const { role, username, bankNumber, password } = req.body;
 
-        if (typeof username !== "string" || typeof password !== "string") {
+        if (typeof role !== "string" || typeof password !== "string") {
             return res.status(400).json({
                 message: "Invalid credentials"
             });
@@ -19,21 +19,29 @@ loginRouter.post("/login", async (req: Request, res: Response) => {
 
         let existingUser;
 
-        // Role print
-        console.log(username)
-
-        // Because of the same login for all three roles, switch case handles the "pathing".
-        switch (username) {
+        switch (role) {
             case "admin":
+                if (username !== "admin") {
+                    return res.status(401).json({ message: "Login failed" });
+                }
                 existingUser = await getOrCreateAdmin();
                 break;
 
             case "staff":
+                if (username !== "staff") {
+                    return res.status(401).json({ message: "Login failed" });
+                }
                 existingUser = await getOrCreateStaff();
                 break;
 
-            case "123":
-                existingUser = await getOrCreateCustomer();
+            case "customer":
+                if (typeof bankNumber !== "string" || !/^\d{5}$/.test(bankNumber)) {
+                    return res.status(400).json({ message: "Invalid credentials" });
+                }
+                existingUser = await getOrCreateCustomer(bankNumber);
+                if (!existingUser) {
+                    return res.status(401).json({ message: "Login failed" });
+                }
                 break;
 
             default:

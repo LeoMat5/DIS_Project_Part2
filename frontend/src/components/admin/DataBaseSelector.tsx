@@ -1,27 +1,48 @@
 import { useMemo, useState } from 'react';
 import {
   Box,
-  Card,
-  CardContent,
   FormControl,
   InputLabel,
   MenuItem,
   Paper,
   Select,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
   TextField,
   Typography,
 } from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material/Select';
 import DictionaryDataGrid from './DictionaryDataGrid';
 
+export interface DistributionCount {
+  municipality?: string;
+  careArea?: string;
+  count: number;
+}
+
 export interface DatabaseRecord {
-  id: string;
+  name: string;
   careArea: string;
-  databaseNumber: number;
-  totalRecords: number;
-  duplicateRecords: number;
-  replicatedRecords: number;
-  dataMb: number;
+  connectionStatus: 'available' | 'unavailable';
+  collectionCount: number | null;
+  documentCount: number | null;
+  medicalRecordCount: number | null;
+  uniqueCustomerCount: number | null;
+  registeredCustomerCount: number | null;
+  dataSizeBytes: number | null;
+  storageSizeBytes: number | null;
+  indexSizeBytes: number | null;
+  responseTimeMs: number | null;
+  municipalityDistribution: DistributionCount[] | null;
+  careAreaDistribution: DistributionCount[] | null;
+  userCountByRole: Array<{ role: string; count: number | null }> | null;
+  mostRecentDocumentModification: string | null;
+  unavailableMetrics: string[];
+  notApplicableMetrics: string[];
 }
 
 interface DataBaseSelectorProps {
@@ -29,74 +50,68 @@ interface DataBaseSelectorProps {
 }
 
 export default function DataBaseSelector({ records }: DataBaseSelectorProps) {
+  const [database, setDatabase] = useState('all');
   const [careArea, setCareArea] = useState('all');
   const [search, setSearch] = useState('');
   const careAreas = useMemo(
-    () => [...new Set(records.map((record) => record.careArea))].sort(),
+    () => [...new Set(records.flatMap((record) => (
+      record.careAreaDistribution?.map((area) => area.careArea ?? 'Unknown') ?? []
+    )))].sort(),
+    [records],
+  );
+  const databases = useMemo(
+    () => [...new Set(records.map((record) => record.name))],
     [records],
   );
 
   const filteredRows = useMemo(() => {
     const query = search.trim().toLowerCase();
-    return records.filter((record) => (
-      (careArea === 'all' || record.careArea === careArea)
-      && (!query || record.careArea.toLowerCase().includes(query))
-    ));
-  }, [careArea, records, search]);
+    return records.filter((record) => {
+      const matchesDatabase = database === 'all' || record.name === database;
+      const matchesCareArea = careArea === 'all'
+        || (record.careAreaDistribution ?? []).some((area) => area.careArea === careArea);
+      const matchesSearch = !query
+        || record.name.toLowerCase().includes(query)
+        || record.careArea.toLowerCase().includes(query);
+      return matchesDatabase && matchesCareArea && matchesSearch;
+    });
+  }, [careArea, database, records, search]);
 
-  const totals = useMemo(() => {
-    const totalRecords = filteredRows.reduce((sum, record) => sum + record.totalRecords, 0);
-    const duplicateRecords = filteredRows.reduce((sum, record) => sum + record.duplicateRecords, 0);
-    const dataMb = filteredRows.reduce((sum, record) => sum + record.dataMb, 0);
-
-    // In the all-databases view, count each shared record once rather than once per database.
-    const replicatedRecordsByArea = new Map<string, number>();
+  const municipalityRows = useMemo(() => {
+    const counts = new Map<string, number>();
     for (const record of filteredRows) {
-      replicatedRecordsByArea.set(
-        record.careArea,
-        Math.max(replicatedRecordsByArea.get(record.careArea) ?? 0, record.replicatedRecords),
-      );
+      for (const municipality of record.municipalityDistribution ?? []) {
+        const name = municipality.municipality ?? 'Unknown';
+        counts.set(name, (counts.get(name) ?? 0) + municipality.count);
+      }
     }
+    return [...counts.entries()]
+      .filter(([name]) => !search.trim() || name.toLowerCase().includes(search.trim().toLowerCase()))
+      .sort((a, b) => a[0].localeCompare(b[0]));
+  }, [filteredRows, search]);
 
-    return {
-      totalRecords,
-      duplicateRecords,
-      duplicatePercentage: totalRecords ? (duplicateRecords / totalRecords) * 100 : 0,
-      dataMb,
-      replicatedRecords: [...replicatedRecordsByArea.values()].reduce((sum, count) => sum + count, 0),
-    };
+  const careAreaRows = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const record of filteredRows) {
+      for (const area of record.careAreaDistribution ?? []) {
+        const name = area.careArea ?? 'Unknown';
+        counts.set(name, (counts.get(name) ?? 0) + area.count);
+      }
+    }
+    return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   }, [filteredRows]);
+
+  function handleDatabaseChange(event: SelectChangeEvent) {
+    setDatabase(event.target.value);
+  }
 
   function handleCareAreaChange(event: SelectChangeEvent) {
     setCareArea(event.target.value);
   }
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-      <Box
-        sx={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
-          gap: 2,
-        }}
-      >
-        {[
-          ['Total records', totals.totalRecords.toLocaleString()],
-          ['Duplicate records', totals.duplicateRecords.toLocaleString()],
-          ['Duplicate percentage', `${totals.duplicatePercentage.toFixed(1)}%`],
-          ['Replicated records', totals.replicatedRecords.toLocaleString()],
-          ['Data size', `${totals.dataMb.toFixed(1)} MB`],
-        ].map(([label, value]) => (
-          <Card key={label} variant="outlined">
-            <CardContent>
-              <Typography color="text.secondary" variant="body2">{label}</Typography>
-              <Typography variant="h5" sx={{ mt: 0.5, fontWeight: 700 }}>{value}</Typography>
-            </CardContent>
-          </Card>
-        ))}
-      </Box>
-
-      <Paper variant="outlined" sx={{ p: 2 }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0, width: '100%' }}>
+      <Paper variant="outlined" sx={{ p: 2, minWidth: 0, width: '100%', boxSizing: 'border-box' }}>
         <Box
           sx={{
             display: 'flex',
@@ -106,29 +121,70 @@ export default function DataBaseSelector({ records }: DataBaseSelectorProps) {
             mb: 2,
           }}
         >
-          <FormControl size="small" sx={{ minWidth: 220 }}>
-            <InputLabel id="care-area-selection-label">Care Area</InputLabel>
+          <FormControl size="small" sx={{ minWidth: 200, flex: { xs: '1 1 100%', sm: '0 1 200px' } }}>
+            <InputLabel id="database-selection-label">Logical database</InputLabel>
+            <Select
+              labelId="database-selection-label"
+              value={database}
+              label="Logical database"
+              onChange={handleDatabaseChange}
+            >
+              <MenuItem value="all">All databases</MenuItem>
+              {databases.map((name) => <MenuItem key={name} value={name}>{name}</MenuItem>)}
+            </Select>
+          </FormControl>
+          <FormControl size="small" sx={{ minWidth: 200, flex: { xs: '1 1 100%', sm: '0 1 200px' } }}>
+            <InputLabel id="care-area-selection-label">Care area</InputLabel>
             <Select
               labelId="care-area-selection-label"
               value={careArea}
-              label="Care Area"
+              label="Care area"
               onChange={handleCareAreaChange}
             >
-              <MenuItem value="all">All Databases</MenuItem>
-              {careAreas.map((area) => (
-                <MenuItem key={area} value={area}>{area}</MenuItem>
-              ))}
+              <MenuItem value="all">All care areas</MenuItem>
+              {careAreas.map((area) => <MenuItem key={area} value={area}>{area}</MenuItem>)}
             </Select>
           </FormControl>
           <TextField
             size="small"
-            label="Search care areas"
+            label="Search databases or municipalities"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            sx={{ flex: 1, minWidth: 220 }}
+            sx={{ flex: '1 1 220px', minWidth: { xs: '100%', sm: 220 } }}
           />
         </Box>
+        <Typography variant="h6" sx={{ mb: 1, fontWeight: 700 }}>Database overview</Typography>
         <DictionaryDataGrid rows={filteredRows} />
+      </Paper>
+
+      <Paper variant="outlined" sx={{ p: 2, minWidth: 0, width: '100%', boxSizing: 'border-box' }}>
+        <Typography variant="h6" sx={{ mb: 1, fontWeight: 700 }}>Medical record distribution</Typography>
+        {careAreaRows.length === 0 && municipalityRows.length === 0 ? (
+          <Typography color="text.secondary">No regional distribution data is available for this filter.</Typography>
+        ) : (
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' }, gap: 2, minWidth: 0 }}>
+            <TableContainer sx={{ width: '100%', minWidth: 0, overflowX: 'auto' }}>
+              <Table size="small" aria-label="Medical record distribution by care area" sx={{ width: '100%', minWidth: 0, tableLayout: 'fixed' }}>
+                <TableHead><TableRow><TableCell>Care area</TableCell><TableCell align="right" sx={{ width: 88 }}>Records</TableCell></TableRow></TableHead>
+                <TableBody>
+                  {careAreaRows.map(([area, count]) => (
+                    <TableRow key={area}><TableCell>{area}</TableCell><TableCell align="right" sx={{ width: 88 }}>{count.toLocaleString()}</TableCell></TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
+            <TableContainer sx={{ maxHeight: 320, width: '100%', minWidth: 0, overflowX: 'auto' }}>
+              <Table size="small" stickyHeader aria-label="Medical record distribution by municipality" sx={{ width: '100%', minWidth: 0, tableLayout: 'fixed' }}>
+                <TableHead><TableRow><TableCell>Municipality</TableCell><TableCell align="right" sx={{ width: 88 }}>Records</TableCell></TableRow></TableHead>
+                <TableBody>
+                  {municipalityRows.map(([municipality, count]) => (
+                    <TableRow key={municipality}><TableCell>{municipality}</TableCell><TableCell align="right" sx={{ width: 88 }}>{count.toLocaleString()}</TableCell></TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          </Box>
+        )}
       </Paper>
     </Box>
   );

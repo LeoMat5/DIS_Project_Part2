@@ -14,7 +14,8 @@ export const getOrCreateAdmin = async () => {
     }
 
     return await Admin.create({
-        fullName: "Test Admin",
+        fullName: "Admin Adminson, the mighty Admin",
+        username: "admin",
         password: await bcrypt.hash("apass", 12),
         accessRole: "admin"
     });
@@ -22,7 +23,7 @@ export const getOrCreateAdmin = async () => {
 
 export const getOrCreateStaff = async () => {
     const existingStaff = await Staff.findOne({
-        username: "staff"
+        username: "Dr. Matti Mattila"
     });
 
     if (existingStaff) {
@@ -30,29 +31,35 @@ export const getOrCreateStaff = async () => {
     }
 
     return await Staff.create({
-        fullName: "Test Doctor",
+        fullName: "Dr. Matti Mattila",
         role: "doctor",
         accessRole: "staff",
-        speciality: "Eye surgery",
+        speciality: "Super Doctor (Can do anything, for money)",
         password: await bcrypt.hash("pass", 12)
     });
 };
 
-export const getOrCreateCustomer = async () => {
+export const getOrCreateCustomer = async (bankNumber: string) => {
     const existingCustomer = await Customer.findOne({
-        fullName: "Test Customer"
+        bankNumber
     });
 
     if (existingCustomer) {
         return existingCustomer;
     }
 
+    if (bankNumber !== "67128") {
+        return null;
+    }
+
+    const lastCustomer = await Customer.findOne().sort({ userID: -1 }).select("userID");
+
     return await Customer.create({
-        userID: 2,
-        fullName: "Matti Mattila",
-        address: "Yliopistonkatu 34, 53850 Lappeenranta",
-        dateOfBirth: "14.3.1995",
-        bankNumber: await bcrypt.hash("67128", 12),
+        userID: (lastCustomer?.userID ?? 0) + 1,
+        fullName: "Matti Virtanen",
+        address: "Keskuskatu 12, 54100 Lappeenranta",
+        dateOfBirth: new Date("1995-03-14T00:00:00.000Z"),
+        bankNumber,
         password: await bcrypt.hash("9273", 12),
         accessRole: "customer"
     });

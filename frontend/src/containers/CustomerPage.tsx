@@ -6,21 +6,6 @@ import Sidebar from "../components/Sidebar";
 import DataSection from "../components/DataSection";
 import MunicipalitySelect from "../components/MunicipalitySelect";
 
-////////////////////////// Placeholderit / Testaukseen / Poistetaan lopuksi ////////////////////////////
-const medicalRecords = [
-  ["1.2.2024", "Cholesterol test", "Dr. Matti Matiila", "Lappeenranta", "standard"],
-  ["1.2.2024", "Sight test", "Dr. Matti Mattila", "Lappeenranta", "standard"],
-  ["24.12.2015", "Knee surgery", "Dr. Pertti Perttilä", "Tuusula", "report"],
-];
-
-const prescriptions = [
-  ["2.4.2024", "Panadol 500 mg - 10 tablets", "Dr. Matti Matiila", "Lappeenranta", "standard"],
-  ["8.9.2024", "Burana 400 mg - 12 tablets", "Dr. Matti Mattila", "Lappeenranta", "standard"],
-  ["24.10.2026", "Strepsils 1,2 mg/ 0,6 mg - 24 tablets", "Dr. Markku Markkula", "Tuusula", "report"],
-];
-
-///////////////////////////////////////////////////////////////////////////////////////////////////////
-
 type CustomerProfile = {
   fullName: string;
   address: string;
@@ -31,6 +16,7 @@ type MedicalRecord = {
   Record: string;
   RecordedBy: string;
   Municipality: string;
+  Details?: string;
   details?: string;
 };
 
@@ -42,9 +28,12 @@ type Prescription = {
   details?: string;
 };
 
+type CareArea = "hus" | "eKarjala";
+
 export default function CustomerPageContainer() {
   const navigate = useNavigate();
   const [active, setActive] = useState("Patients");
+  const [careArea, setCareArea] = useState<CareArea>("eKarjala");
   const [customer, setCustomer] = useState<CustomerProfile | null>(null);
   const [medicalRecords, setMedicalRecords] = useState<string[][]>([]);
   const [prescriptions, setPrescriptions] = useState<string[][]>([]);
@@ -64,7 +53,7 @@ export default function CustomerPageContainer() {
 
     Promise.all([
       request<{ customer: CustomerProfile }>("/api/customer/"),
-      request<{ medicalHistory: MedicalRecord[] }>("/api/customer/medicalHistory"),
+      request<{ medicalHistory: MedicalRecord[] }>(`/api/customer/medicalHistory?careArea=${careArea}`),
       request<{ prescriptions: Prescription[] }>("/api/customer/prescriptions"),
     ])
       .then(([profileData, medicalHistoryData, prescriptionsData]) => {
@@ -75,7 +64,7 @@ export default function CustomerPageContainer() {
             record.Record,
             record.RecordedBy,
             record.Municipality,
-            record.details ?? "standard",
+            record.Details ?? "standard",
           ]),
         );
         setPrescriptions(
@@ -91,7 +80,7 @@ export default function CustomerPageContainer() {
       .catch((error: unknown) => {
         console.error("Failed to load customer page:", error);
       });
-  }, []);
+  }, [careArea]);
 
   return (
     <main className="workspace">
@@ -99,6 +88,20 @@ export default function CustomerPageContainer() {
       <div className="workspace__content">
         <header className="workspace__title">
           <h1>Patient workspace</h1>
+          <label className="care-area-select">
+            <span>Healthcare region</span>
+            <select
+              value={careArea}
+              onChange={(event) => {
+                if (event.target.value === "hus" || event.target.value === "eKarjala") {
+                  setCareArea(event.target.value);
+                }
+              }}
+            >
+              <option value="hus">HUS</option>
+              <option value="eKarjala">Etelä-Karjala</option>
+            </select>
+          </label>
           <MunicipalitySelect />
         </header>
         <section className="profile-strip">
