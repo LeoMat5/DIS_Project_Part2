@@ -1,0 +1,101 @@
+CustomerID;Date;Medicine;RecordedBy;Municipality;details
+123;2.4.2024;Panadol 500 mg - 10 tablets;Dr. Matti Matiila;Lappeenranta;standard
+123;8.9.2024;Burana 400 mg - 12 tablets;Dr. Matti Mattila;Lappeenranta;standard
+123;24.10.2026;Strepsils 1,2 mg/0,6 mg - 24 tablets;Dr. Markku Markkula;Tuusula;report
+123;12.1.2024;Panadol 500 mg - 20 tablets;Dr. Anna Korhonen;Helsinki;standard
+5;19.2.2024;Burana 400 mg - 20 tablets;Dr. Liisa Virtanen;Tampere;standard
+6;5.3.2024;Cetirizin 10 mg - 30 tablets;Dr. Pekka Laine;Turku;report
+7;17.3.2024;Loratadin 10 mg - 10 tablets;Dr. Sari Nieminen;Espoo;standard
+8;29.4.2024;Panadol 500 mg - 30 tablets;Dr. Jari Heikkinen;Oulu;standard
+9;14.5.2024;Burana 400 mg - 15 tablets;Dr. Maria Lehtinen;Vantaa;report
+10;22.5.2024;Strepsils 1,2 mg/0,6 mg - 24 tablets;Dr. Matti Matiila;Lappeenranta;standard
+11;3.6.2024;Nasal spray 0,5 mg/ml - 1 bottle;Dr. Antti Salonen;Lahti;standard
+12;18.6.2024;Panadol 500 mg - 10 tablets;Dr. Elina Rantanen;Jyväskylä;report
+13;2.7.2024;Burana 400 mg - 12 tablets;Dr. Mika Kallio;Kuopio;standard
+14;16.7.2024;Cetirizin 10 mg - 20 tablets;Dr. Laura Mäkinen;Pori;standard
+15;28.7.2024;Loratadin 10 mg - 30 tablets;Dr. Timo Hämäläinen;Kotka;report
+16;9.8.2024;Panadol 500 mg - 20 tablets;Dr. Hanna Koskinen;Hämeenlinna;standard
+17;21.8.2024;Burana 400 mg - 10 tablets;Dr. Olli Jokinen;Rovaniemi;standard
+18;4.9.2024;Strepsils 1,2 mg/0,6 mg - 36 tablets;Dr. Kaisa Aalto;Joensuu;report
+19;15.9.2024;Cetirizin 10 mg - 10 tablets;Dr. Matti Mattila;Lappeenranta;standard
+20;27.9.2024;Panadol 500 mg - 30 tablets;Dr. Markku Markkula;Tuusula;standard
+21;6.10.2024;Burana 400 mg - 20 tablets;Dr. Anna Korhonen;Helsinki;report
+22;18.10.2024;Loratadin 10 mg - 20 tablets;Dr. Liisa Virtanen;Tampere;standard
+23;30.10.2024;Nasal spray 0,5 mg/ml - 1 bottle;Dr. Pekka Laine;Turku;standard
+24;11.11.2024;Panadol 500 mg - 10 tablets;Dr. Sari Nieminen;Espoo;report
+25;23.11.2024;Burana 400 mg - 15 tablets;Dr. Jari Heikkinen;Oulu;standard
+26;5.12.2024;Cetirizin 10 mg - 30 tablets;Dr. Maria Lehtinen;Vantaa;standard
+27;17.12.2024;Strepsils 1,2 mg/0,6 mg - 24 tablets;Dr. Antti Salonen;Lahti;report
+28;8.1.2025;Panadol 500 mg - 20 tablets;Dr. Elina Rantanen;Jyväskylä;standard
+29;20.1.2025;Burana 400 mg - 12 tablets;Dr. Mika Kallio;Kuopio;standard
+30;1.2.2025;Loratadin 10 mg - 10 tablets;Dr. Laura Mäkinen;Pori;report
+31;13.2.2025;Cetirizin 10 mg - 20 tablets;Dr. Timo Hämäläinen;Kotka;standard
+32;25.2.2025;Panadol 500 mg - 30 tablets;Dr. Hanna Koskinen;Hämeenlinna;standard
+33;9.3.2025;Burana 400 mg - 20 tablets;Dr. Olli Jokinen;Rovaniemi;report
+34;21.3.2025;Strepsils 1,2 mg/0,6 mg - 36 tablets;Dr. Kaisa Aalto;Joensuu;standard
+35;2.4.2025;Nasal spray 0,5 mg/ml - 1 bottle;Dr. Matti Matiila;Lappeenranta;standard
+36;14.4.2025;Panadol 500 mg - 10 tablets;Dr. Markku Markkula;Tuusula;report
+37;26.4.2025;Burana 400 mg - 10 tablets;Dr. Anna Korhonen;Helsinki;standard
+38;8.5.2025;Cetirizin 10 mg - 30 tablets;Dr. Liisa Virtanen;Tampere;standard
+39;20.5.2025;Loratadin 10 mg - 20 tablets;Dr. Pekka Laine;Turku;report
+40;1.6.2025;Panadol 500 mg - 20 tablets;Dr. Sari Nieminen;Espoo;standard
+41;13.6.2025;Burana 400 mg - 15 tablets;Dr. Jari Heikkinen;Oulu;standard
+42;25.6.2025;Strepsils 1,2 mg/0,6 mg - 24 tablets;Dr. Maria Lehtinen;Vantaa;report
+43;7.7.2025;Cetirizin 10 mg - 10 tablets;Dr. Antti Salonen;Lahti;standard
+44;19.7.2025;Panadol 500 mg - 30 tablets;Dr. Elina Rantanen;Jyväskylä;standard
+45;31.7.2025;Burana 400 mg - 20 tablets;Dr. Mika Kallio;Kuopio;report
+46;12.8.2025;Loratadin 10 mg - 30 tablets;Dr. Laura Mäkinen;Pori;standard
+47;24.8.2025;Nasal spray 0,5 mg/ml - 1 bottle;Dr. Timo Hämäläinen;Kotka;standard
+48;5.9.2025;Panadol 500 mg - 10 tablets;Dr. Hanna Koskinen;Hämeenlinna;report
+49;17.9.2025;Burana 400 mg - 12 tablets;Dr. Olli Jokinen;Rovaniemi;standard
+50;29.9.2025;Cetirizin 10 mg - 20 tablets;Dr. Kaisa Aalto;Joensuu;standard
+51;11.10.2025;Strepsils 1,2 mg/0,6 mg - 36 tablets;Dr. Matti Mattila;Lappeenranta;report
+52;23.10.2025;Panadol 500 mg - 20 tablets;Dr. Markku Markkula;Tuusula;standard
+53;4.11.2025;Burana 400 mg - 10 tablets;Dr. Anna Korhonen;Helsinki;standard
+54;16.11.2025;Loratadin 10 mg - 10 tablets;Dr. Liisa Virtanen;Tampere;report
+55;28.11.2025;Cetirizin 10 mg - 30 tablets;Dr. Pekka Laine;Turku;standard
+56;10.12.2025;Panadol 500 mg - 30 tablets;Dr. Sari Nieminen;Espoo;standard
+57;22.12.2025;Burana 400 mg - 15 tablets;Dr. Jari Heikkinen;Oulu;report
+58;3.1.2026;Nasal spray 0,5 mg/ml - 1 bottle;Dr. Maria Lehtinen;Vantaa;standard
+59;15.1.2026;Strepsils 1,2 mg/0,6 mg - 24 tablets;Dr. Antti Salonen;Lahti;standard
+60;27.1.2026;Panadol 500 mg - 10 tablets;Dr. Elina Rantanen;Jyväskylä;report
+61;8.2.2026;Burana 400 mg - 20 tablets;Dr. Mika Kallio;Kuopio;standard
+62;20.2.2026;Cetirizin 10 mg - 20 tablets;Dr. Laura Mäkinen;Pori;standard
+63;4.3.2026;Loratadin 10 mg - 30 tablets;Dr. Timo Hämäläinen;Kotka;report
+64;16.3.2026;Panadol 500 mg - 20 tablets;Dr. Hanna Koskinen;Hämeenlinna;standard
+65;28.3.2026;Burana 400 mg - 12 tablets;Dr. Olli Jokinen;Rovaniemi;standard
+66;9.4.2026;Strepsils 1,2 mg/0,6 mg - 36 tablets;Dr. Kaisa Aalto;Joensuu;report
+67;21.4.2026;Nasal spray 0,5 mg/ml - 1 bottle;Dr. Matti Matiila;Lappeenranta;standard
+68;3.5.2026;Panadol 500 mg - 30 tablets;Dr. Markku Markkula;Tuusula;standard
+69;15.5.2026;Burana 400 mg - 10 tablets;Dr. Anna Korhonen;Helsinki;report
+70;27.5.2026;Cetirizin 10 mg - 10 tablets;Dr. Liisa Virtanen;Tampere;standard
+71;8.6.2026;Loratadin 10 mg - 20 tablets;Dr. Pekka Laine;Turku;standard
+72;20.6.2026;Panadol 500 mg - 10 tablets;Dr. Sari Nieminen;Espoo;report
+73;2.7.2026;Burana 400 mg - 15 tablets;Dr. Jari Heikkinen;Oulu;standard
+74;14.7.2026;Strepsils 1,2 mg/0,6 mg - 24 tablets;Dr. Maria Lehtinen;Vantaa;standard
+75;26.7.2026;Cetirizin 10 mg - 30 tablets;Dr. Antti Salonen;Lahti;report
+76;7.8.2026;Panadol 500 mg - 20 tablets;Dr. Elina Rantanen;Jyväskylä;standard
+77;19.8.2026;Burana 400 mg - 20 tablets;Dr. Mika Kallio;Kuopio;standard
+78;31.8.2026;Loratadin 10 mg - 10 tablets;Dr. Laura Mäkinen;Pori;report
+79;12.9.2026;Nasal spray 0,5 mg/ml - 1 bottle;Dr. Timo Hämäläinen;Kotka;standard
+80;24.9.2026;Panadol 500 mg - 30 tablets;Dr. Hanna Koskinen;Hämeenlinna;standard
+81;6.10.2026;Burana 400 mg - 12 tablets;Dr. Olli Jokinen;Rovaniemi;report
+82;18.10.2026;Cetirizin 10 mg - 20 tablets;Dr. Kaisa Aalto;Joensuu;standard
+83;24.10.2026;Strepsils 1,2 mg/0,6 mg - 24 tablets;Dr. Markku Markkula;Tuusula;report
+84;30.10.2026;Panadol 500 mg - 10 tablets;Dr. Matti Matiila;Lappeenranta;standard
+85;5.11.2026;Burana 400 mg - 20 tablets;Dr. Anna Korhonen;Helsinki;standard
+86;11.11.2026;Loratadin 10 mg - 30 tablets;Dr. Liisa Virtanen;Tampere;report
+87;17.11.2026;Cetirizin 10 mg - 10 tablets;Dr. Pekka Laine;Turku;standard
+88;23.11.2026;Panadol 500 mg - 20 tablets;Dr. Sari Nieminen;Espoo;standard
+89;29.11.2026;Burana 400 mg - 15 tablets;Dr. Jari Heikkinen;Oulu;report
+90;5.12.2026;Nasal spray 0,5 mg/ml - 1 bottle;Dr. Maria Lehtinen;Vantaa;standard
+91;7.12.2026;Strepsils 1,2 mg/0,6 mg - 36 tablets;Dr. Antti Salonen;Lahti;standard
+92;9.12.2026;Panadol 500 mg - 30 tablets;Dr. Elina Rantanen;Jyväskylä;report
+93;11.12.2026;Burana 400 mg - 10 tablets;Dr. Mika Kallio;Kuopio;standard
+94;12.12.2026;Cetirizin 10 mg - 30 tablets;Dr. Laura Mäkinen;Pori;standard
+95;13.12.2026;Loratadin 10 mg - 20 tablets;Dr. Timo Hämäläinen;Kotka;report
+96;14.12.2026;Panadol 500 mg - 10 tablets;Dr. Hanna Koskinen;Hämeenlinna;standard
+97;15.12.2026;Burana 400 mg - 12 tablets;Dr. Olli Jokinen;Rovaniemi;standard
+98;16.12.2026;Strepsils 1,2 mg/0,6 mg - 24 tablets;Dr. Kaisa Aalto;Joensuu;report
+99;17.12.2026;Cetirizin 10 mg - 20 tablets;Dr. Matti Mattila;Lappeenranta;standard
+100;17.12.2026;Panadol 500 mg - 20 tablets;Dr. Markku Markkula;Tuusula;standard
