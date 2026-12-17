@@ -1,101 +1,101 @@
-CustomerID;Date;Record;RecordedBy;Municipality;Details
-123;1.2.2024;Cholesterol test;Dr. Matti Mattila;Lappeenranta;standard
-123;1.2.2024;Sight test;Dr. Matti Mattila;Lappeenranta;standard
-123;24.12.2015;Knee surgery;Dr. Pertti Perttilä;Tuusula;report
-4;12.3.2023;Blood pressure examination;Dr. Anna Korhonen;Helsinki;standard
-5;5.6.2022;Blood test;Dr. Jussi Virtanen;Tampere;report
-6;17.8.2021;Annual health check;Dr. Laura Nieminen;Turku;standard
-7;22.1.2024;Chest X-ray;Dr. Mikko Lehtinen;Oulu;report
-8;9.4.2020;Dental examination;Dr. Sanna Hämäläinen;Espoo;standard
-9;14.11.2023;MRI scan;Dr. Petri Laine;Vantaa;report
-10;3.7.2019;Appendix surgery;Dr. Elina Rantanen;Jyväskylä;report
-11;19.2.2022;Allergy test;Dr. Antti Kinnunen;Kuopio;standard
-12;8.5.2024;Diabetes screening;Dr. Kaisa Salonen;Lahti;standard
-13;27.9.2020;Back pain examination;Dr. Ville Tuominen;Pori;standard
-14;11.12.2021;Ultrasound examination;Dr. Maria Jokinen;Kotka;report
-15;6.3.2023;Heart examination;Dr. Olli Salo;Hämeenlinna;report
-16;15.6.2018;Shoulder surgery;Dr. Noora Aaltonen;Seinäjoki;report
-17;21.10.2022;Skin examination;Dr. Eero Peltonen;Rovaniemi;standard
-18;4.1.2024;Vaccination;Dr. Riikka Kallio;Mikkeli;standard
-19;13.8.2017;Hip replacement;Dr. Timo Seppälä;Porvoo;report
-20;30.3.2021;Thyroid test;Dr. Johanna Miettinen;Rauma;standard
-21;7.7.2023;Lung function test;Dr. Sami Karjalainen;Kouvola;report
-22;18.5.2019;Ear examination;Dr. Veera Mattila;Lohja;standard
-23;25.2.2024;Kidney function test;Dr. Lauri Hiltunen;Kajaani;report
-24;9.9.2020;Wrist fracture treatment;Dr. Aino Kettunen;Savonlinna;report
-25;16.4.2022;Eye pressure examination;Dr. Juha Nurmi;Iisalmi;standard
-26;2.12.2023;Colonoscopy;Dr. Iida Laitinen;Helsinki;report
-27;28.6.2018;Foot surgery;Dr. Marko Moilanen;Tampere;report
-28;10.1.2021;Migraine consultation;Dr. Sofia Laakso;Turku;standard
-29;23.11.2022;Liver function test;Dr. Heikki Ahonen;Oulu;report
-30;5.5.2024;Routine health check;Dr. Minna Hakkarainen;Espoo;standard
-31;14.7.2019;Spine examination;Dr. Janne Räsänen;Vantaa;report
-32;20.2.2023;Flu vaccination;Dr. Katja Leppänen;Jyväskylä;standard
-33;3.10.2020;Gastrointestinal examination;Dr. Niko Pitkänen;Kuopio;report
-34;17.12.2021;Blood sugar test;Dr. Anni Kivinen;Lahti;standard
-35;8.8.2022;Knee MRI;Dr. Pekka Hänninen;Pori;report
-36;29.4.2024;Hearing test;Dr. Sara Ojala;Kotka;standard
-37;12.6.2017;Gallbladder surgery;Dr. Risto Aro;Hämeenlinna;report
-38;24.9.2023;Cardiac ultrasound;Dr. Helmi Peltola;Seinäjoki;report
-39;6.1.2020;Dental X-ray;Dr. Kalle Koskinen;Rovaniemi;standard
-40;15.3.2022;Vitamin D test;Dr. Laura Järvinen;Mikkeli;standard
-41;1.11.2023;Prostate examination;Dr. Mika Korpela;Porvoo;report
-42;19.8.2018;Ankle fracture treatment;Dr. Sini Mustonen;Rauma;report
-43;27.5.2024;Blood count test;Dr. Arto Hakala;Kouvola;standard
-44;9.2.2021;Stomach examination;Dr. Enni Turunen;Lohja;report
-45;13.10.2022;Physical therapy assessment;Dr. Toni Rautiainen;Kajaani;standard
-46;22.4.2019;Cataract surgery;Dr. Ella Honkanen;Savonlinna;report
-47;4.12.2023;Hormone test;Dr. Jere Manner;Iisalmi;standard
-48;16.7.2020;Back MRI;Dr. Iina Niemelä;Helsinki;report
-49;30.1.2024;Blood pressure follow-up;Dr. Tapio Väänänen;Tampere;standard
-50;11.5.2022;Respiratory examination;Dr. Oona Salmi;Turku;standard
-51;26.8.2019;Meniscus surgery;Dr. Elias Aalto;Oulu;report
-52;7.3.2023;Iron deficiency test;Dr. Veikko Kumpulainen;Espoo;standard
-53;18.11.2021;Skin allergy examination;Dr. Nea Toivonen;Vantaa;standard
-54;2.6.2024;Heart rhythm test;Dr. Aleksi Paananen;Jyväskylä;report
-55;21.9.2018;Hernia surgery;Dr. Hanna Kinnari;Kuopio;report
-56;14.2.2022;Sleep examination;Dr. Joonas Luoma;Lahti;standard
-57;28.10.2023;Throat examination;Dr. Meri Kuisma;Pori;standard
-58;5.4.2020;Elbow X-ray;Dr. Samuli Vartiainen;Kotka;report
-59;17.1.2024;Lipid profile test;Dr. Anu Mäkitalo;Hämeenlinna;standard
-60;23.6.2019;Hip examination;Dr. Lasse Rinne;Seinäjoki;standard
-61;9.12.2022;Brain MRI;Dr. Salla Kivistö;Rovaniemi;report
-62;12.4.2023;Routine blood test;Dr. Eetu Salminen;Mikkeli;standard
-63;30.7.2018;Tonsil surgery;Dr. Riina Niskanen;Porvoo;report
-64;6.5.2024;Lung X-ray;Dr. Jari Kallunki;Rauma;report
-65;19.10.2020;Neurological examination;Dr. Olivia Hietala;Kouvola;standard
-66;25.1.2022;Cholesterol follow-up;Dr. Kimi Hämäläinen;Lohja;standard
-67;8.9.2023;Shoulder MRI;Dr. Anniina Salovaara;Kajaani;report
-68;14.6.2017;Varicose vein surgery;Dr. Rami Jokela;Savonlinna;report
-69;3.3.2024;Urine test;Dr. Tuuli Paasikivi;Iisalmi;standard
-70;20.12.2021;Dental cleaning;Dr. Miro Eskola;Helsinki;standard
-71;11.8.2022;Abdominal ultrasound;Dr. Aada Rantala;Tampere;report
-72;27.2.2020;Neck examination;Dr. Erik Lindholm;Turku;standard
-73;16.5.2023;Blood glucose follow-up;Dr. Milla Heino;Oulu;standard
-74;4.10.2019;Finger fracture treatment;Dr. Oskari Miettola;Espoo;report
-75;22.7.2024;Thyroid ultrasound;Dr. Saara Lehto;Vantaa;report
-76;9.1.2022;Heart stress test;Dr. Joonatan Ranta;Jyväskylä;report
-77;18.4.2021;General health consultation;Dr. Pinja Kallio;Kuopio;standard
-78;2.11.2023;Bone density scan;Dr. Niko Hämälä;Lahti;report
-79;13.3.2018;Carpal tunnel surgery;Dr. Emmi Virtanen;Pori;report
-80;29.8.2022;Allergy follow-up;Dr. Roope Niemi;Kotka;standard
-81;7.12.2024;Blood test;Dr. Mia Salonen;Hämeenlinna;standard
-82;15.5.2020;Sinus examination;Dr. Luka Korhonen;Seinäjoki;standard
-83;24.2.2023;Knee X-ray;Dr. Iris Laine;Rovaniemi;report
-84;6.9.2019;Skin lesion removal;Dr. Eemil Lehtinen;Mikkeli;report
-85;17.6.2024;Kidney ultrasound;Dr. Nella Mäkinen;Porvoo;report
-86;31.1.2021;Blood pressure examination;Dr. Otto Räsänen;Rauma;standard
-87;12.10.2022;Dental examination;Dr. Lotta Peltonen;Kouvola;standard
-88;5.2.2024;Liver function follow-up;Dr. Daniel Kinnunen;Lohja;standard
-89;21.8.2018;Achilles tendon surgery;Dr. Viivi Mattila;Kajaani;report
-90;8.4.2023;Chest examination;Dr. Maksim Tuominen;Savonlinna;standard
-91;19.12.2020;Eye examination;Dr. Alisa Jokinen;Iisalmi;standard
-92;26.5.2022;Colonoscopy follow-up;Dr. Roni Ahonen;Helsinki;report
-93;10.7.2024;Vitamin B12 test;Dr. Elisa Kettunen;Tampere;standard
-94;3.9.2019;Wrist MRI;Dr. Kasper Laitinen;Turku;report
-95;14.1.2023;General health check;Dr. Iida Hiltunen;Oulu;standard
-96;28.6.2021;Ankle surgery;Dr. Joel Karjalainen;Espoo;report
-97;9.11.2024;Blood count follow-up;Dr. Aino Moilanen;Vantaa;standard
-98;17.3.2020;Respiratory function test;Dr. Elias Korpela;Jyväskylä;report
-99;23.5.2023;Migraine follow-up;Dr. Venla Heikkinen;Kuopio;standard
-100;6.8.2022;Spine X-ray;Dr. Matias Laakso;Lahti;report
+RecordID;CustomerID;Date;Record;RecordedBy;Municipality;CareArea;Details;Notes;UpdatedAt
+1;2;1.2.2024;Cholesterol test;Dr. Matti Mattila;Lappeenranta;Etelä-Karjalan hyvinvointialue;standard;Dummy note: Cholesterol test - assessment completed, relevant observations documented for clinician follow-up.;
+2;2;1.2.2024;Sight test;Dr. Matti Mattila;Lappeenranta;Etelä-Karjalan hyvinvointialue;standard;Dummy note: Sight test - assessment completed, relevant observations documented for clinician follow-up.;
+3;2;24.12.2015;Knee surgery;Dr. Pertti Perttilä;Tuusula;HUS;report;Dummy note: Knee surgery - procedure completed, recovery and follow-up instructions documented.;
+4;4;12.3.2023;Blood pressure examination;Dr. Anna Korhonen;Helsinki;HUS;standard;Dummy note: Blood pressure examination - assessment completed, relevant observations documented for clinician follow-up.;
+5;5;5.6.2022;Blood test;Dr. Jussi Virtanen;Hyvinkää;HUS;report;Dummy note: Blood test - assessment completed, relevant observations documented for clinician follow-up.;
+6;6;17.8.2021;Annual health check;Dr. Laura Nieminen;Lohja;HUS;standard;Dummy note: Annual health check - assessment completed, relevant observations documented for clinician follow-up.;
+7;7;22.1.2024;Chest X-ray;Dr. Mikko Lehtinen;Helsinki;HUS;report;Dummy note: Chest X-ray - diagnostic procedure completed, findings documented for clinician review.;
+8;8;9.4.2020;Dental examination;Dr. Sanna Hämäläinen;Espoo;HUS;standard;Dummy note: Dental examination - assessment completed, relevant observations documented for clinician follow-up.;
+9;9;14.11.2023;MRI scan;Dr. Petri Laine;Vantaa;HUS;report;Dummy note: MRI scan - diagnostic procedure completed, findings documented for clinician review.;
+10;10;3.7.2019;Appendix surgery;Dr. Elina Rantanen;Hyvinkää;HUS;report;Dummy note: Appendix surgery - procedure completed, recovery and follow-up instructions documented.;
+11;11;19.2.2022;Allergy test;Dr. Antti Kinnunen;Lappeenranta;Etelä-Karjalan hyvinvointialue;standard;Dummy note: Allergy test - assessment completed, relevant observations documented for clinician follow-up.;
+12;12;8.5.2024;Diabetes screening;Dr. Kaisa Salonen;Porvoo;HUS;standard;Dummy note: Diabetes screening - assessment completed, relevant observations documented for clinician follow-up.;
+13;13;27.9.2020;Back pain examination;Dr. Ville Tuominen;Lohja;HUS;standard;Dummy note: Back pain examination - assessment completed, relevant observations documented for clinician follow-up.;
+14;14;11.12.2021;Ultrasound examination;Dr. Maria Jokinen;Lappeenranta;Etelä-Karjalan hyvinvointialue;report;Dummy note: Ultrasound examination - diagnostic procedure completed, findings documented for clinician review.;
+15;15;6.3.2023;Heart examination;Dr. Olli Salo;Hyvinkää;HUS;report;Dummy note: Heart examination - assessment completed, relevant observations documented for clinician follow-up.;
+16;16;15.6.2018;Shoulder surgery;Dr. Noora Aaltonen;Helsinki;HUS;report;Dummy note: Shoulder surgery - procedure completed, recovery and follow-up instructions documented.;
+17;17;21.10.2022;Skin examination;Dr. Eero Peltonen;Helsinki;HUS;standard;Dummy note: Skin examination - assessment completed, relevant observations documented for clinician follow-up.;
+18;18;4.1.2024;Vaccination;Dr. Riikka Kallio;Lappeenranta;Etelä-Karjalan hyvinvointialue;standard;Dummy note: Vaccination - vaccine administered, routine post-vaccination guidance documented.;
+19;19;13.8.2017;Hip replacement;Dr. Timo Seppälä;Porvoo;HUS;report;Dummy note: Hip replacement - procedure completed, relevant observations documented for clinician follow-up.;
+20;20;30.3.2021;Thyroid test;Dr. Johanna Miettinen;Lohja;HUS;standard;Dummy note: Thyroid test - assessment completed, relevant observations documented for clinician follow-up.;
+21;21;7.7.2023;Lung function test;Dr. Sami Karjalainen;Lappeenranta;Etelä-Karjalan hyvinvointialue;report;Dummy note: Lung function test - assessment completed, relevant observations documented for clinician follow-up.;
+22;22;18.5.2019;Ear examination;Dr. Veera Mattila;Lohja;HUS;standard;Dummy note: Ear examination - assessment completed, relevant observations documented for clinician follow-up.;
+23;23;25.2.2024;Kidney function test;Dr. Lauri Hiltunen;Lappeenranta;Etelä-Karjalan hyvinvointialue;report;Dummy note: Kidney function test - assessment completed, relevant observations documented for clinician follow-up.;
+24;24;9.9.2020;Wrist fracture treatment;Dr. Aino Kettunen;Parikkala;Etelä-Karjalan hyvinvointialue;report;Dummy note: Wrist fracture treatment - treatment provided, response and follow-up documented.;
+25;25;16.4.2022;Eye pressure examination;Dr. Juha Nurmi;Parikkala;Etelä-Karjalan hyvinvointialue;standard;Dummy note: Eye pressure examination - assessment completed, relevant observations documented for clinician follow-up.;
+26;26;2.12.2023;Colonoscopy;Dr. Iida Laitinen;Helsinki;HUS;report;Dummy note: Colonoscopy - diagnostic procedure completed, findings documented for clinician review.;
+27;27;28.6.2018;Foot surgery;Dr. Marko Moilanen;Hyvinkää;HUS;report;Dummy note: Foot surgery - procedure completed, recovery and follow-up instructions documented.;
+28;28;10.1.2021;Migraine consultation;Dr. Sofia Laakso;Lohja;HUS;standard;Dummy note: Migraine consultation - consultation completed, discussion and next steps documented.;
+29;29;23.11.2022;Liver function test;Dr. Heikki Ahonen;Helsinki;HUS;report;Dummy note: Liver function test - assessment completed, relevant observations documented for clinician follow-up.;
+30;30;5.5.2024;Routine health check;Dr. Minna Hakkarainen;Espoo;HUS;standard;Dummy note: Routine health check - assessment completed, relevant observations documented for clinician follow-up.;
+31;31;14.7.2019;Spine examination;Dr. Janne Räsänen;Vantaa;HUS;report;Dummy note: Spine examination - assessment completed, relevant observations documented for clinician follow-up.;
+32;32;20.2.2023;Flu vaccination;Dr. Katja Leppänen;Hyvinkää;HUS;standard;Dummy note: Flu vaccination - vaccine administered, routine post-vaccination guidance documented.;
+33;33;3.10.2020;Gastrointestinal examination;Dr. Niko Pitkänen;Lappeenranta;Etelä-Karjalan hyvinvointialue;report;Dummy note: Gastrointestinal examination - assessment completed, relevant observations documented for clinician follow-up.;
+34;34;17.12.2021;Blood sugar test;Dr. Anni Kivinen;Porvoo;HUS;standard;Dummy note: Blood sugar test - assessment completed, relevant observations documented for clinician follow-up.;
+35;35;8.8.2022;Knee MRI;Dr. Pekka Hänninen;Lohja;HUS;report;Dummy note: Knee MRI - diagnostic procedure completed, findings documented for clinician review.;
+36;36;29.4.2024;Hearing test;Dr. Sara Ojala;Lappeenranta;Etelä-Karjalan hyvinvointialue;standard;Dummy note: Hearing test - assessment completed, relevant observations documented for clinician follow-up.;
+37;37;12.6.2017;Gallbladder surgery;Dr. Risto Aro;Hyvinkää;HUS;report;Dummy note: Gallbladder surgery - procedure completed, recovery and follow-up instructions documented.;
+38;38;24.9.2023;Cardiac ultrasound;Dr. Helmi Peltola;Helsinki;HUS;report;Dummy note: Cardiac ultrasound - diagnostic procedure completed, findings documented for clinician review.;
+39;39;6.1.2020;Dental X-ray;Dr. Kalle Koskinen;Helsinki;HUS;standard;Dummy note: Dental X-ray - diagnostic procedure completed, findings documented for clinician review.;
+40;40;15.3.2022;Vitamin D test;Dr. Laura Järvinen;Lappeenranta;Etelä-Karjalan hyvinvointialue;standard;Dummy note: Vitamin D test - assessment completed, relevant observations documented for clinician follow-up.;
+41;41;1.11.2023;Prostate examination;Dr. Mika Korpela;Porvoo;HUS;report;Dummy note: Prostate examination - assessment completed, relevant observations documented for clinician follow-up.;
+42;42;19.8.2018;Ankle fracture treatment;Dr. Sini Mustonen;Lohja;HUS;report;Dummy note: Ankle fracture treatment - treatment provided, response and follow-up documented.;
+43;43;27.5.2024;Blood count test;Dr. Arto Hakala;Lappeenranta;Etelä-Karjalan hyvinvointialue;standard;Dummy note: Blood count test - assessment completed, relevant observations documented for clinician follow-up.;
+44;44;9.2.2021;Stomach examination;Dr. Enni Turunen;Lohja;HUS;report;Dummy note: Stomach examination - assessment completed, relevant observations documented for clinician follow-up.;
+45;45;13.10.2022;Physical therapy assessment;Dr. Toni Rautiainen;Lappeenranta;Etelä-Karjalan hyvinvointialue;standard;Dummy note: Physical therapy assessment - assessment completed, relevant observations documented for clinician follow-up.;
+46;46;22.4.2019;Cataract surgery;Dr. Ella Honkanen;Parikkala;Etelä-Karjalan hyvinvointialue;report;Dummy note: Cataract surgery - procedure completed, recovery and follow-up instructions documented.;
+47;47;4.12.2023;Hormone test;Dr. Jere Manner;Parikkala;Etelä-Karjalan hyvinvointialue;standard;Dummy note: Hormone test - assessment completed, relevant observations documented for clinician follow-up.;
+48;48;16.7.2020;Back MRI;Dr. Iina Niemelä;Helsinki;HUS;report;Dummy note: Back MRI - diagnostic procedure completed, findings documented for clinician review.;
+49;49;30.1.2024;Blood pressure follow-up;Dr. Tapio Väänänen;Hyvinkää;HUS;standard;Dummy note: Blood pressure follow-up - assessment completed, relevant observations documented for clinician follow-up.;
+50;50;11.5.2022;Respiratory examination;Dr. Oona Salmi;Lohja;HUS;standard;Dummy note: Respiratory examination - assessment completed, relevant observations documented for clinician follow-up.;
+51;51;26.8.2019;Meniscus surgery;Dr. Elias Aalto;Helsinki;HUS;report;Dummy note: Meniscus surgery - procedure completed, recovery and follow-up instructions documented.;
+52;52;7.3.2023;Iron deficiency test;Dr. Veikko Kumpulainen;Espoo;HUS;standard;Dummy note: Iron deficiency test - assessment completed, relevant observations documented for clinician follow-up.;
+53;53;18.11.2021;Skin allergy examination;Dr. Nea Toivonen;Vantaa;HUS;standard;Dummy note: Skin allergy examination - assessment completed, relevant observations documented for clinician follow-up.;
+54;54;2.6.2024;Heart rhythm test;Dr. Aleksi Paananen;Hyvinkää;HUS;report;Dummy note: Heart rhythm test - assessment completed, relevant observations documented for clinician follow-up.;
+55;55;21.9.2018;Hernia surgery;Dr. Hanna Kinnari;Lappeenranta;Etelä-Karjalan hyvinvointialue;report;Dummy note: Hernia surgery - procedure completed, recovery and follow-up instructions documented.;
+56;56;14.2.2022;Sleep examination;Dr. Joonas Luoma;Porvoo;HUS;standard;Dummy note: Sleep examination - assessment completed, relevant observations documented for clinician follow-up.;
+57;57;28.10.2023;Throat examination;Dr. Meri Kuisma;Lohja;HUS;standard;Dummy note: Throat examination - assessment completed, relevant observations documented for clinician follow-up.;
+58;58;5.4.2020;Elbow X-ray;Dr. Samuli Vartiainen;Lappeenranta;Etelä-Karjalan hyvinvointialue;report;Dummy note: Elbow X-ray - diagnostic procedure completed, findings documented for clinician review.;
+59;59;17.1.2024;Lipid profile test;Dr. Anu Mäkitalo;Hyvinkää;HUS;standard;Dummy note: Lipid profile test - assessment completed, relevant observations documented for clinician follow-up.;
+60;60;23.6.2019;Hip examination;Dr. Lasse Rinne;Helsinki;HUS;standard;Dummy note: Hip examination - assessment completed, relevant observations documented for clinician follow-up.;
+61;61;9.12.2022;Brain MRI;Dr. Salla Kivistö;Helsinki;HUS;report;Dummy note: Brain MRI - diagnostic procedure completed, findings documented for clinician review.;
+62;62;12.4.2023;Routine blood test;Dr. Eetu Salminen;Lappeenranta;Etelä-Karjalan hyvinvointialue;standard;Dummy note: Routine blood test - assessment completed, relevant observations documented for clinician follow-up.;
+63;63;30.7.2018;Tonsil surgery;Dr. Riina Niskanen;Porvoo;HUS;report;Dummy note: Tonsil surgery - procedure completed, recovery and follow-up instructions documented.;
+64;64;6.5.2024;Lung X-ray;Dr. Jari Kallunki;Lohja;HUS;report;Dummy note: Lung X-ray - diagnostic procedure completed, findings documented for clinician review.;
+65;65;19.10.2020;Neurological examination;Dr. Olivia Hietala;Lappeenranta;Etelä-Karjalan hyvinvointialue;standard;Dummy note: Neurological examination - assessment completed, relevant observations documented for clinician follow-up.;
+66;66;25.1.2022;Cholesterol follow-up;Dr. Kimi Hämäläinen;Lohja;HUS;standard;Dummy note: Cholesterol follow-up - assessment completed, relevant observations documented for clinician follow-up.;
+67;67;8.9.2023;Shoulder MRI;Dr. Anniina Salovaara;Lappeenranta;Etelä-Karjalan hyvinvointialue;report;Dummy note: Shoulder MRI - diagnostic procedure completed, findings documented for clinician review.;
+68;68;14.6.2017;Varicose vein surgery;Dr. Rami Jokela;Parikkala;Etelä-Karjalan hyvinvointialue;report;Dummy note: Varicose vein surgery - procedure completed, recovery and follow-up instructions documented.;
+69;69;3.3.2024;Urine test;Dr. Tuuli Paasikivi;Parikkala;Etelä-Karjalan hyvinvointialue;standard;Dummy note: Urine test - assessment completed, relevant observations documented for clinician follow-up.;
+70;70;20.12.2021;Dental cleaning;Dr. Miro Eskola;Helsinki;HUS;standard;Dummy note: Dental cleaning - cleaning completed, routine care guidance documented.;
+71;71;11.8.2022;Abdominal ultrasound;Dr. Aada Rantala;Hyvinkää;HUS;report;Dummy note: Abdominal ultrasound - diagnostic procedure completed, findings documented for clinician review.;
+72;72;27.2.2020;Neck examination;Dr. Erik Lindholm;Lohja;HUS;standard;Dummy note: Neck examination - assessment completed, relevant observations documented for clinician follow-up.;
+73;73;16.5.2023;Blood glucose follow-up;Dr. Milla Heino;Helsinki;HUS;standard;Dummy note: Blood glucose follow-up - assessment completed, relevant observations documented for clinician follow-up.;
+74;74;4.10.2019;Finger fracture treatment;Dr. Oskari Miettola;Espoo;HUS;report;Dummy note: Finger fracture treatment - treatment provided, response and follow-up documented.;
+75;75;22.7.2024;Thyroid ultrasound;Dr. Saara Lehto;Vantaa;HUS;report;Dummy note: Thyroid ultrasound - diagnostic procedure completed, findings documented for clinician review.;
+76;76;9.1.2022;Heart stress test;Dr. Joonatan Ranta;Hyvinkää;HUS;report;Dummy note: Heart stress test - assessment completed, relevant observations documented for clinician follow-up.;
+77;77;18.4.2021;General health consultation;Dr. Pinja Kallio;Lappeenranta;Etelä-Karjalan hyvinvointialue;standard;Dummy note: General health consultation - consultation completed, discussion and next steps documented.;
+78;78;2.11.2023;Bone density scan;Dr. Niko Hämälä;Porvoo;HUS;report;Dummy note: Bone density scan - diagnostic procedure completed, findings documented for clinician review.;
+79;79;13.3.2018;Carpal tunnel surgery;Dr. Emmi Virtanen;Lohja;HUS;report;Dummy note: Carpal tunnel surgery - procedure completed, recovery and follow-up instructions documented.;
+80;80;29.8.2022;Allergy follow-up;Dr. Roope Niemi;Lappeenranta;Etelä-Karjalan hyvinvointialue;standard;Dummy note: Allergy follow-up - assessment completed, relevant observations documented for clinician follow-up.;
+81;81;7.12.2024;Blood test;Dr. Mia Salonen;Hyvinkää;HUS;standard;Dummy note: Blood test - assessment completed, relevant observations documented for clinician follow-up.;
+82;82;15.5.2020;Sinus examination;Dr. Luka Korhonen;Helsinki;HUS;standard;Dummy note: Sinus examination - assessment completed, relevant observations documented for clinician follow-up.;
+83;83;24.2.2023;Knee X-ray;Dr. Iris Laine;Helsinki;HUS;report;Dummy note: Knee X-ray - diagnostic procedure completed, findings documented for clinician review.;
+84;84;6.9.2019;Skin lesion removal;Dr. Eemil Lehtinen;Lappeenranta;Etelä-Karjalan hyvinvointialue;report;Dummy note: Skin lesion removal - procedure completed, relevant observations documented for clinician follow-up.;
+85;85;17.6.2024;Kidney ultrasound;Dr. Nella Mäkinen;Porvoo;HUS;report;Dummy note: Kidney ultrasound - diagnostic procedure completed, findings documented for clinician review.;
+86;86;31.1.2021;Blood pressure examination;Dr. Otto Räsänen;Lohja;HUS;standard;Dummy note: Blood pressure examination - assessment completed, relevant observations documented for clinician follow-up.;
+87;87;12.10.2022;Dental examination;Dr. Lotta Peltonen;Lappeenranta;Etelä-Karjalan hyvinvointialue;standard;Dummy note: Dental examination - assessment completed, relevant observations documented for clinician follow-up.;
+88;88;5.2.2024;Liver function follow-up;Dr. Daniel Kinnunen;Lohja;HUS;standard;Dummy note: Liver function follow-up - assessment completed, relevant observations documented for clinician follow-up.;
+89;89;21.8.2018;Achilles tendon surgery;Dr. Viivi Mattila;Lappeenranta;Etelä-Karjalan hyvinvointialue;report;Dummy note: Achilles tendon surgery - procedure completed, recovery and follow-up instructions documented.;
+90;90;8.4.2023;Chest examination;Dr. Maksim Tuominen;Parikkala;Etelä-Karjalan hyvinvointialue;standard;Dummy note: Chest examination - assessment completed, relevant observations documented for clinician follow-up.;
+91;91;19.12.2020;Eye examination;Dr. Alisa Jokinen;Parikkala;Etelä-Karjalan hyvinvointialue;standard;Dummy note: Eye examination - assessment completed, relevant observations documented for clinician follow-up.;
+92;92;26.5.2022;Colonoscopy follow-up;Dr. Roni Ahonen;Helsinki;HUS;report;Dummy note: Colonoscopy follow-up - diagnostic procedure completed, findings documented for clinician review.;
+93;93;10.7.2024;Vitamin B12 test;Dr. Elisa Kettunen;Hyvinkää;HUS;standard;Dummy note: Vitamin B12 test - assessment completed, relevant observations documented for clinician follow-up.;
+94;94;3.9.2019;Wrist MRI;Dr. Kasper Laitinen;Lohja;HUS;report;Dummy note: Wrist MRI - diagnostic procedure completed, findings documented for clinician review.;
+95;95;14.1.2023;General health check;Dr. Iida Hiltunen;Helsinki;HUS;standard;Dummy note: General health check - assessment completed, relevant observations documented for clinician follow-up.;
+96;96;28.6.2021;Ankle surgery;Dr. Joel Karjalainen;Espoo;HUS;report;Dummy note: Ankle surgery - procedure completed, recovery and follow-up instructions documented.;
+97;97;9.11.2024;Blood count follow-up;Dr. Aino Moilanen;Vantaa;HUS;standard;Dummy note: Blood count follow-up - assessment completed, relevant observations documented for clinician follow-up.;
+98;98;17.3.2020;Respiratory function test;Dr. Elias Korpela;Hyvinkää;HUS;report;Dummy note: Respiratory function test - assessment completed, relevant observations documented for clinician follow-up.;
+99;99;23.5.2023;Migraine follow-up;Dr. Venla Heikkinen;Lappeenranta;Etelä-Karjalan hyvinvointialue;standard;Dummy note: Migraine follow-up - assessment completed, relevant observations documented for clinician follow-up.;
+100;100;6.8.2022;Spine X-ray;Dr. Matias Laakso;Porvoo;HUS;report;Dummy note: Spine X-ray - diagnostic procedure completed, findings documented for clinician review.;
