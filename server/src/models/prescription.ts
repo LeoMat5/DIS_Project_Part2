@@ -2,7 +2,7 @@
 import mongoose, {Document, Schema} from "mongoose"
 
 interface IPrescription extends Document {
-	CustomerID: mongoose.Types.ObjectId
+	CustomerID: number
 	Date: string
 	Medicine: string
 	RecordedBy: string
@@ -11,13 +11,15 @@ interface IPrescription extends Document {
 }
 
 let serviceSchema = new Schema({
-	CustomerID: { type: Schema.Types.ObjectId, required: true },
+	CustomerID: { type: Number, required: true },
 	Date: {type: String, required: true},
 	Medicine: {type: String, required: true},
 	RecordedBy: {type: String, required: true},
 	Municipality: {type: String, required: true},
 	Details: {type: String, required: false}
-})                                                
+}, {
+	collection: "Prescriptions"
+})
 
 
 const Prescription: mongoose.Model<IPrescription> = mongoose.model<IPrescription>(
