@@ -1,4 +1,3 @@
-// Muokatkaa oman tarpeen mukaan
 import mongoose, {Document, Schema} from "mongoose"
 
 interface IAdmin extends Document {
