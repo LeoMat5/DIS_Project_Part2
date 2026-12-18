@@ -75,8 +75,11 @@ interface RequestResult<T> {
   error: string | null;
 }
 
+// Time the page refresh the data (30s)
 const REFRESH_INTERVAL_MS = 30_000;
 
+// Sends an authenticated request to protected admin endpoints
+// and handles authentication, authorization and HTTP errors.
 async function request<T>(url: string, token: string): Promise<T> {
   const response = await fetch(url, {
     headers: { Authorization: `Bearer ${token}` },
@@ -90,6 +93,8 @@ async function request<T>(url: string, token: string): Promise<T> {
   return response.json() as Promise<T>;
 }
 
+// Wraps the API request and returns either the response data
+// or an error message without throwing an exception.
 async function requestResult<T>(url: string, token: string): Promise<RequestResult<T>> {
   try {
     return { data: await request<T>(url, token), error: null };
@@ -101,25 +106,30 @@ async function requestResult<T>(url: string, token: string): Promise<RequestResu
   }
 }
 
+// Name reflects functionality
 function displayMetric(value: number | null | undefined): string {
   return value === null || value === undefined ? 'Unavailable' : value.toLocaleString();
 }
 
+// Name reflects functionality
 function metricColor(value: number | null, warnWhenPositive = true): 'success' | 'warning' | 'default' {
   if (value === null) return 'default';
   return warnWhenPositive && value > 0 ? 'warning' : 'success';
 }
 
+// Name reflects functionality
 function roleCount(database: DatabaseRecord | undefined, role: string): number | null {
   return database?.userCountByRole?.find((item) => item.role === role)?.count ?? null;
 }
 
+// Name reflects functionality
 function replicationStateColor(state: string): string {
   if (state === 'PRIMARY') return 'primary.main';
   if (state === 'SECONDARY') return '#64b5f6';
   if (state === 'DOWN' || state === 'REMOVED') return 'error.main';
   return 'warning.main';
 }
+
 
 export default function AdminPageContainer() {
   const navigate = useNavigate();
@@ -130,6 +140,8 @@ export default function AdminPageContainer() {
   const [errors, setErrors] = useState<Record<string, string | null>>({});
   const [loading, setLoading] = useState(() => Boolean(localStorage.getItem('token')));
 
+  // Fetches and refreshes admin statistics, replication status and data integrity
+  // concurrently while preventing overlapping requests and updates after unmounting.
   useEffect(() => {
     let active = true;
     if (!token) return () => { active = false; };
@@ -159,6 +171,7 @@ export default function AdminPageContainer() {
       }
     };
 
+    // Refreshes the data presented in teh view.
     void refresh();
     const intervalId = window.setInterval(() => { void refresh(); }, REFRESH_INTERVAL_MS);
 
@@ -168,6 +181,8 @@ export default function AdminPageContainer() {
     };
   }, [token]);
 
+  // Separates the login database from regional databases
+  // and calculates total medical records and database availability.
   const loginDatabase = statistics?.databases.find((database) => database.name === 'loginDB');
   const regionalDatabases = statistics?.databases.filter((database) => database.name !== 'loginDB') ?? [];
   const regionalRecordsAvailable = regionalDatabases.length === 2
@@ -179,6 +194,8 @@ export default function AdminPageContainer() {
     (database) => database.connectionStatus === 'available',
   ).length ?? null;
 
+  // Prepares dashboard summary cards using aggregated database statistics
+  // and dynamically assigns colors based on availability and health.
   const summaryCards = [
     {
       label: 'Registered customers',
@@ -203,15 +220,23 @@ export default function AdminPageContainer() {
       color: availableDatabases === null ? 'default' : availableDatabases === 3 ? 'success' : 'warning',
     },
     {
-      label: 'Replication health',
-      value: replication?.availability ?? 'Unavailable',
-      detail: replication?.primaryAvailable ? 'Primary available' : 'No Primary available',
-      color: replication?.availability === 'healthy'
-        ? 'success'
-        : replication?.availability === 'degraded' ? 'warning' : 'default',
-    },
+    label: 'Replication health',
+    value: replication?.availability ?? 'Unavailable',
+    detail: replication?.primaryAvailable == null
+      ? 'Primary status unknown'
+      : replication.primaryAvailable
+        ? 'Primary available'
+        : 'No Primary available',
+    color: replication?.availability === 'healthy'
+      ? 'success'
+      : replication?.availability === 'degraded'
+        ? 'warning'
+        : 'default',
+  },
   ] as const;
 
+  // Prepares data integrity cards to display duplicates, orphan records,
+  // missing fields and cross-regional customer statistics.
   const integrityCards = integrity ? [
     { label: 'Duplicate IDs in HUS', value: integrity.duplicateMedicalRecordIdsWithinDatabase.find((item) => item.database === 'husDB')?.duplicateIdGroups ?? null },
     { label: 'Duplicate IDs in Etelä-Karjala', value: integrity.duplicateMedicalRecordIdsWithinDatabase.find((item) => item.database === 'eKarjalaDB')?.duplicateIdGroups ?? null },
@@ -225,6 +250,9 @@ export default function AdminPageContainer() {
     { label: 'Unique medical records', value: integrity.totalUniqueMedicalRecords, informational: true },
     { label: 'Unique customers with records', value: integrity.totalUniqueCustomersWithMedicalRecords, informational: true },
   ] : [];
+
+  // Displays API errors or authentication instructions
+  // depending on whether an authentication token is available.
   const visibleErrors = token ? errors : {
     statistics: 'Sign in with an admin account to view dashboard statistics.',
     replication: 'Sign in with an admin account to view replication status.',
