@@ -13,7 +13,7 @@ export default function Sidebar({
 }) {
   const items =
     mode === "patient"
-      ? ["Overview", "Services", "Medical history", "Prescriptions"]
+      ? ["Overview", "Services"]
       : ["Main view", "Patients"];
 
   return (

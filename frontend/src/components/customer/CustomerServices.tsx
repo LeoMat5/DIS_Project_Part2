@@ -20,6 +20,13 @@ type ServiceRequest = {
   Details?: string;
 };
 
+const formatDate = (date: string) => {
+  const parsedDate = new Date(date);
+  return Number.isNaN(parsedDate.getTime())
+    ? date
+    : parsedDate.toLocaleDateString("fi-FI");
+};
+
 export default function CustomerServices({ careArea }: { careArea: CareArea }) {
   const [serviceHistory, setServiceHistory] = useState<ServiceHistory[]>([]);
   const [serviceRequests, setServiceRequests] = useState<ServiceRequest[]>([]);
@@ -143,7 +150,7 @@ export default function CustomerServices({ careArea }: { careArea: CareArea }) {
         </div>
         {serviceRequests.map((request) => (
           <div className="history-row service-request-row" key={request.RequestID}>
-            <span>{request.Date}</span>
+            <span>{formatDate(request.Date)}</span>
             <span><strong>{request.Service}</strong><small>{request.Details}</small></span>
             <span>{request.Municipality}</span>
             <span>{request.Status}</span>
@@ -159,7 +166,7 @@ export default function CustomerServices({ careArea }: { careArea: CareArea }) {
         </div>
         {serviceHistory.map((record, index) => (
           <div className="history-row" key={`${record.Date}-${record.Record}-${index}`}>
-            <span>{record.Date}</span>
+            <span>{formatDate(record.Date)}</span>
             <span><strong>{record.Record}</strong><small>{record.Details}</small></span>
             <span className="muted">{record.RecordedBy}</span>
             <span>{record.Municipality}</span>
