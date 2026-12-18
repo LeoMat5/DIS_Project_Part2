@@ -4,10 +4,12 @@ export default function DataSection({
   title,
   rows,
   add,
+  readOnly = false,
 }: {
   title: string;
   rows: string[][];
   add?: boolean;
+  readOnly?: boolean;
 }) {
   return (
     <section className="data-card">
@@ -41,8 +43,12 @@ export default function DataSection({
                 <td>{municipality}</td>
                 <td className="actions">
                   <button>View</button>
-                  <button>{type === "report" ? "Report" : "Edit"}</button>
-                  {type !== "report" && <button className="remove">Remove</button>}
+                  {!readOnly && (
+                    <>
+                      <button>{type === "report" ? "Report" : "Edit"}</button>
+                      {type !== "report" && <button className="remove">Remove</button>}
+                    </>
+                  )}
                 </td>
               </tr>
             ))}

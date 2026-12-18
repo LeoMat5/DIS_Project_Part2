@@ -32,6 +32,13 @@ type Prescription = {
 
 type CareArea = "hus" | "eKarjala";
 
+const formatDate = (date: string) => {
+  const parsedDate = new Date(date);
+  return Number.isNaN(parsedDate.getTime())
+    ? date
+    : parsedDate.toLocaleDateString("fi-FI");
+};
+
 export default function CustomerPageContainer() {
   const navigate = useNavigate();
   const [active, setActive] = useState("Overview");
@@ -64,7 +71,7 @@ export default function CustomerPageContainer() {
         setCustomer(profileData.customer);
         setMedicalRecords(
           medicalHistoryData.medicalHistory.map((record) => [
-            record.Date,
+            formatDate(record.Date),
             record.Record,
             record.RecordedBy,
             record.Municipality,
@@ -73,7 +80,7 @@ export default function CustomerPageContainer() {
         );
         setPrescriptions(
           prescriptionsData.prescriptions.map((prescription) => [
-            prescription.Date,
+            formatDate(prescription.Date),
             prescription.Medicine,
             prescription.RecordedBy,
             prescription.Municipality,
@@ -117,8 +124,8 @@ export default function CustomerPageContainer() {
               <span>{customer?.fullName}</span>
               <strong>{customer?.address}</strong>
             </section>
-            <DataSection title="Medical records" rows={medicalRecords} add />
-            <DataSection title="Prescriptions" rows={prescriptions} add />
+            <DataSection title="Medical records" rows={medicalRecords} readOnly />
+            <DataSection title="Prescriptions" rows={prescriptions} readOnly />
           </>
         )}
       </div>
