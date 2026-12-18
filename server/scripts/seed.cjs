@@ -114,13 +114,56 @@ function mapPrescription(row, careArea, seedTime) {
     };
 }
 
+function mapServiceHistory(row, careArea, seedTime) {
+    return {
+        ServiceID: positiveId(row.ServiceID, "ServiceID"),
+        CustomerID: positiveId(row.CustomerID, "CustomerID"),
+        Date: csvDate(row.Date, "Date"),
+        Record: required(row, "Record"),
+        RecordedBy: required(row, "RecordedBy"),
+        Municipality: required(row, "Municipality"),
+        CareArea: careArea,
+        Details: row.Details || "",
+        Notes: row.Notes || "",
+        CreatedAt: seedTime,
+        UpdatedAt: seedTime
+    };
+}
+
+function mapServiceRequest(row, careArea, seedTime) {
+    const status = required(row, "Status");
+    if (!["Pending", "Approved", "Completed", "Rejected"].includes(status)) {
+        throw new Error("Invalid service request status: " + status);
+    }
+
+    return {
+        RequestID: positiveId(row.RequestID, "RequestID"),
+        CustomerID: positiveId(row.CustomerID, "CustomerID"),
+        Date: csvDate(row.Date, "Date"),
+        Service: required(row, "Service"),
+        Municipality: required(row, "Municipality"),
+        Status: status,
+        CareArea: careArea,
+        Details: row.Details || "",
+        CreatedAt: seedTime,
+        UpdatedAt: seedTime
+    };
+}
+
 function uniqueIds(rows, field, label) {
     const ids = new Set(rows.map(row => row[field]));
     if (ids.size !== rows.length) throw new Error("Duplicate " + field + " in " + label);
     return ids;
 }
 
-function buildSeedPlan(customerRows, ekarjalaRows, husRows, prescriptionRows) {
+function buildSeedPlan(
+    customerRows,
+    ekarjalaRows,
+    husRows,
+    prescriptionRows,
+    serviceHistoryRows,
+    serviceRequestRows
+) {
     const now = new Date();
     const customers = customerRows.map(row => mapCustomer(row, now));
     const ekarjala = ekarjalaRows.map(row => mapMedicalRecord(row, "eKarjala", now));
@@ -186,7 +229,59 @@ function buildSeedPlan(customerRows, ekarjalaRows, husRows, prescriptionRows) {
 
     uniqueIds([...prescriptions.ekarjala, ...prescriptions.hus], "prescriptionId", "eligible prescriptions");
 
-    return { customers, ekarjala, hus, prescriptions, skipped };
+    const serviceHistory = {
+        ekarjala: [],
+        hus: []
+    };
+    for (const row of serviceHistoryRows) {
+        const careArea = required(row, "CareArea");
+        if (careArea === "eKarjala") {
+            serviceHistory.ekarjala.push(mapServiceHistory(row, "eKarjala", now));
+        } else if (careArea === "HUS") {
+            serviceHistory.hus.push(mapServiceHistory(row, "HUS", now));
+        } else {
+            throw new Error("Invalid service history care area: " + careArea);
+        }
+    }
+
+    const serviceRequests = {
+        ekarjala: [],
+        hus: []
+    };
+    for (const row of serviceRequestRows) {
+        const careArea = required(row, "CareArea");
+        if (careArea === "eKarjala") {
+            serviceRequests.ekarjala.push(mapServiceRequest(row, "eKarjala", now));
+        } else if (careArea === "HUS") {
+            serviceRequests.hus.push(mapServiceRequest(row, "HUS", now));
+        } else {
+            throw new Error("Invalid service request care area: " + careArea);
+        }
+    }
+
+    for (const record of [
+        ...serviceHistory.ekarjala,
+        ...serviceHistory.hus,
+        ...serviceRequests.ekarjala,
+        ...serviceRequests.hus
+    ]) {
+        if (!customerIds.has(record.CustomerID)) {
+            throw new Error("Service data refers to a missing customer: " + record.CustomerID);
+        }
+    }
+
+    uniqueIds([...serviceHistory.ekarjala, ...serviceHistory.hus], "ServiceID", "service history");
+    uniqueIds([...serviceRequests.ekarjala, ...serviceRequests.hus], "RequestID", "service requests");
+
+    return {
+        customers,
+        ekarjala,
+        hus,
+        prescriptions,
+        serviceHistory,
+        serviceRequests,
+        skipped
+    };
 }
 
 function printSummary(plan) {
@@ -195,7 +290,11 @@ function printSummary(plan) {
         { database: "eKarjalaDB", collection: "medicalrecords", eligible: plan.ekarjala.length },
         { database: "husDB", collection: "medicalrecords", eligible: plan.hus.length },
         { database: "eKarjalaDB", collection: "prescriptions", eligible: plan.prescriptions.ekarjala.length },
-        { database: "husDB", collection: "prescriptions", eligible: plan.prescriptions.hus.length }
+        { database: "husDB", collection: "prescriptions", eligible: plan.prescriptions.hus.length },
+        { database: "eKarjalaDB", collection: "eKarjalaServiceHistory", eligible: plan.serviceHistory.ekarjala.length },
+        { database: "husDB", collection: "husServiceHistory", eligible: plan.serviceHistory.hus.length },
+        { database: "eKarjalaDB", collection: "eKarjalaServiceRequests", eligible: plan.serviceRequests.ekarjala.length },
+        { database: "husDB", collection: "husServiceRequests", eligible: plan.serviceRequests.hus.length }
     ]);
     console.log("Skipped prescriptions (still in source CSV):", plan.skipped);
 }
@@ -251,7 +350,9 @@ async function main() {
         readCsv(customerFile),
         readCsv("eKarjalaMedicalRecords.csv"),
         readCsv("husMedicalRecords.csv"),
-        readCsv("prescriptions.csv")
+        readCsv("prescriptions.csv"),
+        readCsv("serviceHistory.csv"),
+        readCsv("serviceRequests.csv")
     );
     printSummary(plan);
 
@@ -271,11 +372,15 @@ async function main() {
     await withDatabase(DATABASES.ekarjala, async connection => {
         await insertMissing(connection, "medicalrecords", "recordId", plan.ekarjala);
         await insertMissing(connection, "prescriptions", "prescriptionId", plan.prescriptions.ekarjala);
+        await insertMissing(connection, "eKarjalaServiceHistory", "ServiceID", plan.serviceHistory.ekarjala);
+        await insertMissing(connection, "eKarjalaServiceRequests", "RequestID", plan.serviceRequests.ekarjala);
     });
 
     await withDatabase(DATABASES.hus, async connection => {
         await insertMissing(connection, "medicalrecords", "recordId", plan.hus);
         await insertMissing(connection, "prescriptions", "prescriptionId", plan.prescriptions.hus);
+        await insertMissing(connection, "husServiceHistory", "ServiceID", plan.serviceHistory.hus);
+        await insertMissing(connection, "husServiceRequests", "RequestID", plan.serviceRequests.hus);
     });
 
     console.log("Seeding complete. Replica Set replication is handled by MongoDB.");

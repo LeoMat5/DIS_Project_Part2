@@ -1,7 +1,7 @@
 import mongoose, { Connection, Document, Schema } from "mongoose"
 
 interface IServiceRequest extends Document {
-	RequestID: string
+	RequestID: number
 	CustomerID: number
 	Date: string
 	Service: string
@@ -11,7 +11,7 @@ interface IServiceRequest extends Document {
 }
 
 const ServiceRequestSchema = new Schema({
-	RequestID: { type: String, required: true, unique: true },
+	RequestID: { type: Number, required: true, unique: true },
 	CustomerID: { type: Number, required: true },
 	Date: { type: String, required: true },
 	Service: { type: String, required: true },

@@ -84,7 +84,7 @@ With the MongoDB instances running, seed the databases from the CSV files in `da
 npm run db:seed
 ```
 
-The seed script reads `customers.csv`, `eKarjalaMedicalRecords.csv`, `husMedicalRecords.csv`, and `prescriptions.csv`. It writes customers to `loginDB`, and regional medical records and prescriptions to `eKarjalaDB` and `husDB`. The `ekarjalaRS` replica set must be initialized and available before seeding.
+The seed script reads `customers.csv`, `eKarjalaMedicalRecords.csv`, `husMedicalRecords.csv`, `prescriptions.csv`, `serviceHistory.csv`, and `serviceRequests.csv`. It writes customers to `loginDB`, and regional medical records, prescriptions, service history, and service requests to `eKarjalaDB` and `husDB`. The `ekarjalaRS` replica set must be initialized and available before seeding.
 
 To validate the CSV files and preview eligible and skipped record counts without writing to MongoDB, run:
 

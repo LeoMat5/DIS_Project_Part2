@@ -7,7 +7,6 @@ import { getRegionalServiceRequestModel } from "../models/serviceRequest"
 import { databases } from "../server"
 
 import { Response, Router } from "express"
-import crypto from "node:crypto"
 
 const customerRouter: Router = Router()
 
@@ -164,9 +163,14 @@ customerRouter.post("/serviceRequests", async (req: CustomRequest, res: Response
 		}
 
 		const body = req.body as {
+			requestId?: unknown
 			service?: unknown
 			municipality?: unknown
 			details?: unknown
+		}
+		if (typeof body.requestId !== "number" || !Number.isSafeInteger(body.requestId)
+			|| body.requestId < 1) {
+			return res.status(400).json({ message: "A positive numeric request ID is required." })
 		}
 		if (typeof body.service !== "string" || !body.service.trim()
 			|| typeof body.municipality !== "string" || !body.municipality.trim()) {
@@ -188,7 +192,7 @@ customerRouter.post("/serviceRequests", async (req: CustomRequest, res: Response
 
 		const ServiceRequest = getRegionalServiceRequestModel(connection, careArea)
 		const serviceRequest = await ServiceRequest.create({
-			RequestID: crypto.randomUUID(),
+			RequestID: body.requestId,
 			CustomerID: customer.userID,
 			Date: new Date().toISOString(),
 			Service: body.service.trim(),

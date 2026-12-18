@@ -553,6 +553,59 @@ td strong,
   gap: 20px;
   padding: 0 20px;
 }
+.service-request-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 20px;
+}
+.service-request-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #526176;
+  font-weight: 600;
+}
+.service-request-form input,
+.service-request-form select,
+.service-request-form textarea {
+  min-height: 40px;
+  border: 1px solid #b8c1ce;
+  border-radius: 7px;
+  padding: 8px 10px;
+  font: inherit;
+}
+.service-request-form label:nth-child(3) {
+  grid-column: 1 / -1;
+}
+.service-request-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+.service-request-form button {
+  width: fit-content;
+  border: 0;
+  border-radius: 7px;
+  padding: 10px 16px;
+  color: white;
+  background: #2463d4;
+  font-weight: 600;
+}
+.service-request-form button:disabled {
+  opacity: 0.65;
+}
+.service-request-head,
+.service-request-row {
+  grid-template-columns: 110px 1fr 160px 120px;
+}
+.empty-state,
+.service-error {
+  padding: 20px;
+  color: #526176;
+}
+.service-error {
+  color: #b44949;
+}
 .history-row {
   min-height: 80px;
   border-top: 1px solid #e2e7ee;
