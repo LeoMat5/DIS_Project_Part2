@@ -10,7 +10,7 @@ interface IPrescription extends Document {
 	Details: string
 }
 
-let serviceSchema = new Schema({
+let prescriptionSchema = new Schema({
 	CustomerID: { type: Number, required: true },
 	Date: {type: String, required: true},
 	Medicine: {type: String, required: true},
@@ -23,7 +23,7 @@ let serviceSchema = new Schema({
 
 
 const Prescription: mongoose.Model<IPrescription> = mongoose.model<IPrescription>(
-	"Prescription", serviceSchema)
+	"Prescription", prescriptionSchema)
 
 export { Prescription }
 export type { IPrescription }

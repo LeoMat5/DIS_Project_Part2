@@ -9,7 +9,6 @@ interface IMedicalRecord extends Document {
 	RecordedBy: string
 	Municipality: string
 	Details?: string
-	details?: string
 	Notes?: string
 	UpdatedAt?: string
 }
@@ -22,7 +21,6 @@ const MedicalRecordSchema = new Schema({
 	RecordedBy: {type: String, required: true},
 	Municipality: {type: String, required: true},
 	Details: {type: String, required: false},
-	details: {type: String, required: false},
 	Notes: {type: String, required: false},
 	UpdatedAt: {type: String, required: false}
 }, {
