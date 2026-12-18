@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
 import DataSection from "../components/DataSection";
 import MunicipalitySelect from "../components/MunicipalitySelect";
+import CustomerServices from "../components/customer/CustomerServices";
 
 type CustomerProfile = {
   fullName: string;
@@ -32,7 +33,7 @@ type CareArea = "hus" | "eKarjala";
 
 export default function CustomerPageContainer() {
   const navigate = useNavigate();
-  const [active, setActive] = useState("Patients");
+  const [active, setActive] = useState("Overview");
   const [careArea, setCareArea] = useState<CareArea>("eKarjala");
   const [customer, setCustomer] = useState<CustomerProfile | null>(null);
   const [medicalRecords, setMedicalRecords] = useState<string[][]>([]);
@@ -84,7 +85,7 @@ export default function CustomerPageContainer() {
 
   return (
     <main className="workspace">
-      <Sidebar mode="clinician" active={active} setActive={setActive} navigate={navigateHome} />
+      <Sidebar mode="patient" active={active} setActive={setActive} navigate={navigateHome} />
       <div className="workspace__content">
         <header className="workspace__title">
           <h1>Patient workspace</h1>
@@ -104,12 +105,18 @@ export default function CustomerPageContainer() {
           </label>
           <MunicipalitySelect />
         </header>
-        <section className="profile-strip">
-          <span>{customer?.fullName}</span>
-          <strong>{customer?.address}</strong>
-        </section>
-        <DataSection title="Medical records" rows={medicalRecords} add />
-        <DataSection title="Prescriptions" rows={prescriptions} add />
+        {active === "Services" ? (
+          <CustomerServices careArea={careArea} />
+        ) : (
+          <>
+            <section className="profile-strip">
+              <span>{customer?.fullName}</span>
+              <strong>{customer?.address}</strong>
+            </section>
+            <DataSection title="Medical records" rows={medicalRecords} add />
+            <DataSection title="Prescriptions" rows={prescriptions} add />
+          </>
+        )}
       </div>
     </main>
   );
