@@ -14,6 +14,7 @@ Build output is generated in `frontend/dist/` and `server/dist/`; these folders 
 
 - Node.js `^20.19.0` or `>=22.12.0` and npm
 - MongoDB installed locally, with `mongod` available on `PATH`
+- MongoSH installed locally, with `mongosh` available on `PATH` (optional but recommended)
 
 The backend connects to local MongoDB instances on ports `27017`–`27021`. The connection strings are configured in `server/src/server.ts`.
 
