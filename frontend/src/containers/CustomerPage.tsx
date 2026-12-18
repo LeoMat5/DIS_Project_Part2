@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
 import DataSection from "../components/DataSection";
-import MunicipalitySelect from "../components/MunicipalitySelect";
 import CustomerServices from "../components/customer/CustomerServices";
 
 type CustomerProfile = {
@@ -114,7 +113,6 @@ export default function CustomerPageContainer() {
               <option value="eKarjala">Etelä-Karjala</option>
             </select>
           </label>
-          <MunicipalitySelect />
         </header>
         {active === "Services" ? (
           <CustomerServices careArea={careArea} />
