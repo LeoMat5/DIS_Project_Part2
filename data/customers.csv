@@ -1,6 +1,6 @@
-﻿userID;fullName;address;dateOfBirth;bankNumber;password;accessRole
+userID;fullName;address;dateOfBirth;bankNumber;password;accessRole
 1;Markku Markkula;Laserkatu 1;1.1.2001;44727;9731;Customer
-2;Matti Virtanen;Keskuskatu 12;14.3.1995;67128;9273;Customer
+1000000;Matti Virtanen;Keskuskatu 12;14.3.1995;67128;9273;Customer
 3;Anna Korhonen;Metsätie 8;22.7.1998;90260;8986;Customer
 4;Laura Nieminen;Koulukatu 15;5.11.2000;40563;6586;Customer
 5;Jussi Mäkinen;Rantatie 4;18.2.1992;81072;1076;Customer

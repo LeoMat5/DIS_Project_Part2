@@ -98,6 +98,7 @@ function mapPrescription(row, careArea, seedTime) {
         medicine: required(row, "Medicine"),
         recordedBy: required(row, "RecordedBy"),
         careArea,
+        municipality: row.Municipality || "",
         details: required(row, "details")
     };
 
@@ -203,6 +204,15 @@ function buildSeedPlan(
 
         if (!customerIds.has(id)) {
             skipped.unknownCustomer++;
+            continue;
+        }
+
+        const explicitCareArea = row.CareArea?.trim();
+        if (explicitCareArea === "eKarjala" || explicitCareArea === "HUS") {
+            const target = explicitCareArea === "eKarjala"
+                ? prescriptions.ekarjala
+                : prescriptions.hus;
+            target.push(mapPrescription(row, explicitCareArea, now));
             continue;
         }
 

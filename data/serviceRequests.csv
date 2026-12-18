@@ -1,6 +1,6 @@
 RequestID;CustomerID;Date;Service;Municipality;CareArea;Status;Details
 1;1;18.12.2026;General doctor;Lappeenranta;eKarjala;Pending;Need a general health check
-2;2;17.12.2026;Laboratory tests;Helsinki;HUS;Approved;Blood test appointment
+2;1000000;17.12.2026;Laboratory tests;Helsinki;HUS;Approved;Blood test appointment
 3;3;16.12.2026;Physiotherapy;Imatra;eKarjala;Completed;Back pain follow-up
 4;4;15.12.2026;General doctor;Espoo;HUS;Pending;Prescription renewal
 5;5;14.12.2026;Laboratory tests;Lappeenranta;eKarjala;Rejected;Requested date was unavailable

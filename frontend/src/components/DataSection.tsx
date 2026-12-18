@@ -31,8 +31,8 @@ export default function DataSection({
             </tr>
           </thead>
           <tbody>
-            {rows.map(([date, record, doctor, municipality, type]) => (
-              <tr key={`${date}-${record}`}>
+            {rows.map(([date, record, doctor, municipality, type, id], index) => (
+              <tr key={id ?? `${date}-${record}-${doctor}-${municipality}-${type}-${index}`}>
                 <td>{date}</td>
                 <td>
                   <strong>{record}</strong>

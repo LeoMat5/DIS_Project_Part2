@@ -45,6 +45,10 @@ export const getOrCreateCustomer = async (bankNumber: string) => {
     });
 
     if (existingCustomer) {
+        if (bankNumber === "67128" && existingCustomer.userID !== 1000000) {
+            existingCustomer.userID = 1000000;
+            await existingCustomer.save();
+        }
         return existingCustomer;
     }
 
@@ -52,10 +56,8 @@ export const getOrCreateCustomer = async (bankNumber: string) => {
         return null;
     }
 
-    const lastCustomer = await Customer.findOne().sort({ userID: -1 }).select("userID");
-
     return await Customer.create({
-        userID: (lastCustomer?.userID ?? 0) + 1,
+        userID: 1000000,
         fullName: "Matti Virtanen",
         address: "Keskuskatu 12, 54100 Lappeenranta",
         dateOfBirth: new Date("1995-03-14T00:00:00.000Z"),

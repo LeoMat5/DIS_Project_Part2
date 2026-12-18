@@ -1,7 +1,7 @@
 RecordID;CustomerID;Date;Record;RecordedBy;Municipality;CareArea;Details;Notes;UpdatedAt
-1;2;1.2.2024;Cholesterol test;Dr. Matti Mattila;Lappeenranta;Etelä-Karjalan hyvinvointialue;standard;Dummy note: Cholesterol test - assessment completed, relevant observations documented for clinician follow-up.;
-2;2;1.2.2024;Sight test;Dr. Matti Mattila;Lappeenranta;Etelä-Karjalan hyvinvointialue;standard;Dummy note: Sight test - assessment completed, relevant observations documented for clinician follow-up.;
-3;2;24.12.2015;Knee surgery;Dr. Pertti Perttilä;Tuusula;HUS;report;Dummy note: Knee surgery - procedure completed, recovery and follow-up instructions documented.;
+1;1000000;1.2.2024;Cholesterol test;Dr. Matti Mattila;Lappeenranta;Etelä-Karjalan hyvinvointialue;standard;Dummy note: Cholesterol test - assessment completed, relevant observations documented for clinician follow-up.;
+2;1000000;1.2.2024;Sight test;Dr. Matti Mattila;Lappeenranta;Etelä-Karjalan hyvinvointialue;standard;Dummy note: Sight test - assessment completed, relevant observations documented for clinician follow-up.;
+3;1000000;24.12.2015;Knee surgery;Dr. Pertti Perttilä;Tuusula;HUS;report;Dummy note: Knee surgery - procedure completed, recovery and follow-up instructions documented.;
 4;4;12.3.2023;Blood pressure examination;Dr. Anna Korhonen;Helsinki;HUS;standard;Dummy note: Blood pressure examination - assessment completed, relevant observations documented for clinician follow-up.;
 5;5;5.6.2022;Blood test;Dr. Jussi Virtanen;Hyvinkää;HUS;report;Dummy note: Blood test - assessment completed, relevant observations documented for clinician follow-up.;
 6;6;17.8.2021;Annual health check;Dr. Laura Nieminen;Lohja;HUS;standard;Dummy note: Annual health check - assessment completed, relevant observations documented for clinician follow-up.;

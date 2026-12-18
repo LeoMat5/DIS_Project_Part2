@@ -1,7 +1,5 @@
 import { CustomRequest } from "../middleware/validators/authenticate"
 import { Customer } from "../models/customer"
-import { getRegionalMedicalRecordModel } from "../models/medicalRecord"
-import { Prescription } from "../models/prescription"
 import { getRegionalServiceHistoryModel } from "../models/serviceHistory"
 import { getRegionalServiceRequestModel } from "../models/serviceRequest"
 import { databases } from "../server"
@@ -36,16 +34,35 @@ customerRouter.get("/prescriptions", async (req: CustomRequest, res: Response) =
 			return res.status(401).json({ message: "Token not found." })
 		}
 
+		const careArea = req.query.careArea
+		if (careArea !== "hus" && careArea !== "eKarjala") {
+			return res.status(400).json({ message: "Invalid care area." })
+		}
+
 		const customer = await Customer.findById(req.user.userId).select("userID")
 		if (!customer) {
 			return res.status(404).json({ message: "Customer not found." })
 		}
 
-		const prescriptions = await Prescription.find({
-			CustomerID: customer.userID
-		}).select("Date Medicine RecordedBy Municipality Details")
+		const connection = careArea === "hus" ? databases.hus : databases.ekarjala
+		if (connection.readyState !== 1 || !connection.db) {
+			return res.status(503).json({ message: "Care area database unavailable." })
+		}
 
-		return res.json({ prescriptions })
+		const prescriptions = await connection.db.collection("prescriptions").find({
+			customerId: customer.userID
+		}).toArray()
+
+		return res.json({
+			prescriptions: prescriptions.map(prescription => ({
+				PrescriptionID: prescription.prescriptionId,
+				Date: prescription.date,
+				Medicine: prescription.medicine,
+				RecordedBy: prescription.recordedBy,
+				Municipality: prescription.municipality,
+				details: prescription.details
+			}))
+		})
 	} catch (error) {
 		console.error("Error fetching customer prescriptions:", error)
 		return res.status(500).json({ message: "Internal server error." })
@@ -69,16 +86,26 @@ customerRouter.get("/medicalHistory", async (req: CustomRequest, res: Response) 
 		}
 
 		const connection = careArea === "hus" ? databases.hus : databases.ekarjala
-		if (connection.readyState !== 1) {
+		if (connection.readyState !== 1 || !connection.db) {
 			return res.status(503).json({ message: "Care area database unavailable." })
 		}
 
-		const MedicalRecord = getRegionalMedicalRecordModel(connection, careArea)
-		const medicalHistory = await MedicalRecord.find({
-			CustomerID: customer.userID
-		}).select("RecordID Date Record RecordedBy Municipality Details Notes UpdatedAt")
+		const medicalHistory = await connection.db.collection("medicalrecords").find({
+			customerId: customer.userID
+		}).toArray()
 
-		return res.json({ medicalHistory })
+		return res.json({
+			medicalHistory: medicalHistory.map(record => ({
+				RecordID: record.recordId,
+				Date: record.date,
+				Record: record.record,
+				RecordedBy: record.recordedBy,
+				Municipality: record.municipality,
+				Details: record.details,
+				Notes: record.notes,
+				UpdatedAt: record.updatedAt
+			}))
+		})
 	} catch (error) {
 		console.error("Error fetching customer medical history:", error)
 		return res.status(500).json({ message: "Internal server error." })

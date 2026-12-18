@@ -1,5 +1,5 @@
 RecordID;CustomerID;Date;Record;RecordedBy;Municipality;Details;Notes;UpdatedAt
-3;2;24.12.2015;Knee surgery;Dr. Pertti Perttilä;Tuusula;report;Dummy note: Knee surgery - procedure completed, recovery and follow-up instructions documented.;
+3;1000000;24.12.2015;Knee surgery;Dr. Pertti Perttilä;Tuusula;report;Dummy note: Knee surgery - procedure completed, recovery and follow-up instructions documented.;
 4;4;12.3.2023;Blood pressure examination;Dr. Anna Korhonen;Helsinki;standard;Dummy note: Blood pressure examination - assessment completed, relevant observations documented for clinician follow-up.;
 5;5;5.6.2022;Blood test;Dr. Jussi Virtanen;Hyvinkää;report;Dummy note: Blood test - assessment completed, relevant observations documented for clinician follow-up.;
 6;6;17.8.2021;Annual health check;Dr. Laura Nieminen;Lohja;standard;Dummy note: Annual health check - assessment completed, relevant observations documented for clinician follow-up.;
@@ -68,7 +68,7 @@ RecordID;CustomerID;Date;Record;RecordedBy;Municipality;Details;Notes;UpdatedAt
 97;97;9.11.2024;Blood count follow-up;Dr. Aino Moilanen;Vantaa;standard;Dummy note: Blood count follow-up - assessment completed, relevant observations documented for clinician follow-up.;
 98;98;17.3.2020;Respiratory function test;Dr. Elias Korpela;Hyvinkää;report;Dummy note: Respiratory function test - assessment completed, relevant observations documented for clinician follow-up.;
 100;100;6.8.2022;Spine X-ray;Dr. Matias Laakso;Porvoo;report;Dummy note: Spine X-ray - diagnostic procedure completed, findings documented for clinician review.;
-170;2;1.1.2025;Allergy test;Dr. Pertti Perttilä;Tuusula;standard;Dummy note: Allergy test - assessment completed, relevant observations documented for clinician follow-up.;
+170;1000000;1.1.2025;Allergy test;Dr. Pertti Perttilä;Tuusula;standard;Dummy note: Allergy test - assessment completed, relevant observations documented for clinician follow-up.;
 171;4;1.1.2025;Annual health check;Dr. Anna Korhonen;Helsinki;standard;Dummy note: Annual health check - assessment completed, relevant observations documented for clinician follow-up.;
 172;5;1.1.2025;Heart examination;Dr. Jussi Virtanen;Hyvinkää;standard;Dummy note: Heart examination - assessment completed, relevant observations documented for clinician follow-up.;
 173;6;1.1.2025;Vaccination;Dr. Laura Nieminen;Lohja;standard;Dummy note: Vaccination - vaccine administered, routine post-vaccination guidance documented.;

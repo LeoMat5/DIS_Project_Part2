@@ -22,6 +22,7 @@ type MedicalRecord = {
 };
 
 type Prescription = {
+  PrescriptionID: string;
   Date: string;
   Medicine: string;
   RecordedBy: string;
@@ -55,7 +56,9 @@ export default function CustomerPageContainer() {
     Promise.all([
       request<{ customer: CustomerProfile }>("/api/customer/"),
       request<{ medicalHistory: MedicalRecord[] }>(`/api/customer/medicalHistory?careArea=${careArea}`),
-      request<{ prescriptions: Prescription[] }>("/api/customer/prescriptions"),
+      request<{ prescriptions: Prescription[] }>(
+        `/api/customer/prescriptions?careArea=${careArea}`,
+      ),
     ])
       .then(([profileData, medicalHistoryData, prescriptionsData]) => {
         setCustomer(profileData.customer);
@@ -75,6 +78,7 @@ export default function CustomerPageContainer() {
             prescription.RecordedBy,
             prescription.Municipality,
             prescription.details ?? "standard",
+            prescription.PrescriptionID,
           ]),
         );
       })
