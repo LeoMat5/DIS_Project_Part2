@@ -1,6 +1,6 @@
 import { Request, Response, Router } from "express"
 import bcrypt from "bcrypt"
-import { getOrCreateAdmin, getOrCreateStaff, getOrCreateCustomer } from "../middleware/utility/dummyCredentials"
+import { getOrCreateAdmin, getOrCreateStaff, getOrCreateCustomer } from "../utility/dummyCredentials"
 import { JWT_SECRET } from "../middleware/validators/authenticate"
 import jwt from "jsonwebtoken"
 

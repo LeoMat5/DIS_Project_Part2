@@ -26,7 +26,7 @@
 
     "predb:start": "npm run db:setup",
 
-    "db:start": "concurrently \"npm run db:login\" \"npm run db:hus1\" \"npm run db:hus2\" \"npm run db:hus3\" \"npm run db:ekarjala1\" \"npm run db:ekarjala2\" \"npm run db:ekarjala3\" \"npm run db:config\"",
+    "db:start": "concurrently \"npm run db:login\" \"npm run db:hus1\" \"npm run db:mongos\" \"npm run db:hus2\" \"npm run db:hus3\" \"npm run db:ekarjala1\" \"npm run db:ekarjala2\" \"npm run db:ekarjala3\" \"npm run db:config\"",
     "dev": "concurrently \"npm:server\" \"npm:frontend\" \"npm:db:start\""
   },
   "keywords": [],

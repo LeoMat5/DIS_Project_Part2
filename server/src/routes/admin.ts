@@ -1,6 +1,7 @@
 import { Request, Response, Router } from "express"
-import mongoose, { Connection } from "mongoose"
+import { Connection } from "mongoose"
 import { databases, replicaMonitoring } from "../server"
+import { getMedicalRecordPartitions } from "../utility/partitioning"
 
 const adminRouter: Router = Router()
 
@@ -49,8 +50,7 @@ type CustomerIntegrity = {
 }
 type DatabaseAvailability = {
     loginDB: boolean
-    husDB: boolean
-    eKarjalaDB: boolean
+    medicalDB: boolean
 }
 type IntegrityResponse = RegionalIntegrity & CustomerIntegrity & {
     databaseAvailability: DatabaseAvailability
@@ -79,6 +79,10 @@ type CustomerStatistics = {
     uniqueCustomerCount: number | null
     userCountByRole: Array<{ role: string; count: number | null }> | null
     unavailableMetrics: string[]
+}
+type MedicalRecordAuthorCounts = {
+    doctors: number
+    nurses: number
 }
 type MedicalRecordStatistics = {
     medicalRecordCount: number | null
@@ -124,6 +128,42 @@ interface ReplicaSetStatus {
     members?: ReplicaSetMember[]
 }
 
+type ReplicaSetMonitoring = {
+    replicaSet: string
+    connectionStatus: ConnectionStatus
+    configuredMembers: number | null
+    healthyMembers: number | null
+    primaryAvailable: boolean | null
+    availability: "healthy" | "degraded" | "unavailable"
+    members: Array<{
+        hostname: string
+        port: number | null
+        state: string
+        health: number
+        uptimeSeconds: number | null
+        lastAppliedOperation: string | null
+        replicationLagSeconds: number | null
+    }>
+}
+
+type MedicalPartitionStatistics = {
+    partitionCount: number | null
+    medicalRecordCount: number | null
+    adultRecordCount: number | null
+    minorRecordCount: number | null
+    adultCustomerCount: number | null
+    minorCustomerCount: number | null
+    partitions: Array<{ name: string; ageGroup: "adult" | "minor"; month: string; documentCount: number | null }>
+    unavailable: boolean
+}
+
+type ShardStatistics = {
+    shardName: string
+    healthcareRegion: string
+    documentCount: number | null
+    distributionPercentage: number | null
+}
+
 // Defines the logical databases, their connections, associated care areas
 // and data types used for admin monitoring.
 function getDatabaseSpecs(): DatabaseSpec[] {
@@ -165,6 +205,48 @@ async function countRoleDocuments(
         return await db.collection(collectionName).countDocuments(filter)
     } catch (error) {
         console.error(`Admin user-role count failed for ${collectionName}:`, error)
+        return null
+    }
+}
+
+async function countMedicalRecordAuthors(connection: Connection): Promise<MedicalRecordAuthorCounts | null> {
+    const db = connection.db
+    if (!db || connection.readyState !== 1) {
+        console.error("Admin medical record author count unavailable: medical database connection unavailable")
+        return null
+    }
+
+    try {
+        const partitions = await getMedicalRecordPartitions(connection)
+        const authorExpression = { $ifNull: ["$recordedBy", "$RecordedBy"] }
+        const partitionAuthors = await Promise.all(partitions.map(name => (
+            db.collection(name).aggregate<{ _id: unknown }>([
+                {
+                    $match: {
+                        $expr: {
+                            $and: [
+                                { $eq: [{ $type: authorExpression }, "string"] },
+                                { $ne: [authorExpression, ""] }
+                            ]
+                        }
+                    }
+                },
+                { $group: { _id: authorExpression } }
+            ]).toArray()
+        )))
+        const authors = new Set<string>()
+        partitionAuthors.flat().forEach(({ _id }) => {
+            if (typeof _id === "string" && _id.trim()) authors.add(_id.trim())
+        })
+        let doctors = 0
+        let nurses = 0
+        for (const author of authors) {
+            if (/\bDr\b/i.test(author)) doctors++
+            else nurses++
+        }
+        return { doctors, nurses }
+    } catch (error) {
+        console.error("Admin medical record author count failed:", error)
         return null
     }
 }
@@ -366,39 +448,115 @@ async function getGeneralStatistics(db: NonNullable<Connection["db"]>, databaseN
 }
 
 // Retrieves registered and unique customer counts and the existing user-role statistics.
-async function getCustomerStatistics(db: NonNullable<Connection["db"]>): Promise<CustomerStatistics> {
+async function getCustomerStatistics(
+    db: NonNullable<Connection["db"]>,
+    medicalConnection: Connection
+): Promise<CustomerStatistics> {
     const customers = db.collection("customers")
-    const staffDb = mongoose.connection.readyState === 1
-        ? mongoose.connection.db ?? null
-        : null
-    const [registeredResult, uniqueResult, adminResult, doctorResult, nurseResult] = await Promise.allSettled([
+    const now = new Date()
+    const todayEnd = new Date(Date.UTC(
+        now.getUTCFullYear(),
+        now.getUTCMonth(),
+        now.getUTCDate(),
+        23,
+        59,
+        59,
+        999
+    ))
+    const currentYear = now.getUTCFullYear()
+    const currentMonth = now.getUTCMonth() + 1
+    const currentDay = now.getUTCDate()
+    const dateOfBirth = "$dateOfBirth"
+    const normalizedDateOfBirth = {
+        $switch: {
+            branches: [
+                {
+                    case: { $eq: [{ $type: dateOfBirth }, "date"] },
+                    then: dateOfBirth
+                },
+                {
+                    case: { $eq: [{ $type: dateOfBirth }, "string"] },
+                    then: {
+                        $dateFromString: {
+                            dateString: dateOfBirth,
+                            format: "%d.%m.%Y",
+                            timezone: "UTC",
+                            onError: null,
+                            onNull: null
+                        }
+                    }
+                }
+            ],
+            default: null
+        }
+    }
+    const adultAgeExpression = {
+        $or: [
+            { $lt: [{ $year: "$__adminDateOfBirth" }, currentYear - 18] },
+            {
+                $and: [
+                    { $eq: [{ $year: "$__adminDateOfBirth" }, currentYear - 18] },
+                    {
+                        $or: [
+                            { $lt: [{ $month: "$__adminDateOfBirth" }, currentMonth] },
+                            {
+                                $and: [
+                                    { $eq: [{ $month: "$__adminDateOfBirth" }, currentMonth] },
+                                    { $lte: [{ $dayOfMonth: "$__adminDateOfBirth" }, currentDay] }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+    const [registeredResult, uniqueResult, ageGroupResult, adminResult, authorResult] = await Promise.allSettled([
         customers.countDocuments(),
         customers.aggregate<{ count: number }>([
             { $match: { userID: { $exists: true, $ne: null } } },
             { $group: { _id: "$userID" } },
             { $count: "count" }
         ]).toArray(),
+        customers.aggregate<{ _id: "Adults" | "Minors"; count: number }>([
+            { $set: { __adminDateOfBirth: normalizedDateOfBirth } },
+            { $match: { __adminDateOfBirth: { $type: "date", $lte: todayEnd } } },
+            {
+                $group: {
+                    _id: { $cond: [adultAgeExpression, "Adults", "Minors"] },
+                    count: { $sum: 1 }
+                }
+            }
+        ]).toArray(),
         countRoleDocuments(db, "admins", { accessRole: "admin" }),
-        countRoleDocuments(staffDb, "staffs", { role: "doctor" }),
-        countRoleDocuments(staffDb, "staffs", { role: "nurse" })
+        countMedicalRecordAuthors(medicalConnection)
     ])
 
     const registeredCustomerCount = registeredResult.status === "fulfilled" ? registeredResult.value : null
     const uniqueCustomerCount = uniqueResult.status === "fulfilled" ? countFrom(uniqueResult.value) : null
+    const adultCustomerCount = ageGroupResult.status === "fulfilled"
+        ? ageGroupResult.value.find(({ _id }) => _id === "Adults")?.count ?? 0
+        : null
+    const minorCustomerCount = ageGroupResult.status === "fulfilled"
+        ? ageGroupResult.value.find(({ _id }) => _id === "Minors")?.count ?? 0
+        : null
     if (registeredResult.status === "rejected") console.error("Admin registered customer count failed:", registeredResult.reason)
     if (uniqueResult.status === "rejected") console.error("Admin unique customer count failed:", uniqueResult.reason)
+    if (ageGroupResult.status === "rejected") console.error("Admin customer age-group count failed:", ageGroupResult.reason)
     const adminCount = adminResult.status === "fulfilled" ? adminResult.value : null
-    const doctorCount = doctorResult.status === "fulfilled" ? doctorResult.value : null
-    const nurseCount = nurseResult.status === "fulfilled" ? nurseResult.value : null
+    const authorCounts = authorResult.status === "fulfilled" ? authorResult.value : null
+    const doctorCount = authorCounts?.doctors ?? null
+    const nurseCount = authorCounts?.nurses ?? null
     if (adminResult.status === "rejected") console.error("Admin admin-role count failed:", adminResult.reason)
-    if (doctorResult.status === "rejected") console.error("Admin doctor-role count failed:", doctorResult.reason)
-    if (nurseResult.status === "rejected") console.error("Admin nurse-role count failed:", nurseResult.reason)
+    if (authorResult.status === "rejected") console.error("Admin medical record author count failed:", authorResult.reason)
 
     const staffTotal = adminCount === null || doctorCount === null || nurseCount === null
         ? null
         : adminCount + doctorCount + nurseCount
     const userCountByRole = [
         { role: "Customers", count: registeredCustomerCount },
+        { role: "Adults", count: adultCustomerCount },
+        { role: "Minors", count: minorCustomerCount },
         { role: "Staff", count: staffTotal },
         { role: "Admins", count: adminCount },
         { role: "Doctors", count: doctorCount },
@@ -419,44 +577,101 @@ async function getCustomerStatistics(db: NonNullable<Connection["db"]>): Promise
 
 // Retrieves medical record counts, unique customers, and regional distributions.
 async function getMedicalRecordStatistics(
-    db: NonNullable<Connection["db"]>,
+    connection: Connection,
     careArea: string
 ): Promise<MedicalRecordStatistics> {
-    const records = db.collection("medicalrecords")
-    const customerId = { $ifNull: ["$customerId", "$CustomerID"] }
-    const municipality = { $ifNull: ["$municipality", "$Municipality"] }
-    const [recordResult, uniqueResult, municipalityResult] = await Promise.allSettled([
-        records.countDocuments(),
-        records.aggregate<{ count: number }>([
-            { $match: { $expr: { $ne: [customerId, null] } } },
-            { $group: { _id: customerId } },
-            { $count: "count" }
-        ]).toArray(),
-        records.aggregate<{ _id: unknown; count: number }>([
-            { $group: { _id: municipality, count: { $sum: 1 } } },
-            { $sort: { _id: 1 } }
-        ]).toArray()
-    ])
+    const db = connection.db
+    if (!db) {
+        return {
+            medicalRecordCount: null,
+            uniqueCustomerCount: null,
+            municipalityDistribution: null,
+            careAreaDistribution: null,
+            unavailableMetrics: ["medicalRecordCount", "uniqueCustomerCount", "municipalityDistribution", "careAreaDistribution"]
+        }
+    }
 
-    const medicalRecordCount = recordResult.status === "fulfilled" ? recordResult.value : null
-    const uniqueCustomerCount = uniqueResult.status === "fulfilled" ? countFrom(uniqueResult.value) : null
-    const municipalityDistribution = municipalityResult.status === "fulfilled"
-        ? municipalityResult.value.map(({ _id, count }) => ({
-            municipality: typeof _id === "string" ? _id : "Unknown",
-            count
-        }))
+    let partitions: string[]
+    try {
+        partitions = await getMedicalRecordPartitions(connection)
+    } catch (error) {
+        console.error("Admin medical partition discovery failed:", error)
+        return {
+            medicalRecordCount: null,
+            uniqueCustomerCount: null,
+            municipalityDistribution: null,
+            careAreaDistribution: null,
+            unavailableMetrics: ["medicalRecordCount", "uniqueCustomerCount", "municipalityDistribution", "careAreaDistribution"]
+        }
+    }
+
+    type PartitionDistribution = {
+        documentCount: Array<{ count: number }>
+        customers: Array<{ _id: unknown }>
+        municipalities: Array<{ _id: unknown; count: number }>
+        careAreas: Array<{ _id: unknown; count: number }>
+    }
+    const customerId = resolveFieldExpression("customerId", "CustomerID")
+    const municipality = resolveFieldExpression("municipality", "Municipality")
+    const recordCareArea = { $ifNull: [resolveFieldExpression("careArea", "CareArea"), "Unknown"] }
+    const results = await Promise.allSettled(partitions.map(name => (
+        db.collection(name).aggregate<PartitionDistribution>([
+            {
+                $facet: {
+                    documentCount: [{ $count: "count" }],
+                    customers: [
+                        { $match: { $expr: { $ne: [customerId, null] } } },
+                        { $group: { _id: customerId } }
+                    ],
+                    municipalities: [
+                        { $group: { _id: municipality, count: { $sum: 1 } } }
+                    ],
+                    careAreas: [
+                        { $group: { _id: recordCareArea, count: { $sum: 1 } } }
+                    ]
+                }
+            }
+        ]).toArray()
+    )))
+
+    const complete = results.every(result => result.status === "fulfilled")
+    results.forEach(result => {
+        if (result.status === "rejected") console.error("Admin medical partition statistics failed:", result.reason)
+    })
+    const completed = results.flatMap(result => (
+        result.status === "fulfilled" ? [result.value[0]] : []
+    )).filter((result): result is PartitionDistribution => result !== undefined)
+    const medicalRecordCount = complete
+        ? completed.reduce((total, result) => total + countFrom(result.documentCount), 0)
+        : null
+    const uniqueCustomerIds = new Set<unknown>()
+    const municipalityCounts = new Map<string, number>()
+    const careAreaCounts = new Map<string, number>()
+    for (const result of completed) {
+        result.customers.forEach(({ _id }) => uniqueCustomerIds.add(_id))
+        result.municipalities.forEach(({ _id, count }) => {
+            const name = typeof _id === "string" ? _id : "Unknown"
+            municipalityCounts.set(name, (municipalityCounts.get(name) ?? 0) + count)
+        })
+        result.careAreas.forEach(({ _id, count }) => {
+            if (typeof _id === "string") careAreaCounts.set(_id, (careAreaCounts.get(_id) ?? 0) + count)
+        })
+    }
+    const uniqueCustomerCount = complete ? uniqueCustomerIds.size : null
+    const municipalityDistribution = complete
+        ? [...municipalityCounts].sort(([a], [b]) => a.localeCompare(b))
+            .map(([municipality, count]) => ({ municipality, count }))
         : null
     const careAreaDistribution = medicalRecordCount === null
         ? null
-        : [{ careArea, count: medicalRecordCount }]
-    if (recordResult.status === "rejected") console.error("Admin medical record count failed:", recordResult.reason)
-    if (uniqueResult.status === "rejected") console.error("Admin unique medical customer count failed:", uniqueResult.reason)
-    if (municipalityResult.status === "rejected") console.error("Admin municipality distribution failed:", municipalityResult.reason)
+        : [...careAreaCounts].sort(([a], [b]) => a.localeCompare(b))
+            .map(([area, count]) => ({ careArea: area || careArea, count }))
 
     const unavailableMetricsList: string[] = []
     if (medicalRecordCount === null) unavailableMetricsList.push("medicalRecordCount")
     if (uniqueCustomerCount === null) unavailableMetricsList.push("uniqueCustomerCount")
     if (municipalityDistribution === null) unavailableMetricsList.push("municipalityDistribution")
+    if (careAreaDistribution === null) unavailableMetricsList.push("careAreaDistribution")
 
     return {
         medicalRecordCount,
@@ -476,8 +691,8 @@ async function getDatabaseStatistics(spec: DatabaseSpec): Promise<DatabaseStatis
     if (general.connectionStatus === "unavailable") return unavailableDatabaseStatistics(spec)
 
     const specific = spec.kind === "customers"
-        ? await getCustomerStatistics(db)
-        : await getMedicalRecordStatistics(db, spec.careArea)
+        ? await getCustomerStatistics(db, databases.medical)
+        : await getMedicalRecordStatistics(spec.connection, spec.careArea)
     const unavailableMetricsList = [
         ...general.unavailableMetrics,
         ...specific.unavailableMetrics
@@ -633,13 +848,7 @@ async function analyzeMedicalRecords(
     }
 
     // Retrieves existing medical record partitions.
-    const partitions = await db.listCollections(
-        {
-            name: /^medicalrecords_(adult|minor)_\d{4}_(0[1-9]|1[0-2])$/,
-            type: "collection"
-        },
-        { nameOnly: true }
-    ).toArray()
+    const partitions = await getMedicalRecordPartitions(connection)
 
     // Resolves field names across different naming conventions.
     const recordId = resolveFieldExpression("recordId", "RecordID")
@@ -674,8 +883,8 @@ async function analyzeMedicalRecords(
 
     // Analyzes each partition using the selected care area.
     const results = await Promise.all(
-        partitions.map(async partition => {
-            const records = db.collection(partition.name)
+        partitions.map(async partitionName => {
+            const records = db.collection(partitionName)
 
             const [result] = await records.aggregate<PartitionAnalysis>([
                 { $match: { careArea } },
@@ -800,10 +1009,10 @@ adminRouter.get("/statistics", async (_req: Request, res: Response) => {
     })
 })
 
-// Helper function for adminRouter.get("/replication")
-// Generates a fallback response when replication status is unavailable.
-function unavailableReplicationStatus() {
+function unavailableReplicationStatus(replicaSet: string, connectionStatus: ConnectionStatus): ReplicaSetMonitoring {
     return {
+        replicaSet,
+        connectionStatus,
         availability: "unavailable",
         primaryAvailable: null,
         configuredMembers: null,
@@ -815,7 +1024,9 @@ function unavailableReplicationStatus() {
 // Helper function for adminRouter.get("/replication")
 // Analyzes Replica Set status, calculates replication lag,
 // maps member information and determines overall replication health.
-function analyzeReplicationStatus(status: ReplicaSetStatus) {
+function analyzeReplicationStatus(
+    status: ReplicaSetStatus
+): Pick<ReplicaSetMonitoring, "replicaSet" | "configuredMembers" | "healthyMembers" | "primaryAvailable" | "availability" | "members"> {
     const members = status.members ?? []
 
     // Identify the current primary and its operation timestamp.
@@ -884,12 +1095,14 @@ function analyzeReplicationStatus(status: ReplicaSetStatus) {
 }
 
 // aggregated replication health and member statistics.
-adminRouter.get("/replication", async (_req: Request, res: Response) => {
-    const connection = replicaMonitoring.ekarjala
+async function getReplicaSetMonitoring(
+    replicaSet: string,
+    connection: Connection
+): Promise<ReplicaSetMonitoring> {
     const db = connection.db
 
     if (!db || connection.readyState !== 1) {
-        return res.status(503).json(unavailableReplicationStatus())
+        return unavailableReplicationStatus(replicaSet, "unavailable")
     }
 
     try {
@@ -897,13 +1110,247 @@ adminRouter.get("/replication", async (_req: Request, res: Response) => {
             replSetGetStatus: 1
         }) as ReplicaSetStatus
 
-        return res.json(analyzeReplicationStatus(status))
+        return {
+            ...analyzeReplicationStatus(status),
+            replicaSet,
+            connectionStatus: "available"
+        }
+    } catch (error) {
+        console.error(`Admin ${replicaSet} replication status failed:`, error)
+        return unavailableReplicationStatus(replicaSet, "unavailable")
+    }
+}
+
+adminRouter.get("/replication", async (_req: Request, res: Response) => {
+    const [hus, ekarjala] = await Promise.all([
+        getReplicaSetMonitoring("husRS", replicaMonitoring.hus),
+        getReplicaSetMonitoring("ekarjalaRS", replicaMonitoring.ekarjala)
+    ])
+    return res.json({ replicaSets: [hus, ekarjala] })
+})
+
+async function getPartitionStatistics(): Promise<MedicalPartitionStatistics> {
+    const connection = databases.medical
+    const db = connection.db
+    if (!db || connection.readyState !== 1) {
+        return {
+            partitionCount: null,
+            medicalRecordCount: null,
+            adultRecordCount: null,
+            minorRecordCount: null,
+            adultCustomerCount: null,
+            minorCustomerCount: null,
+            partitions: [],
+            unavailable: true
+        }
+    }
+
+    let names: string[]
+    try {
+        names = await getMedicalRecordPartitions(connection)
+    } catch (error) {
+        console.error("Admin medical partition discovery failed:", error)
+        return {
+            partitionCount: null,
+            medicalRecordCount: null,
+            adultRecordCount: null,
+            minorRecordCount: null,
+            adultCustomerCount: null,
+            minorCustomerCount: null,
+            partitions: [],
+            unavailable: true
+        }
+    }
+
+    const customerId = resolveFieldExpression("customerId", "CustomerID")
+    const results = await Promise.all(names.map(async name => {
+        const [countResult, customerResult] = await Promise.allSettled([
+            db.collection(name).countDocuments(),
+            db.collection(name).aggregate<{ _id: unknown }>([
+                { $match: { $expr: { $ne: [customerId, null] } } },
+                { $group: { _id: customerId } }
+            ]).toArray()
+        ])
+        if (countResult.status === "rejected") {
+            console.error(`Admin partition document count failed for ${name}:`, countResult.reason)
+        }
+        if (customerResult.status === "rejected") {
+            console.error(`Admin partition customer count failed for ${name}:`, customerResult.reason)
+        }
+        const [, , year, month] = name.match(/^medicalrecords_(adult|minor)_(\d{4})_(\d{2})$/) ?? []
+        return {
+            name,
+            ageGroup: name.includes("_adult_") ? "adult" as const : "minor" as const,
+            month: year && month ? `${year}-${month}` : "Unknown",
+            documentCount: countResult.status === "fulfilled" ? countResult.value : null,
+            customerIds: customerResult.status === "fulfilled"
+                ? customerResult.value.map(({ _id }) => _id)
+                : null
+        }
+    }))
+    const availableCounts = results.filter(
+        (partition): partition is typeof partition & { documentCount: number } => partition.documentCount !== null
+    )
+    const complete = availableCounts.length === results.length
+    const customerCountsComplete = results.every(partition => partition.customerIds !== null)
+    const adultCustomers = new Set<unknown>()
+    const minorCustomers = new Set<unknown>()
+    for (const partition of results) {
+        if (partition.customerIds === null) continue
+        const customerSet = partition.ageGroup === "adult" ? adultCustomers : minorCustomers
+        partition.customerIds.forEach(customerId => customerSet.add(customerId))
+    }
+    const adultRecordCount = complete
+        ? availableCounts.filter(partition => partition.ageGroup === "adult")
+            .reduce((total, partition) => total + partition.documentCount, 0)
+        : null
+    const minorRecordCount = complete
+        ? availableCounts.filter(partition => partition.ageGroup === "minor")
+            .reduce((total, partition) => total + partition.documentCount, 0)
+        : null
+
+    return {
+        partitionCount: names.length,
+        medicalRecordCount: complete
+            ? availableCounts.reduce((total, partition) => total + partition.documentCount, 0)
+            : null,
+        adultRecordCount,
+        minorRecordCount,
+        adultCustomerCount: customerCountsComplete ? adultCustomers.size : null,
+        minorCustomerCount: customerCountsComplete ? minorCustomers.size : null,
+        partitions: results.map(({ name, ageGroup, month, documentCount }) => ({
+            name,
+            ageGroup,
+            month,
+            documentCount
+        })),
+        unavailable: !complete || !customerCountsComplete
+    }
+}
+
+adminRouter.get("/partitions", async (_req: Request, res: Response) => {
+    return res.json(await getPartitionStatistics())
+})
+
+// Retrieves document distribution across regional MongoDB shards.
+async function getShardingStatistics() {
+    const db = databases.medical.db
+
+    if (!db || databases.medical.readyState !== 1) {
+        return {
+            availability: "unavailable",
+            totalMedicalRecordCount: null,
+            shards: []
+        }
+    }
+
+    try {
+        // Retrieves configured shards.
+        const shardResult = await db.admin().command({
+            listShards: 1
+        }) as {
+            shards?: Array<{ _id: string; host: string }>
+        }
+
+        const shardMetadata = shardResult.shards ?? []
+
+        // Identifies medical record partitions.
+        const partitions = await getMedicalRecordPartitions(
+            databases.medical
+        )
+
+        const namespaces = partitions.map(
+            partition => `${db.databaseName}.${partition}`
+        )
+
+        // Retrieves actual document distribution through mongos.
+        const distribution = await databases.medical
+            .getClient()
+            .db("admin")
+            .aggregate<{
+                ns: string
+                shards: Array<{
+                    shardName: string
+                    numOwnedDocuments: number
+                }>
+            }>([
+                { $shardedDataDistribution: {} },
+                { $match: { ns: { $in: namespaces } } }
+            ]).toArray()
+
+        // Checks whether statistics exist for all partitions.
+        const reportedNamespaces = new Set(
+            distribution.map(entry => entry.ns)
+        )
+
+        let complete = namespaces.every(
+            namespace => reportedNamespaces.has(namespace)
+        )
+
+        // Combines document counts across all partitions.
+        const counts = new Map<string, number>()
+
+        for (const partition of distribution) {
+            for (const shard of partition.shards) {
+                if (typeof shard.numOwnedDocuments !== "number") {
+                    complete = false
+                    continue
+                }
+
+                counts.set(
+                    shard.shardName,
+                    (counts.get(shard.shardName) ?? 0)
+                    + shard.numOwnedDocuments
+                )
+            }
+        }
+
+        const total = [...counts.values()].reduce(
+            (sum, count) => sum + count,
+            0
+        )
+
+        // Maps shard statistics to healthcare regions.
+        const shards: ShardStatistics[] = shardMetadata.map(shard => {
+            const shardName = shard._id
+
+            const healthcareRegion = /hus/i.test(`${shardName} ${shard.host}`)
+                ? "HUS"
+                : /ekarjala/i.test(`${shardName} ${shard.host}`)
+                    ? "eKarjala"
+                    : "Unmapped"
+
+            const documentCount = counts.get(shardName) ?? 0
+
+            return {
+                shardName,
+                healthcareRegion,
+                documentCount: complete ? documentCount : null,
+                distributionPercentage: complete && total > 0
+                    ? documentCount / total * 100
+                    : null
+            }
+        })
+
+        return {
+            availability: complete ? "available" : "partial",
+            totalMedicalRecordCount: complete ? total : null,
+            shards
+        }
 
     } catch (error) {
-        console.error("Admin replication status failed:", error)
+        console.error("Admin sharding statistics failed:", error)
 
-        return res.status(503).json(unavailableReplicationStatus())
+        return {
+            availability: "unavailable",
+            totalMedicalRecordCount: null,
+            shards: []
+        }
     }
+}
+
+adminRouter.get("/sharding", async (_req: Request, res: Response) => {
+    return res.json(await getShardingStatistics())
 })
 
 // Aggregates duplicate, count, missing-field, and invalid-record metrics across regions.
@@ -1023,9 +1470,10 @@ function buildIntegrityResponse(
 // Runs the integrity analyses concurrently and combines partial or unavailable results.
 adminRouter.get("/integrity", async (_req: Request, res: Response) => {
     try {
-        const [loginResult, husResult, eKarjalaResult] =
+        const [loginResult, medicalPingResult, husResult, eKarjalaResult] =
             await Promise.allSettled([
                 registeredCustomerIds(databases.login),
+                    databases.medical.db?.command({ ping: 1 }) ?? Promise.reject(new Error("Database unavailable")),
                 analyzeMedicalRecords(databases.medical, "HUS"),
                 analyzeMedicalRecords(databases.medical, "eKarjala")
             ])
@@ -1042,8 +1490,7 @@ adminRouter.get("/integrity", async (_req: Request, res: Response) => {
             customerIntegrity,
             {
                 loginDB: isSuccess(loginResult),
-                husDB: isSuccess(husResult),
-                eKarjalaDB: isSuccess(eKarjalaResult)
+                medicalDB: isSuccess(medicalPingResult) && (hus !== null || ekarjala !== null)
             }
         ))
     } catch (error) {

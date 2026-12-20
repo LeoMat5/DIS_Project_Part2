@@ -1,8 +1,8 @@
 // Helper functions
 import bcrypt from "bcrypt"
-import {Admin, IAdmin} from "../../models/admin"
-import { Staff, IStaff } from "../../models/staff";
-import {Customer, ICustomer} from "../../models/customer"
+import {Admin, IAdmin} from "../models/admin"
+import { Staff, IStaff } from "../models/staff";
+import {Customer, ICustomer} from "../models/customer"
 
 export const getOrCreateAdmin = async () => {
     const existingAdmin = await Admin.findOne({

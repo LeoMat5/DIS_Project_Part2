@@ -68,34 +68,59 @@ RecordID;CustomerID;Date;Record;RecordedBy;Municipality;Details;Notes;UpdatedAt
 97;97;9.11.2024;Blood count follow-up;Dr. Aino Moilanen;Vantaa;standard;Dummy note: Blood count follow-up - assessment completed, relevant observations documented for clinician follow-up.;
 98;98;17.3.2020;Respiratory function test;Dr. Elias Korpela;Hyvinkää;report;Dummy note: Respiratory function test - assessment completed, relevant observations documented for clinician follow-up.;
 100;100;6.8.2022;Spine X-ray;Dr. Matias Laakso;Porvoo;report;Dummy note: Spine X-ray - diagnostic procedure completed, findings documented for clinician review.;
-170;1000000;1.1.2025;Allergy test;Dr. Pertti Perttilä;Tuusula;standard;Dummy note: Allergy test - assessment completed, relevant observations documented for clinician follow-up.;
-171;4;1.1.2025;Annual health check;Dr. Anna Korhonen;Helsinki;standard;Dummy note: Annual health check - assessment completed, relevant observations documented for clinician follow-up.;
-172;5;1.1.2025;Heart examination;Dr. Jussi Virtanen;Hyvinkää;standard;Dummy note: Heart examination - assessment completed, relevant observations documented for clinician follow-up.;
-173;6;1.1.2025;Vaccination;Dr. Laura Nieminen;Lohja;standard;Dummy note: Vaccination - vaccine administered, routine post-vaccination guidance documented.;
-174;7;1.1.2025;Thyroid test;Dr. Mikko Lehtinen;Helsinki;standard;Dummy note: Thyroid test - assessment completed, relevant observations documented for clinician follow-up.;
-175;8;1.1.2025;Cardiac ultrasound;Dr. Sanna Hämäläinen;Espoo;report;Dummy note: Cardiac ultrasound - diagnostic procedure completed, findings documented for clinician review.;
-176;9;1.1.2025;Blood count test;Dr. Petri Laine;Vantaa;standard;Dummy note: Blood count test - assessment completed, relevant observations documented for clinician follow-up.;
-177;10;1.1.2025;Eye examination;Dr. Elina Rantanen;Hyvinkää;standard;Dummy note: Eye examination - assessment completed, relevant observations documented for clinician follow-up.;
-178;12;1.1.2025;Skin examination;Dr. Kaisa Salonen;Porvoo;standard;Dummy note: Skin examination - assessment completed, relevant observations documented for clinician follow-up.;
-179;13;1.1.2025;Lipid profile test;Dr. Ville Tuominen;Lohja;standard;Dummy note: Lipid profile test - assessment completed, relevant observations documented for clinician follow-up.;
-180;15;1.1.2025;Neurological examination;Dr. Olli Salo;Hyvinkää;standard;Dummy note: Neurological examination - assessment completed, relevant observations documented for clinician follow-up.;
-181;16;1.1.2025;Joint mobility assessment;Dr. Noora Aaltonen;Helsinki;standard;Dummy note: Joint mobility assessment - assessment completed, relevant observations documented for clinician follow-up.;
-182;17;1.1.2025;Dental cleaning;Dr. Eero Peltonen;Helsinki;standard;Dummy note: Dental cleaning - cleaning completed, routine care guidance documented.;
-183;19;1.1.2025;Allergy test;Dr. Timo Seppälä;Porvoo;standard;Dummy note: Allergy test - assessment completed, relevant observations documented for clinician follow-up.;
-184;20;1.1.2025;Chest X-ray;Dr. Johanna Miettinen;Lohja;report;Dummy note: Chest X-ray - diagnostic procedure completed, findings documented for clinician review.;
-185;22;1.1.2025;Heart examination;Dr. Veera Mattila;Lohja;standard;Dummy note: Heart examination - assessment completed, relevant observations documented for clinician follow-up.;
-186;26;1.1.2025;Kidney function test;Dr. Iida Laitinen;Helsinki;standard;Dummy note: Kidney function test - assessment completed, relevant observations documented for clinician follow-up.;
-187;27;1.1.2025;Sleep examination;Dr. Marko Moilanen;Hyvinkää;standard;Dummy note: Sleep examination - assessment completed, relevant observations documented for clinician follow-up.;
-188;28;1.1.2025;Physical therapy assessment;Dr. Sofia Laakso;Lohja;standard;Dummy note: Physical therapy assessment - assessment completed, relevant observations documented for clinician follow-up.;
-189;29;1.1.2025;Vitamin D test;Dr. Heikki Ahonen;Helsinki;standard;Dummy note: Vitamin D test - assessment completed, relevant observations documented for clinician follow-up.;
-190;30;1.1.2025;Skin examination;Dr. Minna Hakkarainen;Espoo;standard;Dummy note: Skin examination - assessment completed, relevant observations documented for clinician follow-up.;
-191;31;1.1.2025;Lipid profile test;Dr. Janne Räsänen;Vantaa;standard;Dummy note: Lipid profile test - assessment completed, relevant observations documented for clinician follow-up.;
-192;32;1.1.2025;Migraine follow-up;Dr. Katja Leppänen;Hyvinkää;standard;Dummy note: Migraine follow-up - assessment completed, relevant observations documented for clinician follow-up.;
-193;34;1.1.2025;Joint mobility assessment;Dr. Anni Kivinen;Porvoo;standard;Dummy note: Joint mobility assessment - assessment completed, relevant observations documented for clinician follow-up.;
-194;35;1.1.2025;Dental cleaning;Dr. Pekka Hänninen;Lohja;standard;Dummy note: Dental cleaning - cleaning completed, routine care guidance documented.;
-195;37;1.1.2025;Allergy test;Dr. Risto Aro;Hyvinkää;standard;Dummy note: Allergy test - assessment completed, relevant observations documented for clinician follow-up.;
-196;38;1.1.2025;Chest X-ray;Dr. Helmi Peltola;Helsinki;report;Dummy note: Chest X-ray - diagnostic procedure completed, findings documented for clinician review.;
-197;39;1.1.2025;Routine health check;Dr. Kalle Koskinen;Helsinki;standard;Dummy note: Routine health check - assessment completed, relevant observations documented for clinician follow-up.;
-198;41;1.1.2025;Vaccination;Dr. Mika Korpela;Porvoo;standard;Dummy note: Vaccination - vaccine administered, routine post-vaccination guidance documented.;
-199;42;1.1.2025;Thyroid test;Dr. Sini Mustonen;Lohja;standard;Dummy note: Thyroid test - assessment completed, relevant observations documented for clinician follow-up.;
-200;44;1.1.2025;Sleep examination;Dr. Enni Turunen;Lohja;standard;Dummy note: Sleep examination - assessment completed, relevant observations documented for clinician follow-up.;
+170;1000000;05.05.2024;Allergy test;Dr. Pertti Perttilä;Tuusula;standard;Dummy note: Allergy test - assessment completed, relevant observations documented for clinician follow-up.;
+171;4;27.05.2024;Annual health check;Dr. Anna Korhonen;Helsinki;standard;Dummy note: Annual health check - assessment completed, relevant observations documented for clinician follow-up.;
+172;5;14.07.2019;Heart examination;Dr. Jussi Virtanen;Hyvinkää;standard;Dummy note: Heart examination - assessment completed, relevant observations documented for clinician follow-up.;
+173;6;18.11.2021;Vaccination;Dr. Laura Nieminen;Lohja;standard;Dummy note: Vaccination - vaccine administered, routine post-vaccination guidance documented.;
+174;7;13.10.2022;Thyroid test;Dr. Mikko Lehtinen;Helsinki;standard;Dummy note: Thyroid test - assessment completed, relevant observations documented for clinician follow-up.;
+175;8;18.05.2019;Cardiac ultrasound;Dr. Sanna Hämäläinen;Espoo;report;Dummy note: Cardiac ultrasound - diagnostic procedure completed, findings documented for clinician review.;
+176;9;17.12.2021;Blood count test;Dr. Petri Laine;Vantaa;standard;Dummy note: Blood count test - assessment completed, relevant observations documented for clinician follow-up.;
+177;10;15.03.2022;Eye examination;Dr. Elina Rantanen;Hyvinkää;standard;Dummy note: Eye examination - assessment completed, relevant observations documented for clinician follow-up.;
+178;12;17.03.2020;Skin examination;Dr. Kaisa Salonen;Porvoo;standard;Dummy note: Skin examination - assessment completed, relevant observations documented for clinician follow-up.;
+179;13;06.08.2022;Lipid profile test;Dr. Ville Tuominen;Lohja;standard;Dummy note: Lipid profile test - assessment completed, relevant observations documented for clinician follow-up.;
+180;15;01.05.2025;Neurological examination;Dr. Olli Salo;Hyvinkää;standard;Dummy note: Neurological examination - assessment completed, relevant observations documented for clinician follow-up.;
+181;16;06.08.2022;Joint mobility assessment;Dr. Noora Aaltonen;Helsinki;standard;Dummy note: Joint mobility assessment - assessment completed, relevant observations documented for clinician follow-up.;
+182;17;15.03.2022;Dental cleaning;Dr. Eero Peltonen;Helsinki;standard;Dummy note: Dental cleaning - cleaning completed, routine care guidance documented.;
+183;19;21.10.2022;Allergy test;Dr. Timo Seppälä;Porvoo;standard;Dummy note: Allergy test - assessment completed, relevant observations documented for clinician follow-up.;
+184;20;17.03.2020;Chest X-ray;Dr. Johanna Miettinen;Lohja;report;Dummy note: Chest X-ray - diagnostic procedure completed, findings documented for clinician review.;
+185;22;08.05.2024;Heart examination;Dr. Veera Mattila;Lohja;standard;Dummy note: Heart examination - assessment completed, relevant observations documented for clinician follow-up.;
+186;26;07.03.2023;Kidney function test;Dr. Iida Laitinen;Helsinki;standard;Dummy note: Kidney function test - assessment completed, relevant observations documented for clinician follow-up.;
+187;27;13.08.2017;Sleep examination;Dr. Marko Moilanen;Hyvinkää;standard;Dummy note: Sleep examination - assessment completed, relevant observations documented for clinician follow-up.;
+188;28;28.10.2023;Physical therapy assessment;Dr. Sofia Laakso;Lohja;standard;Dummy note: Physical therapy assessment - assessment completed, relevant observations documented for clinician follow-up.;
+189;29;25.02.2024;Vitamin D test;Dr. Heikki Ahonen;Helsinki;standard;Dummy note: Vitamin D test - assessment completed, relevant observations documented for clinician follow-up.;
+190;30;08.09.2023;Skin examination;Dr. Minna Hakkarainen;Espoo;standard;Dummy note: Skin examination - assessment completed, relevant observations documented for clinician follow-up.;
+191;31;21.09.2018;Lipid profile test;Dr. Janne Räsänen;Vantaa;standard;Dummy note: Lipid profile test - assessment completed, relevant observations documented for clinician follow-up.;
+192;32;22.07.2024;Migraine follow-up;Dr. Katja Leppänen;Hyvinkää;standard;Dummy note: Migraine follow-up - assessment completed, relevant observations documented for clinician follow-up.;
+193;34;29.04.2024;Joint mobility assessment;Dr. Anni Kivinen;Porvoo;standard;Dummy note: Joint mobility assessment - assessment completed, relevant observations documented for clinician follow-up.;
+194;35;07.07.2023;Dental cleaning;Dr. Pekka Hänninen;Lohja;standard;Dummy note: Dental cleaning - cleaning completed, routine care guidance documented.;
+195;37;13.10.2022;Allergy test;Dr. Risto Aro;Hyvinkää;standard;Dummy note: Allergy test - assessment completed, relevant observations documented for clinician follow-up.;
+196;38;12.04.2023;Chest X-ray;Dr. Helmi Peltola;Helsinki;report;Dummy note: Chest X-ray - diagnostic procedure completed, findings documented for clinician review.;
+197;39;20.02.2023;Routine health check;Dr. Kalle Koskinen;Helsinki;standard;Dummy note: Routine health check - assessment completed, relevant observations documented for clinician follow-up.;
+198;41;06.01.2020;Vaccination;Dr. Mika Korpela;Porvoo;standard;Dummy note: Vaccination - vaccine administered, routine post-vaccination guidance documented.;
+199;42;19.02.2022;Thyroid test;Dr. Sini Mustonen;Lohja;standard;Dummy note: Thyroid test - assessment completed, relevant observations documented for clinician follow-up.;
+200;44;08.04.2023;Sleep examination;Dr. Enni Turunen;Lohja;standard;Dummy note: Sleep examination - assessment completed, relevant observations documented for clinician follow-up.;
+201;1000001;16.05.2023;Routine minor health check;Nurse HUS 01;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;16.05.2023
+202;1000002;11.08.2022;Routine minor health check;Nurse HUS 02;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;11.08.2022
+203;1000003;24.12.2015;Routine minor health check;Nurse HUS 03;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;24.12.2015
+204;1000004;23.11.2022;Routine minor health check;Nurse HUS 04;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;23.11.2022
+205;1000005;09.01.2022;Routine minor health check;Nurse HUS 05;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;09.01.2022
+206;1000006;02.12.2023;Routine minor health check;Nurse HUS 06;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;02.12.2023
+207;1000007;22.07.2024;Routine minor health check;Nurse HUS 07;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;22.07.2024
+208;1000008;24.09.2023;Routine minor health check;Nurse HUS 08;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;24.09.2023
+209;1000009;18.04.2021;Routine minor health check;Nurse HUS 09;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;18.04.2021
+210;1000010;28.06.2021;Routine minor health check;Nurse HUS 10;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;28.06.2021
+211;1000011;19.10.2020;Routine minor health check;Nurse HUS 11;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;19.10.2020
+212;1000012;04.01.2024;Routine minor health check;Nurse HUS 12;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;04.01.2024
+213;1000013;20.12.2021;Routine minor health check;Nurse HUS 13;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;20.12.2021
+214;1000014;30.01.2024;Routine minor health check;Nurse HUS 14;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;30.01.2024
+215;1000015;14.02.2022;Routine minor health check;Nurse HUS 15;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;14.02.2022
+216;1000016;03.03.2024;Routine minor health check;Nurse HUS 16;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;03.03.2024
+217;1000017;27.02.2020;Routine minor health check;Nurse HUS 17;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;27.02.2020
+218;1000018;06.05.2024;Routine minor health check;Nurse HUS 18;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;06.05.2024
+219;1000019;16.04.2022;Routine minor health check;Nurse HUS 19;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;16.04.2022
+220;1000020;11.05.2022;Routine minor health check;Nurse HUS 20;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;11.05.2022
+221;1000021;06.09.2019;Routine minor health check;Nurse HUS 21;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;06.09.2019
+222;1000022;10.07.2024;Routine minor health check;Nurse HUS 22;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;10.07.2024
+223;1000023;23.06.2019;Routine minor health check;Nurse HUS 23;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;23.06.2019
+224;1000024;02.06.2024;Routine minor health check;Nurse HUS 24;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;02.06.2024
+225;1000025;03.09.2019;Routine minor health check;Nurse HUS 25;Helsinki;Synthetic nursing assessment for test data.;Synthetic fixture.;03.09.2019

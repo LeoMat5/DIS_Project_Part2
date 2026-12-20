@@ -30,68 +30,68 @@ RecordID;CustomerID;Date;Record;RecordedBy;Municipality;Details;Notes;UpdatedAt
 90;90;8.4.2023;Chest examination;Dr. Maksim Tuominen;Parikkala;standard;Dummy note: Chest examination - assessment completed, relevant observations documented for clinician follow-up.;
 91;91;19.12.2020;Eye examination;Dr. Alisa Jokinen;Parikkala;standard;Dummy note: Eye examination - assessment completed, relevant observations documented for clinician follow-up.;
 99;99;23.5.2023;Migraine follow-up;Dr. Venla Heikkinen;Lappeenranta;standard;Dummy note: Migraine follow-up - assessment completed, relevant observations documented for clinician follow-up.;
-101;1000000;1.1.2025;Allergy test;Dr. Matti Mattila;Lappeenranta;standard;Dummy note: Allergy test - assessment completed, relevant observations documented for clinician follow-up.;
-102;1000000;31.1.2025;Dental examination;Dr. Matti Mattila;Lappeenranta;standard;Dummy note: Dental examination - assessment completed, relevant observations documented for clinician follow-up.;
-103;11;1.1.2025;Cardiac ultrasound;Dr. Antti Kinnunen;Lappeenranta;report;Dummy note: Cardiac ultrasound - diagnostic procedure completed, findings documented for clinician review.;
-104;14;1.1.2025;Eye examination;Dr. Maria Jokinen;Lappeenranta;standard;Dummy note: Eye examination - assessment completed, relevant observations documented for clinician follow-up.;
-105;18;1.1.2025;Lipid profile test;Dr. Riikka Kallio;Lappeenranta;standard;Dummy note: Lipid profile test - assessment completed, relevant observations documented for clinician follow-up.;
-106;21;1.1.2025;Blood glucose test;Dr. Sami Karjalainen;Lappeenranta;standard;Dummy note: Blood glucose test - assessment completed, relevant observations documented for clinician follow-up.;
-107;23;1.1.2025;Dental cleaning;Dr. Lauri Hiltunen;Lappeenranta;standard;Dummy note: Dental cleaning - cleaning completed, routine care guidance documented.;
-108;24;1.1.2025;Blood test;Dr. Aino Kettunen;Parikkala;standard;Dummy note: Blood test - assessment completed, relevant observations documented for clinician follow-up.;
-109;25;1.1.2025;Dental examination;Dr. Juha Nurmi;Parikkala;standard;Dummy note: Dental examination - assessment completed, relevant observations documented for clinician follow-up.;
-110;33;1.1.2025;Kidney function test;Dr. Niko Pitkänen;Lappeenranta;standard;Dummy note: Kidney function test - assessment completed, relevant observations documented for clinician follow-up.;
-111;36;1.1.2025;Physical therapy assessment;Dr. Sara Ojala;Lappeenranta;standard;Dummy note: Physical therapy assessment - assessment completed, relevant observations documented for clinician follow-up.;
-112;40;1.1.2025;Hearing test;Dr. Laura Järvinen;Lappeenranta;standard;Dummy note: Hearing test - assessment completed, relevant observations documented for clinician follow-up.;
-113;43;1.1.2025;Neurological examination;Dr. Arto Hakala;Lappeenranta;standard;Dummy note: Neurological examination - assessment completed, relevant observations documented for clinician follow-up.;
-114;45;1.1.2025;Heart rhythm test;Dr. Toni Rautiainen;Lappeenranta;standard;Dummy note: Heart rhythm test - assessment completed, relevant observations documented for clinician follow-up.;
-115;46;1.1.2025;Blood pressure follow-up;Dr. Ella Honkanen;Parikkala;standard;Dummy note: Blood pressure follow-up - assessment completed, relevant observations documented for clinician follow-up.;
-116;47;1.1.2025;Allergy test;Dr. Jere Manner;Parikkala;standard;Dummy note: Allergy test - assessment completed, relevant observations documented for clinician follow-up.;
-117;55;1.1.2025;Thyroid test;Dr. Hanna Kinnari;Lappeenranta;standard;Dummy note: Thyroid test - assessment completed, relevant observations documented for clinician follow-up.;
-118;58;1.1.2025;Blood count test;Dr. Samuli Vartiainen;Lappeenranta;standard;Dummy note: Blood count test - assessment completed, relevant observations documented for clinician follow-up.;
-119;62;1.1.2025;Skin examination;Dr. Eetu Salminen;Lappeenranta;standard;Dummy note: Skin examination - assessment completed, relevant observations documented for clinician follow-up.;
-120;65;1.1.2025;Migraine follow-up;Dr. Olivia Hietala;Lappeenranta;standard;Dummy note: Migraine follow-up - assessment completed, relevant observations documented for clinician follow-up.;
-121;67;1.1.2025;Joint mobility assessment;Dr. Anniina Salovaara;Lappeenranta;standard;Dummy note: Joint mobility assessment - assessment completed, relevant observations documented for clinician follow-up.;
-122;68;1.1.2025;Dental cleaning;Dr. Rami Jokela;Parikkala;standard;Dummy note: Dental cleaning - cleaning completed, routine care guidance documented.;
-123;69;1.1.2025;Blood test;Dr. Tuuli Paasikivi;Parikkala;standard;Dummy note: Blood test - assessment completed, relevant observations documented for clinician follow-up.;
-124;77;1.1.2025;Diabetes screening;Dr. Pinja Kallio;Lappeenranta;standard;Dummy note: Diabetes screening - assessment completed, relevant observations documented for clinician follow-up.;
-125;80;1.1.2025;Sleep examination;Dr. Roope Niemi;Lappeenranta;standard;Dummy note: Sleep examination - assessment completed, relevant observations documented for clinician follow-up.;
-126;84;1.1.2025;Respiratory examination;Dr. Eemil Lehtinen;Lappeenranta;standard;Dummy note: Respiratory examination - assessment completed, relevant observations documented for clinician follow-up.;
-127;87;1.1.2025;Lung function test;Dr. Lotta Peltonen;Lappeenranta;standard;Dummy note: Lung function test - assessment completed, relevant observations documented for clinician follow-up.;
-128;89;1.1.2025;Blood glucose test;Dr. Viivi Mattila;Lappeenranta;standard;Dummy note: Blood glucose test - assessment completed, relevant observations documented for clinician follow-up.;
-129;90;1.1.2025;Heart rhythm test;Dr. Maksim Tuominen;Parikkala;standard;Dummy note: Heart rhythm test - assessment completed, relevant observations documented for clinician follow-up.;
-130;91;1.1.2025;Blood pressure follow-up;Dr. Alisa Jokinen;Parikkala;standard;Dummy note: Blood pressure follow-up - assessment completed, relevant observations documented for clinician follow-up.;
-131;99;1.1.2025;Vaccination;Dr. Venla Heikkinen;Lappeenranta;standard;Dummy note: Vaccination - vaccine administered, routine post-vaccination guidance documented.;
+101;1000000;15.06.2018;Allergy test;Dr. Matti Mattila;Lappeenranta;standard;Dummy note: Allergy test - assessment completed, relevant observations documented for clinician follow-up.;
+102;1000000;09.04.2020;Dental examination;Dr. Matti Mattila;Lappeenranta;standard;Dummy note: Dental examination - assessment completed, relevant observations documented for clinician follow-up.;
+103;11;19.08.2018;Cardiac ultrasound;Dr. Antti Kinnunen;Lappeenranta;report;Dummy note: Cardiac ultrasound - diagnostic procedure completed, findings documented for clinician review.;
+104;14;30.03.2021;Eye examination;Dr. Maria Jokinen;Lappeenranta;standard;Dummy note: Eye examination - assessment completed, relevant observations documented for clinician follow-up.;
+105;18;14.11.2023;Lipid profile test;Dr. Riikka Kallio;Lappeenranta;standard;Dummy note: Lipid profile test - assessment completed, relevant observations documented for clinician follow-up.;
+106;21;10.07.2024;Blood glucose test;Dr. Sami Karjalainen;Lappeenranta;standard;Dummy note: Blood glucose test - assessment completed, relevant observations documented for clinician follow-up.;
+107;23;12.10.2022;Dental cleaning;Dr. Lauri Hiltunen;Lappeenranta;standard;Dummy note: Dental cleaning - cleaning completed, routine care guidance documented.;
+108;24;24.02.2023;Blood test;Dr. Aino Kettunen;Parikkala;standard;Dummy note: Blood test - assessment completed, relevant observations documented for clinician follow-up.;
+109;25;01.04.2025;Dental examination;Dr. Juha Nurmi;Parikkala;standard;Dummy note: Dental examination - assessment completed, relevant observations documented for clinician follow-up.;
+110;33;25.01.2022;Kidney function test;Dr. Niko Pitkänen;Lappeenranta;standard;Dummy note: Kidney function test - assessment completed, relevant observations documented for clinician follow-up.;
+111;36;24.02.2023;Physical therapy assessment;Dr. Sara Ojala;Lappeenranta;standard;Dummy note: Physical therapy assessment - assessment completed, relevant observations documented for clinician follow-up.;
+112;40;15.05.2020;Hearing test;Dr. Laura Järvinen;Lappeenranta;standard;Dummy note: Hearing test - assessment completed, relevant observations documented for clinician follow-up.;
+113;43;08.08.2022;Neurological examination;Dr. Arto Hakala;Lappeenranta;standard;Dummy note: Neurological examination - assessment completed, relevant observations documented for clinician follow-up.;
+114;45;27.02.2020;Heart rhythm test;Dr. Toni Rautiainen;Lappeenranta;standard;Dummy note: Heart rhythm test - assessment completed, relevant observations documented for clinician follow-up.;
+115;46;27.09.2020;Blood pressure follow-up;Dr. Ella Honkanen;Parikkala;standard;Dummy note: Blood pressure follow-up - assessment completed, relevant observations documented for clinician follow-up.;
+116;47;26.05.2022;Allergy test;Dr. Jere Manner;Parikkala;standard;Dummy note: Allergy test - assessment completed, relevant observations documented for clinician follow-up.;
+117;55;18.04.2021;Thyroid test;Dr. Hanna Kinnari;Lappeenranta;standard;Dummy note: Thyroid test - assessment completed, relevant observations documented for clinician follow-up.;
+118;58;17.08.2021;Blood count test;Dr. Samuli Vartiainen;Lappeenranta;standard;Dummy note: Blood count test - assessment completed, relevant observations documented for clinician follow-up.;
+119;62;29.08.2022;Skin examination;Dr. Eetu Salminen;Lappeenranta;standard;Dummy note: Skin examination - assessment completed, relevant observations documented for clinician follow-up.;
+120;65;03.10.2020;Migraine follow-up;Dr. Olivia Hietala;Lappeenranta;standard;Dummy note: Migraine follow-up - assessment completed, relevant observations documented for clinician follow-up.;
+121;67;28.10.2023;Joint mobility assessment;Dr. Anniina Salovaara;Lappeenranta;standard;Dummy note: Joint mobility assessment - assessment completed, relevant observations documented for clinician follow-up.;
+122;68;17.01.2024;Dental cleaning;Dr. Rami Jokela;Parikkala;standard;Dummy note: Dental cleaning - cleaning completed, routine care guidance documented.;
+123;69;02.11.2023;Blood test;Dr. Tuuli Paasikivi;Parikkala;standard;Dummy note: Blood test - assessment completed, relevant observations documented for clinician follow-up.;
+124;77;14.01.2023;Diabetes screening;Dr. Pinja Kallio;Lappeenranta;standard;Dummy note: Diabetes screening - assessment completed, relevant observations documented for clinician follow-up.;
+125;80;03.10.2020;Sleep examination;Dr. Roope Niemi;Lappeenranta;standard;Dummy note: Sleep examination - assessment completed, relevant observations documented for clinician follow-up.;
+126;84;23.05.2023;Respiratory examination;Dr. Eemil Lehtinen;Lappeenranta;standard;Dummy note: Respiratory examination - assessment completed, relevant observations documented for clinician follow-up.;
+127;87;19.12.2020;Lung function test;Dr. Lotta Peltonen;Lappeenranta;standard;Dummy note: Lung function test - assessment completed, relevant observations documented for clinician follow-up.;
+128;89;02.12.2023;Blood glucose test;Dr. Viivi Mattila;Lappeenranta;standard;Dummy note: Blood glucose test - assessment completed, relevant observations documented for clinician follow-up.;
+129;90;03.07.2019;Heart rhythm test;Dr. Maksim Tuominen;Parikkala;standard;Dummy note: Heart rhythm test - assessment completed, relevant observations documented for clinician follow-up.;
+130;91;28.06.2021;Blood pressure follow-up;Dr. Alisa Jokinen;Parikkala;standard;Dummy note: Blood pressure follow-up - assessment completed, relevant observations documented for clinician follow-up.;
+131;99;31.05.2025;Vaccination;Dr. Venla Heikkinen;Lappeenranta;standard;Dummy note: Vaccination - vaccine administered, routine post-vaccination guidance documented.;
 132;1000000;2.3.2025;Chest X-ray;Dr. Matti Mattila;Lappeenranta;report;Dummy note: Chest X-ray - diagnostic procedure completed, findings documented for clinician review.;
 133;1000000;1.4.2025;Annual health check;Dr. Matti Mattila;Lappeenranta;standard;Dummy note: Annual health check - assessment completed, relevant observations documented for clinician follow-up.;
-134;11;31.1.2025;Sleep examination;Dr. Antti Kinnunen;Lappeenranta;standard;Dummy note: Sleep examination - assessment completed, relevant observations documented for clinician follow-up.;
-135;14;31.1.2025;Vitamin D test;Dr. Maria Jokinen;Lappeenranta;standard;Dummy note: Vitamin D test - assessment completed, relevant observations documented for clinician follow-up.;
-136;18;31.1.2025;Lung function test;Dr. Riikka Kallio;Lappeenranta;standard;Dummy note: Lung function test - assessment completed, relevant observations documented for clinician follow-up.;
-137;21;31.1.2025;Joint mobility assessment;Dr. Sami Karjalainen;Lappeenranta;standard;Dummy note: Joint mobility assessment - assessment completed, relevant observations documented for clinician follow-up.;
-138;23;31.1.2025;Blood pressure follow-up;Dr. Lauri Hiltunen;Lappeenranta;standard;Dummy note: Blood pressure follow-up - assessment completed, relevant observations documented for clinician follow-up.;
-139;24;31.1.2025;Allergy test;Dr. Aino Kettunen;Parikkala;standard;Dummy note: Allergy test - assessment completed, relevant observations documented for clinician follow-up.;
-140;25;31.1.2025;Chest X-ray;Dr. Juha Nurmi;Parikkala;report;Dummy note: Chest X-ray - diagnostic procedure completed, findings documented for clinician review.;
-141;33;31.1.2025;Cardiac ultrasound;Dr. Niko Pitkänen;Lappeenranta;report;Dummy note: Cardiac ultrasound - diagnostic procedure completed, findings documented for clinician review.;
-142;36;31.1.2025;Eye examination;Dr. Sara Ojala;Lappeenranta;standard;Dummy note: Eye examination - assessment completed, relevant observations documented for clinician follow-up.;
-143;40;31.1.2025;Lipid profile test;Dr. Laura Järvinen;Lappeenranta;standard;Dummy note: Lipid profile test - assessment completed, relevant observations documented for clinician follow-up.;
-144;43;31.1.2025;Blood glucose test;Dr. Arto Hakala;Lappeenranta;standard;Dummy note: Blood glucose test - assessment completed, relevant observations documented for clinician follow-up.;
-145;45;31.1.2025;Dental cleaning;Dr. Toni Rautiainen;Lappeenranta;standard;Dummy note: Dental cleaning - cleaning completed, routine care guidance documented.;
-146;46;31.1.2025;Blood test;Dr. Ella Honkanen;Parikkala;standard;Dummy note: Blood test - assessment completed, relevant observations documented for clinician follow-up.;
-147;47;31.1.2025;Dental examination;Dr. Jere Manner;Parikkala;standard;Dummy note: Dental examination - assessment completed, relevant observations documented for clinician follow-up.;
-148;55;31.1.2025;Kidney function test;Dr. Hanna Kinnari;Lappeenranta;standard;Dummy note: Kidney function test - assessment completed, relevant observations documented for clinician follow-up.;
-149;58;31.1.2025;Physical therapy assessment;Dr. Samuli Vartiainen;Lappeenranta;standard;Dummy note: Physical therapy assessment - assessment completed, relevant observations documented for clinician follow-up.;
-150;62;31.1.2025;Hearing test;Dr. Eetu Salminen;Lappeenranta;standard;Dummy note: Hearing test - assessment completed, relevant observations documented for clinician follow-up.;
-151;65;31.1.2025;Blood glucose test;Dr. Olivia Hietala;Lappeenranta;standard;Dummy note: Blood glucose test - assessment completed, relevant observations documented for clinician follow-up.;
-152;67;31.1.2025;Heart rhythm test;Dr. Anniina Salovaara;Lappeenranta;standard;Dummy note: Heart rhythm test - assessment completed, relevant observations documented for clinician follow-up.;
-153;68;31.1.2025;Blood pressure follow-up;Dr. Rami Jokela;Parikkala;standard;Dummy note: Blood pressure follow-up - assessment completed, relevant observations documented for clinician follow-up.;
-154;69;31.1.2025;Allergy test;Dr. Tuuli Paasikivi;Parikkala;standard;Dummy note: Allergy test - assessment completed, relevant observations documented for clinician follow-up.;
-155;77;31.1.2025;Thyroid test;Dr. Pinja Kallio;Lappeenranta;standard;Dummy note: Thyroid test - assessment completed, relevant observations documented for clinician follow-up.;
-156;80;31.1.2025;Blood count test;Dr. Roope Niemi;Lappeenranta;standard;Dummy note: Blood count test - assessment completed, relevant observations documented for clinician follow-up.;
-157;84;31.1.2025;Skin examination;Dr. Eemil Lehtinen;Lappeenranta;standard;Dummy note: Skin examination - assessment completed, relevant observations documented for clinician follow-up.;
-158;87;31.1.2025;Migraine follow-up;Dr. Lotta Peltonen;Lappeenranta;standard;Dummy note: Migraine follow-up - assessment completed, relevant observations documented for clinician follow-up.;
-159;89;31.1.2025;Joint mobility assessment;Dr. Viivi Mattila;Lappeenranta;standard;Dummy note: Joint mobility assessment - assessment completed, relevant observations documented for clinician follow-up.;
-160;90;31.1.2025;Dental cleaning;Dr. Maksim Tuominen;Parikkala;standard;Dummy note: Dental cleaning - cleaning completed, routine care guidance documented.;
-161;91;31.1.2025;Blood test;Dr. Alisa Jokinen;Parikkala;standard;Dummy note: Blood test - assessment completed, relevant observations documented for clinician follow-up.;
-162;99;31.1.2025;Diabetes screening;Dr. Venla Heikkinen;Lappeenranta;standard;Dummy note: Diabetes screening - assessment completed, relevant observations documented for clinician follow-up.;
+134;11;13.03.2018;Sleep examination;Dr. Antti Kinnunen;Lappeenranta;standard;Dummy note: Sleep examination - assessment completed, relevant observations documented for clinician follow-up.;
+135;14;04.12.2023;Vitamin D test;Dr. Maria Jokinen;Lappeenranta;standard;Dummy note: Vitamin D test - assessment completed, relevant observations documented for clinician follow-up.;
+136;18;09.12.2022;Lung function test;Dr. Riikka Kallio;Lappeenranta;standard;Dummy note: Lung function test - assessment completed, relevant observations documented for clinician follow-up.;
+137;21;20.02.2023;Joint mobility assessment;Dr. Sami Karjalainen;Lappeenranta;standard;Dummy note: Joint mobility assessment - assessment completed, relevant observations documented for clinician follow-up.;
+138;23;21.08.2018;Blood pressure follow-up;Dr. Lauri Hiltunen;Lappeenranta;standard;Dummy note: Blood pressure follow-up - assessment completed, relevant observations documented for clinician follow-up.;
+139;24;09.09.2020;Allergy test;Dr. Aino Kettunen;Parikkala;standard;Dummy note: Allergy test - assessment completed, relevant observations documented for clinician follow-up.;
+140;25;12.04.2023;Chest X-ray;Dr. Juha Nurmi;Parikkala;report;Dummy note: Chest X-ray - diagnostic procedure completed, findings documented for clinician review.;
+141;33;16.07.2020;Cardiac ultrasound;Dr. Niko Pitkänen;Lappeenranta;report;Dummy note: Cardiac ultrasound - diagnostic procedure completed, findings documented for clinician review.;
+142;36;05.02.2024;Eye examination;Dr. Sara Ojala;Lappeenranta;standard;Dummy note: Eye examination - assessment completed, relevant observations documented for clinician follow-up.;
+143;40;09.12.2022;Lipid profile test;Dr. Laura Järvinen;Lappeenranta;standard;Dummy note: Lipid profile test - assessment completed, relevant observations documented for clinician follow-up.;
+144;43;08.04.2023;Blood glucose test;Dr. Arto Hakala;Lappeenranta;standard;Dummy note: Blood glucose test - assessment completed, relevant observations documented for clinician follow-up.;
+145;45;09.09.2020;Dental cleaning;Dr. Toni Rautiainen;Lappeenranta;standard;Dummy note: Dental cleaning - cleaning completed, routine care guidance documented.;
+146;46;06.01.2020;Blood test;Dr. Ella Honkanen;Parikkala;standard;Dummy note: Blood test - assessment completed, relevant observations documented for clinician follow-up.;
+147;47;07.03.2023;Dental examination;Dr. Jere Manner;Parikkala;standard;Dummy note: Dental examination - assessment completed, relevant observations documented for clinician follow-up.;
+148;55;06.03.2023;Kidney function test;Dr. Hanna Kinnari;Lappeenranta;standard;Dummy note: Kidney function test - assessment completed, relevant observations documented for clinician follow-up.;
+149;58;05.04.2020;Physical therapy assessment;Dr. Samuli Vartiainen;Lappeenranta;standard;Dummy note: Physical therapy assessment - assessment completed, relevant observations documented for clinician follow-up.;
+150;62;09.11.2024;Hearing test;Dr. Eetu Salminen;Lappeenranta;standard;Dummy note: Hearing test - assessment completed, relevant observations documented for clinician follow-up.;
+151;65;31.01.2021;Blood glucose test;Dr. Olivia Hietala;Lappeenranta;standard;Dummy note: Blood glucose test - assessment completed, relevant observations documented for clinician follow-up.;
+152;67;26.08.2019;Heart rhythm test;Dr. Anniina Salovaara;Lappeenranta;standard;Dummy note: Heart rhythm test - assessment completed, relevant observations documented for clinician follow-up.;
+153;68;05.05.2024;Blood pressure follow-up;Dr. Rami Jokela;Parikkala;standard;Dummy note: Blood pressure follow-up - assessment completed, relevant observations documented for clinician follow-up.;
+154;69;11.08.2022;Allergy test;Dr. Tuuli Paasikivi;Parikkala;standard;Dummy note: Allergy test - assessment completed, relevant observations documented for clinician follow-up.;
+155;77;21.10.2022;Thyroid test;Dr. Pinja Kallio;Lappeenranta;standard;Dummy note: Thyroid test - assessment completed, relevant observations documented for clinician follow-up.;
+156;80;05.02.2024;Blood count test;Dr. Roope Niemi;Lappeenranta;standard;Dummy note: Blood count test - assessment completed, relevant observations documented for clinician follow-up.;
+157;84;17.06.2024;Skin examination;Dr. Eemil Lehtinen;Lappeenranta;standard;Dummy note: Skin examination - assessment completed, relevant observations documented for clinician follow-up.;
+158;87;03.03.2024;Migraine follow-up;Dr. Lotta Peltonen;Lappeenranta;standard;Dummy note: Migraine follow-up - assessment completed, relevant observations documented for clinician follow-up.;
+159;89;06.05.2024;Joint mobility assessment;Dr. Viivi Mattila;Lappeenranta;standard;Dummy note: Joint mobility assessment - assessment completed, relevant observations documented for clinician follow-up.;
+160;90;14.07.2019;Dental cleaning;Dr. Maksim Tuominen;Parikkala;standard;Dummy note: Dental cleaning - cleaning completed, routine care guidance documented.;
+161;91;30.07.2018;Blood test;Dr. Alisa Jokinen;Parikkala;standard;Dummy note: Blood test - assessment completed, relevant observations documented for clinician follow-up.;
+162;99;14.11.2023;Diabetes screening;Dr. Venla Heikkinen;Lappeenranta;standard;Dummy note: Diabetes screening - assessment completed, relevant observations documented for clinician follow-up.;
 163;1000000;1.5.2025;Routine health check;Dr. Matti Mattila;Lappeenranta;standard;Dummy note: Routine health check - assessment completed, relevant observations documented for clinician follow-up.;
 164;1000000;31.5.2025;Heart examination;Dr. Matti Mattila;Lappeenranta;standard;Dummy note: Heart examination - assessment completed, relevant observations documented for clinician follow-up.;
 165;11;2.3.2025;Blood count test;Dr. Antti Kinnunen;Lappeenranta;standard;Dummy note: Blood count test - assessment completed, relevant observations documented for clinician follow-up.;
@@ -99,3 +99,28 @@ RecordID;CustomerID;Date;Record;RecordedBy;Municipality;Details;Notes;UpdatedAt
 167;18;2.3.2025;Migraine follow-up;Dr. Riikka Kallio;Lappeenranta;standard;Dummy note: Migraine follow-up - assessment completed, relevant observations documented for clinician follow-up.;
 168;21;2.3.2025;Heart rhythm test;Dr. Sami Karjalainen;Lappeenranta;standard;Dummy note: Heart rhythm test - assessment completed, relevant observations documented for clinician follow-up.;
 169;23;2.3.2025;Blood test;Dr. Lauri Hiltunen;Lappeenranta;standard;Dummy note: Blood test - assessment completed, relevant observations documented for clinician follow-up.;
+226;1000026;11.05.2022;Routine minor health check;Nurse eKarjala 01;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;11.05.2022
+227;1000027;10.01.2021;Routine minor health check;Nurse eKarjala 02;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;10.01.2021
+228;1000028;29.08.2022;Routine minor health check;Nurse eKarjala 03;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;29.08.2022
+229;1000029;22.04.2019;Routine minor health check;Nurse eKarjala 04;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;22.04.2019
+230;1000030;01.11.2023;Routine minor health check;Nurse eKarjala 05;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;01.11.2023
+231;1000031;12.06.2017;Routine minor health check;Nurse eKarjala 06;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;12.06.2017
+232;1000032;11.12.2021;Routine minor health check;Nurse eKarjala 07;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;11.12.2021
+233;1000033;30.07.2018;Routine minor health check;Nurse eKarjala 08;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;30.07.2018
+234;1000034;09.11.2024;Routine minor health check;Nurse eKarjala 09;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;09.11.2024
+235;1000035;03.09.2019;Routine minor health check;Nurse eKarjala 10;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;03.09.2019
+236;1000036;30.01.2024;Routine minor health check;Nurse eKarjala 11;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;30.01.2024
+237;1000037;14.06.2017;Routine minor health check;Nurse eKarjala 12;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;14.06.2017
+238;1000038;22.01.2024;Routine minor health check;Nurse eKarjala 13;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;22.01.2024
+239;1000039;09.02.2021;Routine minor health check;Nurse eKarjala 14;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;09.02.2021
+240;1000040;05.06.2022;Routine minor health check;Nurse eKarjala 15;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;05.06.2022
+241;1000041;06.09.2019;Routine minor health check;Nurse eKarjala 16;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;06.09.2019
+242;1000042;06.03.2023;Routine minor health check;Nurse eKarjala 17;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;06.03.2023
+243;1000043;08.08.2022;Routine minor health check;Nurse eKarjala 18;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;08.08.2022
+244;1000044;17.01.2024;Routine minor health check;Nurse eKarjala 19;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;17.01.2024
+245;1000045;12.03.2023;Routine minor health check;Nurse eKarjala 20;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;12.03.2023
+246;1000046;04.10.2019;Routine minor health check;Nurse eKarjala 21;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;04.10.2019
+247;1000047;27.09.2020;Routine minor health check;Nurse eKarjala 22;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;27.09.2020
+248;1000048;28.06.2018;Routine minor health check;Nurse eKarjala 23;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;28.06.2018
+249;1000049;11.12.2021;Routine minor health check;Nurse eKarjala 24;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;11.12.2021
+250;1000050;07.12.2024;Routine minor health check;Nurse eKarjala 25;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;07.12.2024

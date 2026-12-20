@@ -72,7 +72,10 @@ export default function DataBaseSelector({ records }: DataBaseSelectorProps) {
         || (record.careAreaDistribution ?? []).some((area) => area.careArea === careArea);
       const matchesSearch = !query
         || record.name.toLowerCase().includes(query)
-        || record.careArea.toLowerCase().includes(query);
+        || record.careArea.toLowerCase().includes(query)
+        || (record.careAreaDistribution ?? []).some((area) => (
+          (area.careArea ?? '').toLowerCase().includes(query)
+        ))
       return matchesDatabase && matchesCareArea && matchesSearch;
     });
   }, [careArea, database, records, search]);
@@ -134,20 +137,20 @@ export default function DataBaseSelector({ records }: DataBaseSelectorProps) {
             </Select>
           </FormControl>
           <FormControl size="small" sx={{ minWidth: 200, flex: { xs: '1 1 100%', sm: '0 1 200px' } }}>
-            <InputLabel id="care-area-selection-label">Care area</InputLabel>
+            <InputLabel id="care-area-selection-label">Healthcare region</InputLabel>
             <Select
               labelId="care-area-selection-label"
               value={careArea}
-              label="Care area"
+              label="Healthcare region"
               onChange={handleCareAreaChange}
             >
-              <MenuItem value="all">All care areas</MenuItem>
+              <MenuItem value="all">All healthcare regions</MenuItem>
               {careAreas.map((area) => <MenuItem key={area} value={area}>{area}</MenuItem>)}
             </Select>
           </FormControl>
           <TextField
             size="small"
-            label="Search databases or municipalities"
+            label="Search databases, regions or municipalities"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             sx={{ flex: '1 1 220px', minWidth: { xs: '100%', sm: 220 } }}
