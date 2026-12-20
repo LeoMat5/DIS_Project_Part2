@@ -1,6 +1,6 @@
 import { Request, Response, Router } from "express"
 import mongoose, { Connection } from "mongoose"
-import { databases } from "../server"
+import { databases, replicaMonitoring } from "../server"
 
 const adminRouter: Router = Router()
 
@@ -21,11 +21,13 @@ type DatabaseAnalysis = {
     customerRecordCounts: Array<{ customerId: unknown; count: number }>
 }
 type FieldExpression = { $ifNull: string[] }
-type DuplicateRecordAnalysis = {
-    duplicateIdGroups: number
-    duplicateExtraDocuments: number
-    recordIds: unknown[]
-}
+
+// type DuplicateRecordAnalysis = {
+//     duplicateIdGroups: number
+//     duplicateExtraDocuments: number
+//     recordIds: unknown[]
+// }
+
 type RegionalIntegrity = {
     duplicateMedicalRecordIdsWithinDatabase: Array<{
         database: string
@@ -126,9 +128,18 @@ interface ReplicaSetStatus {
 // and data types used for admin monitoring.
 function getDatabaseSpecs(): DatabaseSpec[] {
     return [
-        { name: "loginDB", careArea: "Customer registry", connection: databases.login, kind: "customers" },
-        { name: "husDB", careArea: "HUS", connection: databases.hus, kind: "medicalRecords" },
-        { name: "eKarjalaDB", careArea: "Etelä-Karjala", connection: databases.ekarjala, kind: "medicalRecords" }
+        {
+            name: "loginDB",
+            careArea: "Customer registry",
+            connection: databases.login,
+            kind: "customers"
+        },
+        {
+            name: "medicalDB",
+            careArea: "All healthcare regions",
+            connection: databases.medical,
+            kind: "medicalRecords"
+        }
     ]
 }
 
@@ -527,6 +538,10 @@ function resolveFieldExpression(camelCase: string, pascalCase: string): FieldExp
     return { $ifNull: [`$${camelCase}`, `$${pascalCase}`] }
 }
 
+const dateType = (expression: unknown): Record<string, unknown> => ({
+    $eq: [{ $type: expression }, "date"]
+})
+
 // Builds required-field and data-type validation expressions for medical records.
 function getMedicalRecordValidationExpressions(fields: {
     recordId: unknown
@@ -561,6 +576,7 @@ function getMedicalRecordValidationExpressions(fields: {
             isMissing(fields.record),
             isMissing(fields.recordedBy),
             isMissing(fields.municipality),
+            isMissing(fields.recordId),
             emptyString(fields.date),
             emptyString(fields.record),
             emptyString(fields.recordedBy),
@@ -570,8 +586,8 @@ function getMedicalRecordValidationExpressions(fields: {
     const invalidExpression = {
         $or: [
             { $not: [numericType(fields.customerId)] },
-            { $and: [isPresent(fields.recordId), { $not: [numericType(fields.recordId)] }] },
-            { $not: [stringType(fields.date)] },
+            { $not: [numericType(fields.recordId)] },
+            { $not: [dateType(fields.date)] },
             { $not: [stringType(fields.record)] },
             { $not: [stringType(fields.recordedBy)] },
             { $not: [stringType(fields.municipality)] },
@@ -583,33 +599,47 @@ function getMedicalRecordValidationExpressions(fields: {
     return { missingRequiredExpression, invalidExpression }
 }
 
-// Analyzes duplicate RecordID values with one aggregation and preserves the duplicate distinction.
-async function getDuplicateRecordAnalysis(
-    db: NonNullable<Connection["db"]>,
-    recordId: unknown
-): Promise<DuplicateRecordAnalysis> {
-    const groupedIds = await db.collection("medicalrecords").aggregate<{ _id: unknown; count: number }>([
-        { $match: { $expr: { $ne: [recordId, null] } } },
-        { $group: { _id: recordId, count: { $sum: 1 } } }
-    ]).toArray()
+// // Analyzes duplicate RecordID values with one aggregation and preserves the duplicate distinction.
+// async function getDuplicateRecordAnalysis(
+//     db: NonNullable<Connection["db"]>,
+//     recordId: unknown
+// ): Promise<DuplicateRecordAnalysis> {
+//     const groupedIds = await db.collection("medicalrecords").aggregate<{ _id: unknown; count: number }>([
+//         { $match: { $expr: { $ne: [recordId, null] } } },
+//         { $group: { _id: recordId, count: { $sum: 1 } } }
+//     ]).toArray()
 
-    const duplicateGroups = groupedIds.filter(({ count }) => count > 1)
-    return {
-        duplicateIdGroups: duplicateGroups.length,
-        duplicateExtraDocuments: duplicateGroups.reduce(
-            (extraDocuments, { count }) => extraDocuments + count - 1,
-            0
-        ),
-        recordIds: groupedIds.map(({ _id }) => _id)
-    }
-}
+//     const duplicateGroups = groupedIds.filter(({ count }) => count > 1)
+//     return {
+//         duplicateIdGroups: duplicateGroups.length,
+//         duplicateExtraDocuments: duplicateGroups.reduce(
+//             (extraDocuments, { count }) => extraDocuments + count - 1,
+//             0
+//         ),
+//         recordIds: groupedIds.map(({ _id }) => _id)
+//     }
+// }
 
 // Coordinates medical record integrity analysis using concurrent aggregation
 // queries to identify duplicate records, missing fields, invalid data nand customer-record relationships.
-async function analyzeMedicalRecords(connection: Connection): Promise<DatabaseAnalysis> {
+async function analyzeMedicalRecords(
+    connection: Connection,
+    careArea: "HUS" | "eKarjala"
+): Promise<DatabaseAnalysis> {
     const db = connection.db
-    if (!db || connection.readyState !== 1) throw new Error("Database unavailable")
-    const records = db.collection("medicalrecords")
+
+    if (!db || connection.readyState !== 1) {
+        throw new Error("Database unavailable")
+    }
+
+    // Retrieves existing medical record partitions.
+    const partitions = await db.listCollections(
+        {
+            name: /^medicalrecords_(adult|minor)_\d{4}_(0[1-9]|1[0-2])$/,
+            type: "collection"
+        },
+        { nameOnly: true }
+    ).toArray()
 
     // Resolves field names across different naming conventions.
     const recordId = resolveFieldExpression("recordId", "RecordID")
@@ -621,51 +651,125 @@ async function analyzeMedicalRecords(connection: Connection): Promise<DatabaseAn
     const details = resolveFieldExpression("details", "Details")
     const notes = resolveFieldExpression("notes", "Notes")
 
-    // Builds validation expressions for missing required fields and invalid data.
-    const { missingRequiredExpression, invalidExpression } = getMedicalRecordValidationExpressions({
-        recordId,
-        customerId,
-        date,
-        record,
-        recordedBy,
-        municipality,
-        details,
-        notes
-    })
+    // Builds validation expressions for missing and invalid data.
+    const { missingRequiredExpression, invalidExpression } =
+        getMedicalRecordValidationExpressions({
+            recordId,
+            customerId,
+            date,
+            record,
+            recordedBy,
+            municipality,
+            details,
+            notes
+        })
 
-    // Executes independent data integrity queries concurrently.
-    const [
-        recordCount,
-        duplicateAnalysis,
-        missingRequired,
-        invalid,
-        customerRecordCounts
-    ] = await Promise.all([
-        records.countDocuments(),
-        getDuplicateRecordAnalysis(db, recordId),
-        records.aggregate<{ count: number }>([
-            { $match: { $expr: missingRequiredExpression } },
-            { $count: "count" }
-        ]).toArray(),
-        records.aggregate<{ count: number }>([
-            { $match: { $expr: invalidExpression } },
-            { $count: "count" }
-        ]).toArray(),
-        records.aggregate<{ _id: unknown; count: number }>([
-            { $match: { $expr: { $ne: [customerId, null] } } },
-            { $group: { _id: customerId, count: { $sum: 1 } } }
-        ]).toArray()
-    ])
+    type PartitionAnalysis = {
+        recordCount: Array<{ count: number }>
+        missingRequired: Array<{ count: number }>
+        invalid: Array<{ count: number }>
+        recordIdGroups: Array<{ _id: unknown; count: number }>
+        customerRecordCounts: Array<{ _id: unknown; count: number }>
+    }
 
-    // Combines query results into a structured database analysis object.
+    // Analyzes each partition using the selected care area.
+    const results = await Promise.all(
+        partitions.map(async partition => {
+            const records = db.collection(partition.name)
+
+            const [result] = await records.aggregate<PartitionAnalysis>([
+                { $match: { careArea } },
+                {
+                    $facet: {
+                        recordCount: [
+                            { $count: "count" }
+                        ],
+                        missingRequired: [
+                            { $match: { $expr: missingRequiredExpression } },
+                            { $count: "count" }
+                        ],
+                        invalid: [
+                            { $match: { $expr: invalidExpression } },
+                            { $count: "count" }
+                        ],
+                        recordIdGroups: [
+                            { $match: { $expr: { $ne: [recordId, null] } } },
+                            {
+                                $group: {
+                                    _id: recordId,
+                                    count: { $sum: 1 }
+                                }
+                            }
+                        ],
+                        customerRecordCounts: [
+                            { $match: { $expr: { $ne: [customerId, null] } } },
+                            {
+                                $group: {
+                                    _id: customerId,
+                                    count: { $sum: 1 }
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]).toArray()
+
+            return result
+        })
+    )
+
+    // Combines integrity metrics across all partitions.
+    let recordCount = 0
+    let missingRequiredFields = 0
+    let invalidRecords = 0
+
+    const recordIdCounts = new Map<unknown, number>()
+    const customerRecordCounts = new Map<unknown, number>()
+
+    for (const result of results) {
+        if (!result) continue
+
+        recordCount += countFrom(result.recordCount)
+        missingRequiredFields += countFrom(result.missingRequired)
+        invalidRecords += countFrom(result.invalid)
+
+        for (const { _id, count } of result.recordIdGroups) {
+            recordIdCounts.set(
+                _id,
+                (recordIdCounts.get(_id) ?? 0) + count
+            )
+        }
+
+        for (const { _id, count } of result.customerRecordCounts) {
+            customerRecordCounts.set(
+                _id,
+                (customerRecordCounts.get(_id) ?? 0) + count
+            )
+        }
+    }
+
+    // Detects duplicate record IDs within and across partitions.
+    const duplicateGroups = [...recordIdCounts.values()]
+        .filter(count => count > 1)
+
+    const duplicateExtraDocuments = duplicateGroups.reduce(
+        (total, count) => total + count - 1,
+        0
+    )
+
+    // Returns the combined regional integrity analysis.
     return {
         recordCount,
-        duplicateIdGroups: duplicateAnalysis.duplicateIdGroups,
-        duplicateExtraDocuments: duplicateAnalysis.duplicateExtraDocuments,
-        missingRequiredFields: countFrom(missingRequired),
-        invalidRecords: countFrom(invalid),
-        recordIds: duplicateAnalysis.recordIds,
-        customerRecordCounts: customerRecordCounts.map(({ _id, count }) => ({ customerId: _id, count }))
+        duplicateIdGroups: duplicateGroups.length,
+        duplicateExtraDocuments,
+        missingRequiredFields,
+        invalidRecords,
+        recordIds: [...recordIdCounts.keys()],
+        customerRecordCounts: [...customerRecordCounts.entries()]
+            .map(([customerId, count]) => ({
+                customerId,
+                count
+            }))
     }
 }
 
@@ -781,9 +885,10 @@ function analyzeReplicationStatus(status: ReplicaSetStatus) {
 
 // aggregated replication health and member statistics.
 adminRouter.get("/replication", async (_req: Request, res: Response) => {
-    const db = databases.ekarjala.db
+    const connection = replicaMonitoring.ekarjala
+    const db = connection.db
 
-    if (!db || databases.ekarjala.readyState !== 1) {
+    if (!db || connection.readyState !== 1) {
         return res.status(503).json(unavailableReplicationStatus())
     }
 
@@ -921,13 +1026,14 @@ adminRouter.get("/integrity", async (_req: Request, res: Response) => {
         const [loginResult, husResult, eKarjalaResult] =
             await Promise.allSettled([
                 registeredCustomerIds(databases.login),
-                analyzeMedicalRecords(databases.hus),
-                analyzeMedicalRecords(databases.ekarjala)
+                analyzeMedicalRecords(databases.medical, "HUS"),
+                analyzeMedicalRecords(databases.medical, "eKarjala")
             ])
 
         const registeredIds = isSuccess(loginResult) ? loginResult.value : null
         const hus = isSuccess(husResult) ? husResult.value : null
         const ekarjala = isSuccess(eKarjalaResult) ? eKarjalaResult.value : null
+
         const regionalIntegrity = analyzeRegionalIntegrity(hus, ekarjala)
         const customerIntegrity = analyzeCustomerIntegrity(registeredIds, hus, ekarjala)
 

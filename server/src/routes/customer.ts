@@ -44,7 +44,7 @@ customerRouter.get("/prescriptions", async (req: CustomRequest, res: Response) =
 			return res.status(404).json({ message: "Customer not found." })
 		}
 
-		const connection = careArea === "hus" ? databases.hus : databases.ekarjala
+		const connection = databases.medical
 		if (connection.readyState !== 1 || !connection.db) {
 			return res.status(503).json({ message: "Care area database unavailable." })
 		}
@@ -70,46 +70,76 @@ customerRouter.get("/prescriptions", async (req: CustomRequest, res: Response) =
 })
 
 customerRouter.get("/medicalHistory", async (req: CustomRequest, res: Response) => {
-	try {
-		if (!req.user) {
-			return res.status(401).json({ message: "Token not found." })
-		}
+    try {
+        if (!req.user) {
+            return res.status(401).json({ message: "Token not found." })
+        }
 
-		const careArea = req.query.careArea
-		if (careArea !== "hus" && careArea !== "eKarjala") {
-			return res.status(400).json({ message: "Invalid care area." })
-		}
+        const careArea = req.query.careArea
 
-		const customer = await Customer.findById(req.user.userId).select("userID")
-		if (!customer) {
-			return res.status(404).json({ message: "Customer not found." })
-		}
+        if (careArea !== "hus" && careArea !== "eKarjala") {
+            return res.status(400).json({ message: "Invalid care area." })
+        }
 
-		const connection = careArea === "hus" ? databases.hus : databases.ekarjala
-		if (connection.readyState !== 1 || !connection.db) {
-			return res.status(503).json({ message: "Care area database unavailable." })
-		}
+        const customer = await Customer.findById(req.user.userId)
+            .select("userID")
 
-		const medicalHistory = await connection.db.collection("medicalrecords").find({
-			customerId: customer.userID
-		}).toArray()
+        if (!customer) {
+            return res.status(404).json({ message: "Customer not found." })
+        }
 
-		return res.json({
-			medicalHistory: medicalHistory.map(record => ({
-				RecordID: record.recordId,
-				Date: record.date,
-				Record: record.record,
-				RecordedBy: record.recordedBy,
-				Municipality: record.municipality,
-				Details: record.details,
-				Notes: record.notes,
-				UpdatedAt: record.updatedAt
-			}))
-		})
-	} catch (error) {
-		console.error("Error fetching customer medical history:", error)
-		return res.status(500).json({ message: "Internal server error." })
-	}
+        const connection = databases.medical
+        const db = connection.db
+
+        if (connection.readyState !== 1 || !db) {
+            return res.status(503).json({
+                message: "Medical database unavailable."
+            })
+        }
+
+        const databaseCareArea = careArea === "hus" ? "HUS" : "eKarjala"
+
+        // Retrieve existing medical record partitions.
+        const partitions = await db.listCollections(
+            {
+                name: /^medicalrecords_(adult|minor)_\d{4}_(0[1-9]|1[0-2])$/,
+                type: "collection"
+            },
+            { nameOnly: true }
+        ).toArray()
+
+        // Retrieve the customer's records from all medical partitions.
+        const results = await Promise.all(
+            partitions.map(partition =>
+                db.collection(partition.name).find({
+                    customerId: customer.userID,
+                    careArea: databaseCareArea
+                }).toArray()
+            )
+        )
+
+        // Combine records from all partitions.
+        const medicalHistory = results.flat()
+
+        return res.json({
+            medicalHistory: medicalHistory.map(record => ({
+                RecordID: record.recordId,
+                Date: record.date,
+                Record: record.record,
+                RecordedBy: record.recordedBy,
+                Municipality: record.municipality,
+                Details: record.details,
+                Notes: record.notes,
+                UpdatedAt: record.updatedAt
+            }))
+        })
+
+    } catch (error) {
+        console.error("Error fetching customer medical history:", error)
+        return res.status(500).json({
+            message: "Internal server error."
+        })
+    }
 })
 
 customerRouter.get("/serviceHistory", async (req: CustomRequest, res: Response) => {
@@ -128,7 +158,7 @@ customerRouter.get("/serviceHistory", async (req: CustomRequest, res: Response) 
 			return res.status(404).json({ message: "Customer not found." })
 		}
 
-		const connection = careArea === "hus" ? databases.hus : databases.ekarjala
+		const connection = databases.medical
 		if (connection.readyState !== 1) {
 			return res.status(503).json({ message: "Care area database unavailable." })
 		}
@@ -161,7 +191,7 @@ customerRouter.get("/serviceRequests", async (req: CustomRequest, res: Response)
 			return res.status(404).json({ message: "Customer not found." })
 		}
 
-		const connection = careArea === "hus" ? databases.hus : databases.ekarjala
+		const connection = databases.medical
 		if (connection.readyState !== 1) {
 			return res.status(503).json({ message: "Care area database unavailable." })
 		}
@@ -212,7 +242,7 @@ customerRouter.post("/serviceRequests", async (req: CustomRequest, res: Response
 			return res.status(404).json({ message: "Customer not found." })
 		}
 
-		const connection = careArea === "hus" ? databases.hus : databases.ekarjala
+		const connection = databases.medical
 		if (connection.readyState !== 1) {
 			return res.status(503).json({ message: "Care area database unavailable." })
 		}

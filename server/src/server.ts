@@ -23,22 +23,21 @@ mongoose.Promise = Promise
 const database: Connection = mongoose.connection
 database.on("error", console.error.bind(console, "database connection error"))
 
-// Individual Databases
-const loginDatabase = mongoose.createConnection("mongodb://localhost:27017/loginDB")
-const husDatabase = mongoose.createConnection("mongodb://localhost:27018/husDB")
+// User account database
+const loginDatabase = mongoose.createConnection(
+    "mongodb://localhost:27017/loginDB"
+)
 
-// https://www.mongodb.com/docs/manual/replication/
-// "Replica sets provide redundancy and high availability"
-// Database set
-const eKarjalaDatabase = mongoose.createConnection(
-    "mongodb://localhost:27019,localhost:27020,localhost:27021/eKarjalaDB?replicaSet=ekarjalaRS",
+// Sharded healthcare database via mongos
+const medicalDatabase = mongoose.createConnection(
+    "mongodb://localhost:27025/medicalDB",
     { family: 4 }
 )
 
+
 for (const connection of [
     loginDatabase,
-    husDatabase,
-    eKarjalaDatabase
+    medicalDatabase
 ]) {
     connection.asPromise()
         .then(() => {
@@ -101,6 +100,17 @@ function checkDevProd() {
 // Exports
 export const databases = {
     login: loginDatabase,
-    hus: husDatabase,
-    ekarjala: eKarjalaDatabase
+    medical: medicalDatabase
+}
+
+// Connections for replication monitoring only.
+export const replicaMonitoring = {
+    hus: mongoose.createConnection(
+        "mongodb://localhost:27018,localhost:27022,localhost:27023/admin?replicaSet=husRS",
+        { family: 4 }
+    ),
+    ekarjala: mongoose.createConnection(
+        "mongodb://localhost:27019,localhost:27020,localhost:27021/admin?replicaSet=ekarjalaRS",
+        { family: 4 }
+    )
 }

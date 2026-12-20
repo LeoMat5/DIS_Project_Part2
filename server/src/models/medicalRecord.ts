@@ -1,51 +1,59 @@
-// Muokatkaa oman tarpeen mukaan
-import mongoose, { Connection, Document, Schema } from "mongoose"
+import { Connection, Document, Model, Schema } from "mongoose"
+
+export type RegionalCareArea = "HUS" | "eKarjala"
 
 interface IMedicalRecord extends Document {
-	RecordID?: number
-	CustomerID: number
-	Date: string
-	Record: string
-	RecordedBy: string
-	Municipality: string
-	Details?: string
-	Notes?: string
-	UpdatedAt?: string
+    recordId: number
+    customerId: number
+    date: Date
+    record: string
+    recordedBy: string
+    municipality: string
+    careArea: RegionalCareArea
+    details?: string
+    notes?: string
+    createdAt: Date
+    updatedAt: Date
 }
 
-const MedicalRecordSchema = new Schema({
-	RecordID: {type: Number, required: false},
-	CustomerID: {type: Number, required: true},
-	Date: {type: String, required: true},
-	Record: {type: String, required: true},
-	RecordedBy: {type: String, required: true},
-	Municipality: {type: String, required: true},
-	Details: {type: String, required: false},
-	Notes: {type: String, required: false},
-	UpdatedAt: {type: String, required: false}
+const MedicalRecordSchema = new Schema<IMedicalRecord>({
+    recordId: { type: Number, required: true },
+    customerId: { type: Number, required: true },
+    date: { type: Date, required: true },
+    record: { type: String, required: true },
+    recordedBy: { type: String, required: true },
+    municipality: { type: String, required: true },
+    careArea: {
+        type: String,
+        enum: ["HUS", "eKarjala"],
+        required: true
+    },
+    details: { type: String, required: false },
+    notes: { type: String, required: false }
 }, {
-	collection: "Medicalrecords"
+    timestamps: true,
+    autoCreate: false,
+    autoIndex: false
 })
 
+// Return the medical record model for the specified partition.
+export const getMedicalRecordModel = (
+    connection: Connection,
+    collectionName: string
+): Model<IMedicalRecord> => {
+    if (!/^medicalrecords_(adult|minor)_\d{4}_(0[1-9]|1[0-2])$/.test(collectionName)) {
+        throw new Error("Invalid medical record partition")
+    }
 
-const MedicalRecord: mongoose.Model<IMedicalRecord> = mongoose.model<IMedicalRecord>(
-	"MedicalRecord", MedicalRecordSchema)
+    if (connection.models[collectionName]) {
+        return connection.model<IMedicalRecord>(collectionName)
+    }
 
-export type RegionalCareArea = "hus" | "eKarjala"
-
-export const getRegionalMedicalRecordModel = (
-	connection: Connection,
-	careArea: RegionalCareArea
-): mongoose.Model<IMedicalRecord> => {
-	const modelName = careArea === "hus" ? "HusMedicalRecord" : "EKarjalaMedicalRecord"
-	const collectionName = careArea === "hus" ? "husMedicalRecords" : "eKarjalaMedicalRecords"
-
-	if (connection.models[modelName]) {
-		return connection.model<IMedicalRecord>(modelName)
-	}
-
-	return connection.model<IMedicalRecord>(modelName, MedicalRecordSchema, collectionName)
+    return connection.model<IMedicalRecord>(
+        collectionName,
+        MedicalRecordSchema,
+        collectionName
+    )
 }
 
-export { MedicalRecord }
 export type { IMedicalRecord }

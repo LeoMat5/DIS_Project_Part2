@@ -9,14 +9,24 @@
     "frontend": "npm run dev --prefix frontend",
     "db:seed": "node server/scripts/seed.cjs",
     "db:login": "mongod --port 27017 --dbpath ./mongodb/login",
-    "db:hus": "mongod --port 27018 --dbpath ./mongodb/hus",
-    "db:ekarjala1": "mongod --port 27019 --dbpath ./mongodb/ekarjala1 --replSet ekarjalaRS",
-    "db:ekarjala2": "mongod --port 27020 --dbpath ./mongodb/ekarjala2 --replSet ekarjalaRS",
-    "db:ekarjala3": "mongod --port 27021 --dbpath ./mongodb/ekarjala3 --replSet ekarjalaRS",
-    "db:setup": "node -e \"['login','hus','ekarjala1','ekarjala2','ekarjala3'].forEach(dir => require('fs').mkdirSync('./mongodb/' + dir, { recursive: true }))\"",
+
+    "db:hus1": "mongod --shardsvr --port 27018 --dbpath ./mongodb/sharded/hus1 --replSet husRS",
+    "db:hus2": "mongod --shardsvr --port 27022 --dbpath ./mongodb/sharded/hus2 --replSet husRS",
+    "db:hus3": "mongod --shardsvr --port 27023 --dbpath ./mongodb/sharded/hus3 --replSet husRS",
+
+    "db:ekarjala1": "mongod --shardsvr --port 27019 --dbpath ./mongodb/sharded/ekarjala1 --replSet ekarjalaRS",
+    "db:ekarjala2": "mongod --shardsvr --port 27020 --dbpath ./mongodb/sharded/ekarjala2 --replSet ekarjalaRS",
+    "db:ekarjala3": "mongod --shardsvr --port 27021 --dbpath ./mongodb/sharded/ekarjala3 --replSet ekarjalaRS",
+
+    "db:config": "mongod --configsvr --port 27024 --dbpath ./mongodb/sharded/config --replSet configRS",
+
+    "db:mongos": "mongos --port 27025 --configdb configRS/localhost:27024",
+
+    "db:setup": "node -e \"['login','sharded/hus1','sharded/hus2','sharded/hus3','sharded/ekarjala1','sharded/ekarjala2','sharded/ekarjala3','sharded/config'].forEach(dir => require('fs').mkdirSync('./mongodb/' + dir, { recursive: true }))\"",
+
     "predb:start": "npm run db:setup",
 
-    "db:start": "concurrently \"npm:db:login\" \"npm:db:hus\" \"npm:db:ekarjala1\" \"npm:db:ekarjala2\" \"npm:db:ekarjala3\"",
+    "db:start": "concurrently \"npm run db:login\" \"npm run db:hus1\" \"npm run db:hus2\" \"npm run db:hus3\" \"npm run db:ekarjala1\" \"npm run db:ekarjala2\" \"npm run db:ekarjala3\" \"npm run db:config\"",
     "dev": "concurrently \"npm:server\" \"npm:frontend\" \"npm:db:start\""
   },
   "keywords": [],

@@ -5,8 +5,7 @@ const crypto = require("node:crypto");
 const DATA_DIR = path.resolve(__dirname, "../../data");
 const DATABASES = {
     login: "mongodb://127.0.0.1:27017/loginDB",
-    ekarjala: "mongodb://localhost:27019,localhost:27020,localhost:27021/eKarjalaDB?replicaSet=ekarjalaRS",
-    hus: "mongodb://127.0.0.1:27018/husDB"
+    medical: "mongodb://localhost:27025/medicalDB"
 };
 
 function readCsv(filename) {
@@ -161,9 +160,9 @@ function buildSeedPlan(
     customerRows,
     ekarjalaRows,
     husRows,
-    prescriptionRows,
-    serviceHistoryRows,
-    serviceRequestRows
+    prescriptionRows = [],
+    serviceHistoryRows = [],
+    serviceRequestRows = []
 ) {
     const now = new Date();
     const customers = customerRows.map(row => mapCustomer(row, now));
@@ -226,7 +225,7 @@ function buildSeedPlan(
 
         if (inEKarjala) {
             prescriptions.ekarjala.push(
-                mapPrescription(row, "EKarjala", now)
+                mapPrescription(row, "eKarjala", now)
             );
         } else if (inHUS) {
             prescriptions.hus.push(
@@ -294,19 +293,21 @@ function buildSeedPlan(
     };
 }
 
-function printSummary(plan) {
+// Show the actual target partitions and counts without exposing patient information.
+function printSummary(plan, partitions = buildMedicalPartitions(plan)) {
     console.table([
         { database: "loginDB", collection: "customers", eligible: plan.customers.length },
-        { database: "eKarjalaDB", collection: "medicalrecords", eligible: plan.ekarjala.length },
-        { database: "husDB", collection: "medicalrecords", eligible: plan.hus.length },
-        { database: "eKarjalaDB", collection: "prescriptions", eligible: plan.prescriptions.ekarjala.length },
-        { database: "husDB", collection: "prescriptions", eligible: plan.prescriptions.hus.length },
-        { database: "eKarjalaDB", collection: "eKarjalaServiceHistory", eligible: plan.serviceHistory.ekarjala.length },
-        { database: "husDB", collection: "husServiceHistory", eligible: plan.serviceHistory.hus.length },
-        { database: "eKarjalaDB", collection: "eKarjalaServiceRequests", eligible: plan.serviceRequests.ekarjala.length },
-        { database: "husDB", collection: "husServiceRequests", eligible: plan.serviceRequests.hus.length }
+        ...[...partitions.entries()].sort(([a], [b]) => a.localeCompare(b))
+            .map(([collection, records]) => ({
+                database: "medicalDB",
+                collection,
+                eligible: records.length,
+                HUS: records.filter(record => record.careArea === "HUS").length,
+                eKarjala: records.filter(record => record.careArea === "eKarjala").length
+            }))
     ]);
-    console.log("Skipped prescriptions (still in source CSV):", plan.skipped);
+    console.log("Medical record partitions:", partitions.size);
+    console.log("Medical records:", plan.ekarjala.length + plan.hus.length);
 }
 
 async function insertMissing(connection, collectionName, key, documents, prepare = async doc => doc) {
@@ -351,49 +352,176 @@ async function withDatabase(uri, callback) {
     }
 }
 
+// Determine the patient's age group at the time of the record.
+function getAgeGroup(dateOfBirth, recordDate) {
+    let age = recordDate.getUTCFullYear()
+        - dateOfBirth.getUTCFullYear();
+
+    const monthDifference = recordDate.getUTCMonth()
+        - dateOfBirth.getUTCMonth();
+
+    if (
+        monthDifference < 0 ||
+        (
+            monthDifference === 0 &&
+            recordDate.getUTCDate() < dateOfBirth.getUTCDate()
+        )
+    ) {
+        age--;
+    }
+
+    if (age < 0) {
+        throw new Error("Medical record predates customer birth");
+    }
+
+    return age < 18 ? "minor" : "adult";
+}
+
+// Determine the year and month of the medical record.
+function getRecordMonth(date) {
+    const year = date.getUTCFullYear();
+    const month = String(date.getUTCMonth() + 1)
+        .padStart(2, "0");
+
+    return `${year}_${month}`;
+}
+
+// Generate the target partition name.
+function getPartitionName(dateOfBirth, recordDate) {
+    const ageGroup = getAgeGroup(dateOfBirth, recordDate);
+    const month = getRecordMonth(recordDate);
+
+    return `medicalrecords_${ageGroup}_${month}`;
+}
+
+// Group medical records into their corresponding partitions.
+function buildMedicalPartitions(plan) {
+    const customers = new Map(
+        plan.customers.map(customer => [
+            customer.userID,
+            customer
+        ])
+    );
+
+    const partitions = new Map();
+
+    for (const record of [...plan.ekarjala, ...plan.hus]) {
+        const customer = customers.get(record.customerId);
+
+        if (!customer) {
+            throw new Error("Customer not found");
+        }
+
+        const name = getPartitionName(
+            customer.dateOfBirth,
+            record.date
+        );
+
+        if (!partitions.has(name)) {
+            partitions.set(name, []);
+        }
+
+        partitions.get(name).push(record);
+    }
+
+    return partitions;
+}
+
+// Configure zone sharding for a medical record partition.
+async function configurePartition(connection, collectionName) {
+    const { MinKey, MaxKey } = require("mongoose").mongo;
+    const admin = connection.db.admin();
+    const namespace = `${connection.name}.${collectionName}`;
+
+    const zones = [
+        { careArea: "HUS", zone: "HUS" },
+        { careArea: "eKarjala", zone: "EKARJALA" }
+    ];
+
+    for (const { careArea, zone } of zones) {
+        await admin.command({
+            updateZoneKeyRange: namespace,
+            min: { careArea, recordId: new MinKey() },
+            max: { careArea, recordId: new MaxKey() },
+            zone
+        });
+    }
+
+    await admin.command({
+        shardCollection: namespace,
+        key: { careArea: 1, recordId: 1 }
+    });
+}
+
+// Make sure all healthcare writes go through the sharded cluster router.
+async function assertMongos(connection) {
+    const hello = await connection.db.admin().command({ hello: 1 });
+    if (hello.msg !== "isdbgrid") {
+        throw new Error("medicalDB must be accessed through mongos");
+    }
+}
+
+// Configure each partition before writing and insert only missing records.
+async function seedMedicalPartitions(connection, partitions) {
+    for (const [collectionName, records] of [...partitions.entries()]
+        .sort(([a], [b]) => a.localeCompare(b))) {
+        await configurePartition(connection, collectionName);
+
+        const operations = records.map(record => ({
+            updateOne: {
+                filter: {
+                    careArea: record.careArea,
+                    recordId: record.recordId
+                },
+                update: { $setOnInsert: record },
+                upsert: true
+            }
+        }));
+
+        const result = await connection.db.collection(collectionName).bulkWrite(operations);
+        console.log(`${connection.name}.${collectionName}: ${result.upsertedCount} inserted`);
+    }
+}
+
 async function main() {
     // Support both the actual uploaded name and the original project filename.
     const customerFile = fs.existsSync(path.join(DATA_DIR, "customers.csv"))
         ? "customers.csv" : "customers(1).csv";
 
+    // Only customers and medical records are migrated to the new architecture here.
+    // Prescription, service history and service request mapping functions are retained
+    // for the later migration of those features. Do not write to the old regional DBs.
     const plan = buildSeedPlan(
         readCsv(customerFile),
         readCsv("eKarjalaMedicalRecords.csv"),
-        readCsv("husMedicalRecords.csv"),
-        readCsv("prescriptions.csv"),
-        readCsv("serviceHistory.csv"),
-        readCsv("serviceRequests.csv")
+        readCsv("husMedicalRecords.csv")
     );
-    printSummary(plan);
+    const partitions = buildMedicalPartitions(plan);
+    printSummary(plan, partitions);
+
+    console.log("Scope: customers and medical records only. Prescriptions, service history and service requests are not seeded by this version.");
 
     if (process.argv.includes("--check")) {
         console.log("Check only: no database writes.");
         return;
     }
 
-    const bcrypt = require("bcrypt");
-    await withDatabase(DATABASES.login, async connection => {
-        await insertMissing(connection, "customers", "userID", plan.customers, async customer => ({
-            ...customer,
-            password: await bcrypt.hash(customer.password, 12)
-        }));
+    // Verify the mongos connection before making any database writes.
+    await withDatabase(DATABASES.medical, async medicalConnection => {
+        await assertMongos(medicalConnection);
+
+        const bcrypt = require("bcrypt");
+        await withDatabase(DATABASES.login, async connection => {
+            await insertMissing(connection, "customers", "userID", plan.customers, async customer => ({
+                ...customer,
+                password: await bcrypt.hash(customer.password, 12)
+            }));
+        });
+
+        await seedMedicalPartitions(medicalConnection, partitions);
     });
 
-    await withDatabase(DATABASES.ekarjala, async connection => {
-        await insertMissing(connection, "medicalrecords", "recordId", plan.ekarjala);
-        await insertMissing(connection, "prescriptions", "prescriptionId", plan.prescriptions.ekarjala);
-        await insertMissing(connection, "eKarjalaServiceHistory", "ServiceID", plan.serviceHistory.ekarjala);
-        await insertMissing(connection, "eKarjalaServiceRequests", "RequestID", plan.serviceRequests.ekarjala);
-    });
-
-    await withDatabase(DATABASES.hus, async connection => {
-        await insertMissing(connection, "medicalrecords", "recordId", plan.hus);
-        await insertMissing(connection, "prescriptions", "prescriptionId", plan.prescriptions.hus);
-        await insertMissing(connection, "husServiceHistory", "ServiceID", plan.serviceHistory.hus);
-        await insertMissing(connection, "husServiceRequests", "RequestID", plan.serviceRequests.hus);
-    });
-
-    console.log("Seeding complete. Replica Set replication is handled by MongoDB.");
+    console.log("Seeding complete. Regional placement and replication are handled by MongoDB.");
 }
 
 if (require.main === module) {
@@ -404,4 +532,13 @@ if (require.main === module) {
     });
 }
 
-module.exports = { buildSeedPlan, printSummary };
+module.exports = {
+    buildSeedPlan,
+    printSummary,
+    getAgeGroup,
+    getRecordMonth,
+    getPartitionName,
+    buildMedicalPartitions,
+    configurePartition,
+    seedMedicalPartitions
+};
