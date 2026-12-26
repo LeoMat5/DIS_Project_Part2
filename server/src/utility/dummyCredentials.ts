@@ -23,18 +23,23 @@ export const getOrCreateAdmin = async () => {
 
 export const getOrCreateStaff = async () => {
     const existingStaff = await Staff.findOne({
-        username: "Dr. Matti Mattila"
+        username: "staff"
     });
 
     if (existingStaff) {
+        existingStaff.careArea = "eKarjala";
+        await existingStaff.save();
         return existingStaff;
     }
 
     return await Staff.create({
         fullName: "Dr. Matti Mattila",
+        username: "staff",
         role: "doctor",
         accessRole: "staff",
         speciality: "Super Doctor (Can do anything, for money)",
+        municipality: "Lappeenranta",
+        careArea: "eKarjala",
         password: await bcrypt.hash("pass", 12)
     });
 };

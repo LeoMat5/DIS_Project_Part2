@@ -5,11 +5,13 @@ export default function Sidebar({
   active,
   setActive,
   navigate,
+  logout,
 }: {
   mode: "patient" | "clinician";
   active: string;
   setActive: (value: string) => void;
   navigate: (screen: "home") => void;
+  logout: () => void;
 }) {
   const items =
     mode === "patient"
@@ -31,6 +33,12 @@ export default function Sidebar({
             {item}
           </button>
         ))}
+
+        {logout && (
+          <button type="button" onClick={logout}>
+            Logout
+          </button>
+        )}
       </nav>
     </aside>
   );
