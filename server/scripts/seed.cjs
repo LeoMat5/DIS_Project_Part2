@@ -506,6 +506,35 @@ async function configurePartition(connection, collectionName) {
     });
 }
 
+// Configure a regional service collection for zone sharding.
+async function configureRegionalCollection(
+    connection,
+    collectionName,
+    careArea,
+    shardKey
+) {
+    const { MinKey, MaxKey } = require("mongoose").mongo;
+    const admin = connection.db.admin();
+    const namespace = `${connection.name}.${collectionName}`;
+
+    await connection.db.collection(collectionName).createIndex(
+        { [shardKey]: 1 },
+        { unique: true }
+    );
+
+    await admin.command({
+        shardCollection: namespace,
+        key: { [shardKey]: 1 }
+    });
+
+    await admin.command({
+        updateZoneKeyRange: namespace,
+        min: { [shardKey]: new MinKey() },
+        max: { [shardKey]: new MaxKey() },
+        zone: careArea === "HUS" ? "HUS" : "EKARJALA"
+    });
+}
+
 // Make sure all healthcare writes go through the sharded cluster router.
 async function assertMongos(connection) {
     const hello = await connection.db.admin().command({ hello: 1 });
@@ -575,6 +604,30 @@ async function main() {
             medicalConnection,
             [...plan.prescriptions.ekarjala, ...plan.prescriptions.hus]
         );
+        await configureRegionalCollection(
+            medicalConnection,
+            "husServiceHistory",
+            "HUS",
+            "ServiceID"
+        );
+        await configureRegionalCollection(
+            medicalConnection,
+            "eKarjalaServiceHistory",
+            "eKarjala",
+            "ServiceID"
+        );
+        await configureRegionalCollection(
+            medicalConnection,
+            "husServiceRequests",
+            "HUS",
+            "RequestID"
+        );
+        await configureRegionalCollection(
+            medicalConnection,
+            "eKarjalaServiceRequests",
+            "eKarjala",
+            "RequestID"
+        );
         await insertMissing(
             medicalConnection,
             "husServiceHistory",
@@ -622,5 +675,6 @@ module.exports = {
     getPartitionName,
     buildMedicalPartitions,
     configurePartition,
+    configureRegionalCollection,
     seedMedicalPartitions
 };

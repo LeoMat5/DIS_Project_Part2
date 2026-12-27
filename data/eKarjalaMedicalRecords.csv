@@ -124,3 +124,23 @@ RecordID;CustomerID;Date;Record;RecordedBy;Municipality;Details;Notes;UpdatedAt
 248;1000048;28.06.2018;Routine minor health check;Nurse eKarjala 23;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;28.06.2018
 249;1000049;11.12.2021;Routine minor health check;Nurse eKarjala 24;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;11.12.2021
 250;1000050;07.12.2024;Routine minor health check;Nurse eKarjala 25;Lappeenranta;Synthetic nursing assessment for test data.;Synthetic fixture.;07.12.2024
+251;5;1.1.2024;Blood pressure examination;Dr. Anna Korhonen;Lappeenranta;report;Customer 5 follow-up: Blood pressure examination completed and findings documented.;
+252;5;1.2.2024;Blood test;Dr. Matti Mattila;Imatra;standard;Customer 5 follow-up: Blood test completed and findings documented.;
+253;5;1.3.2024;Chest X-ray;Dr. Laura Nieminen;Lemi;standard;Customer 5 follow-up: Chest X-ray completed and findings documented.;
+254;5;1.4.2024;Dental examination;Dr. Jussi Mäkinen;Ruokolahti;report;Customer 5 follow-up: Dental examination completed and findings documented.;
+255;5;1.5.2024;Eye examination;Dr. Helena Hämäläinen;Lappeenranta;standard;Customer 5 follow-up: Eye examination completed and findings documented.;
+256;5;1.6.2024;General health consultation;Dr. Pekka Laine;Imatra;standard;Customer 5 follow-up: General health consultation completed and findings documented.;
+257;5;1.7.2024;Kidney function test;Dr. Anna Korhonen;Lemi;report;Customer 5 follow-up: Kidney function test completed and findings documented.;
+258;5;1.8.2024;Laboratory tests;Dr. Matti Mattila;Ruokolahti;standard;Customer 5 follow-up: Laboratory tests completed and findings documented.;
+259;5;1.9.2024;Lung function test;Dr. Laura Nieminen;Lappeenranta;standard;Customer 5 follow-up: Lung function test completed and findings documented.;
+260;5;1.10.2024;MRI scan;Dr. Jussi Mäkinen;Imatra;report;Customer 5 follow-up: MRI scan completed and findings documented.;
+261;5;1.11.2024;Allergy test;Dr. Helena Hämäläinen;Lemi;standard;Customer 5 follow-up: Allergy test completed and findings documented.;
+262;5;1.12.2024;Annual health check;Dr. Pekka Laine;Ruokolahti;standard;Customer 5 follow-up: Annual health check completed and findings documented.;
+263;5;1.1.2025;Cardiology examination;Dr. Anna Korhonen;Lappeenranta;report;Customer 5 follow-up: Cardiology examination completed and findings documented.;
+264;5;1.2.2025;Cholesterol test;Dr. Matti Mattila;Imatra;standard;Customer 5 follow-up: Cholesterol test completed and findings documented.;
+265;5;1.3.2025;Dermatology consultation;Dr. Laura Nieminen;Lemi;standard;Customer 5 follow-up: Dermatology consultation completed and findings documented.;
+266;5;1.4.2025;Diabetes screening;Dr. Jussi Mäkinen;Ruokolahti;report;Customer 5 follow-up: Diabetes screening completed and findings documented.;
+267;5;1.5.2025;ECG examination;Dr. Helena Hämäläinen;Lappeenranta;standard;Customer 5 follow-up: ECG examination completed and findings documented.;
+268;5;1.6.2025;Physiotherapy assessment;Dr. Pekka Laine;Imatra;standard;Customer 5 follow-up: Physiotherapy assessment completed and findings documented.;
+269;5;1.7.2025;Vaccination;Dr. Anna Korhonen;Lemi;report;Customer 5 follow-up: Vaccination completed and findings documented.;
+270;5;1.8.2025;Ultrasound examination;Dr. Matti Mattila;Ruokolahti;standard;Customer 5 follow-up: Ultrasound examination completed and findings documented.;

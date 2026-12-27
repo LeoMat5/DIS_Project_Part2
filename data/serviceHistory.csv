@@ -4,3 +4,98 @@ ServiceID;CustomerID;Date;Record;RecordedBy;Municipality;CareArea;Details;Notes
 3;3;21.10.2026;General doctor;Dr. Matti Mattila;Imatra;eKarjala;General health consultation;No further action
 4;4;18.10.2026;Laboratory tests;Dr. Aino Aalto;Espoo;HUS;Blood test;Results discussed
 5;5;14.10.2026;Physiotherapy;Nurse Olli Ojala;Lappeenranta;eKarjala;Back pain treatment;Home exercises provided
+6;5;1.1.2025;Laboratory tests;Dr. Helmi Helminen;Lappeenranta;eKarjala;Customer 5 Laboratory tests follow-up.;Service completed - follow-up guidance documented.
+7;5;4.1.2025;Physiotherapy;Nurse Marja Marjanen;Espoo;HUS;Customer 5 Physiotherapy follow-up.;Service completed - follow-up guidance documented.
+8;5;7.1.2025;General doctor;Dr. Matti Mattila;Lemi;eKarjala;Customer 5 General doctor follow-up.;Service completed - follow-up guidance documented.
+9;5;10.1.2025;Blood test;Dr. Aino Aalto;Hyvinkää;HUS;Customer 5 Blood test follow-up.;Service completed - follow-up guidance documented.
+10;5;13.1.2025;Dental examination;Nurse Olli Ojala;Lappeenranta;eKarjala;Customer 5 Dental examination follow-up.;Service completed - follow-up guidance documented.
+11;5;16.1.2025;Vaccination;Dr. Helmi Helminen;Espoo;HUS;Customer 5 Vaccination follow-up.;Service completed - follow-up guidance documented.
+12;5;19.1.2025;Eye examination;Nurse Marja Marjanen;Lemi;eKarjala;Customer 5 Eye examination follow-up.;Service completed - follow-up guidance documented.
+13;5;22.1.2025;Annual health check;Dr. Matti Mattila;Hyvinkää;HUS;Customer 5 Annual health check follow-up.;Service completed - follow-up guidance documented.
+14;5;25.1.2025;Cardiology consultation;Dr. Aino Aalto;Lappeenranta;eKarjala;Customer 5 Cardiology consultation follow-up.;Service completed - follow-up guidance documented.
+15;5;28.1.2025;Dermatology consultation;Nurse Olli Ojala;Espoo;HUS;Customer 5 Dermatology consultation follow-up.;Service completed - follow-up guidance documented.
+16;5;31.1.2025;Laboratory tests;Dr. Helmi Helminen;Lemi;eKarjala;Customer 5 Laboratory tests follow-up.;Service completed - follow-up guidance documented.
+17;5;3.2.2025;Physiotherapy;Nurse Marja Marjanen;Hyvinkää;HUS;Customer 5 Physiotherapy follow-up.;Service completed - follow-up guidance documented.
+18;5;6.2.2025;General doctor;Dr. Matti Mattila;Lappeenranta;eKarjala;Customer 5 General doctor follow-up.;Service completed - follow-up guidance documented.
+19;5;9.2.2025;Blood test;Dr. Aino Aalto;Espoo;HUS;Customer 5 Blood test follow-up.;Service completed - follow-up guidance documented.
+20;5;12.2.2025;Dental examination;Nurse Olli Ojala;Lemi;eKarjala;Customer 5 Dental examination follow-up.;Service completed - follow-up guidance documented.
+21;5;15.2.2025;Vaccination;Dr. Helmi Helminen;Hyvinkää;HUS;Customer 5 Vaccination follow-up.;Service completed - follow-up guidance documented.
+22;5;18.2.2025;Eye examination;Nurse Marja Marjanen;Lappeenranta;eKarjala;Customer 5 Eye examination follow-up.;Service completed - follow-up guidance documented.
+23;5;21.2.2025;Annual health check;Dr. Matti Mattila;Espoo;HUS;Customer 5 Annual health check follow-up.;Service completed - follow-up guidance documented.
+24;5;24.2.2025;Cardiology consultation;Dr. Aino Aalto;Lemi;eKarjala;Customer 5 Cardiology consultation follow-up.;Service completed - follow-up guidance documented.
+25;1;27.2.2025;Dermatology consultation;Nurse Olli Ojala;Hyvinkää;HUS;Customer 1 Dermatology consultation follow-up.;Service completed - follow-up guidance documented.
+26;1;2.3.2025;Laboratory tests;Dr. Helmi Helminen;Lappeenranta;eKarjala;Customer 2 Laboratory tests follow-up.;Service completed - follow-up guidance documented.
+27;3;5.3.2025;Physiotherapy;Nurse Marja Marjanen;Espoo;HUS;Customer 3 Physiotherapy follow-up.;Service completed - follow-up guidance documented.
+28;4;8.3.2025;General doctor;Dr. Matti Mattila;Lemi;eKarjala;Customer 4 General doctor follow-up.;Service completed - follow-up guidance documented.
+29;6;11.3.2025;Blood test;Dr. Aino Aalto;Hyvinkää;HUS;Customer 6 Blood test follow-up.;Service completed - follow-up guidance documented.
+30;7;14.3.2025;Dental examination;Nurse Olli Ojala;Lappeenranta;eKarjala;Customer 7 Dental examination follow-up.;Service completed - follow-up guidance documented.
+31;8;17.3.2025;Vaccination;Dr. Helmi Helminen;Espoo;HUS;Customer 8 Vaccination follow-up.;Service completed - follow-up guidance documented.
+32;9;20.3.2025;Eye examination;Nurse Marja Marjanen;Lemi;eKarjala;Customer 9 Eye examination follow-up.;Service completed - follow-up guidance documented.
+33;10;23.3.2025;Annual health check;Dr. Matti Mattila;Hyvinkää;HUS;Customer 10 Annual health check follow-up.;Service completed - follow-up guidance documented.
+34;11;26.3.2025;Cardiology consultation;Dr. Aino Aalto;Lappeenranta;eKarjala;Customer 11 Cardiology consultation follow-up.;Service completed - follow-up guidance documented.
+35;12;29.3.2025;Dermatology consultation;Nurse Olli Ojala;Espoo;HUS;Customer 12 Dermatology consultation follow-up.;Service completed - follow-up guidance documented.
+36;13;1.4.2025;Laboratory tests;Dr. Helmi Helminen;Lemi;eKarjala;Customer 13 Laboratory tests follow-up.;Service completed - follow-up guidance documented.
+37;14;4.4.2025;Physiotherapy;Nurse Marja Marjanen;Hyvinkää;HUS;Customer 14 Physiotherapy follow-up.;Service completed - follow-up guidance documented.
+38;15;7.4.2025;General doctor;Dr. Matti Mattila;Lappeenranta;eKarjala;Customer 15 General doctor follow-up.;Service completed - follow-up guidance documented.
+39;16;10.4.2025;Blood test;Dr. Aino Aalto;Espoo;HUS;Customer 16 Blood test follow-up.;Service completed - follow-up guidance documented.
+40;17;13.4.2025;Dental examination;Nurse Olli Ojala;Lemi;eKarjala;Customer 17 Dental examination follow-up.;Service completed - follow-up guidance documented.
+41;18;16.4.2025;Vaccination;Dr. Helmi Helminen;Hyvinkää;HUS;Customer 18 Vaccination follow-up.;Service completed - follow-up guidance documented.
+42;19;19.4.2025;Eye examination;Nurse Marja Marjanen;Lappeenranta;eKarjala;Customer 19 Eye examination follow-up.;Service completed - follow-up guidance documented.
+43;20;22.4.2025;Annual health check;Dr. Matti Mattila;Espoo;HUS;Customer 20 Annual health check follow-up.;Service completed - follow-up guidance documented.
+44;21;25.4.2025;Cardiology consultation;Dr. Aino Aalto;Lemi;eKarjala;Customer 21 Cardiology consultation follow-up.;Service completed - follow-up guidance documented.
+45;22;28.4.2025;Dermatology consultation;Nurse Olli Ojala;Hyvinkää;HUS;Customer 22 Dermatology consultation follow-up.;Service completed - follow-up guidance documented.
+46;23;1.5.2025;Laboratory tests;Dr. Helmi Helminen;Lappeenranta;eKarjala;Customer 23 Laboratory tests follow-up.;Service completed - follow-up guidance documented.
+47;24;4.5.2025;Physiotherapy;Nurse Marja Marjanen;Espoo;HUS;Customer 24 Physiotherapy follow-up.;Service completed - follow-up guidance documented.
+48;25;7.5.2025;General doctor;Dr. Matti Mattila;Lemi;eKarjala;Customer 25 General doctor follow-up.;Service completed - follow-up guidance documented.
+49;26;10.5.2025;Blood test;Dr. Aino Aalto;Hyvinkää;HUS;Customer 26 Blood test follow-up.;Service completed - follow-up guidance documented.
+50;27;13.5.2025;Dental examination;Nurse Olli Ojala;Lappeenranta;eKarjala;Customer 27 Dental examination follow-up.;Service completed - follow-up guidance documented.
+51;28;16.5.2025;Vaccination;Dr. Helmi Helminen;Espoo;HUS;Customer 28 Vaccination follow-up.;Service completed - follow-up guidance documented.
+52;29;19.5.2025;Eye examination;Nurse Marja Marjanen;Lemi;eKarjala;Customer 29 Eye examination follow-up.;Service completed - follow-up guidance documented.
+53;30;22.5.2025;Annual health check;Dr. Matti Mattila;Hyvinkää;HUS;Customer 30 Annual health check follow-up.;Service completed - follow-up guidance documented.
+54;31;25.5.2025;Cardiology consultation;Dr. Aino Aalto;Lappeenranta;eKarjala;Customer 31 Cardiology consultation follow-up.;Service completed - follow-up guidance documented.
+55;32;28.5.2025;Dermatology consultation;Nurse Olli Ojala;Espoo;HUS;Customer 32 Dermatology consultation follow-up.;Service completed - follow-up guidance documented.
+56;33;31.5.2025;Laboratory tests;Dr. Helmi Helminen;Lemi;eKarjala;Customer 33 Laboratory tests follow-up.;Service completed - follow-up guidance documented.
+57;34;3.6.2025;Physiotherapy;Nurse Marja Marjanen;Hyvinkää;HUS;Customer 34 Physiotherapy follow-up.;Service completed - follow-up guidance documented.
+58;35;6.6.2025;General doctor;Dr. Matti Mattila;Lappeenranta;eKarjala;Customer 35 General doctor follow-up.;Service completed - follow-up guidance documented.
+59;36;9.6.2025;Blood test;Dr. Aino Aalto;Espoo;HUS;Customer 36 Blood test follow-up.;Service completed - follow-up guidance documented.
+60;37;12.6.2025;Dental examination;Nurse Olli Ojala;Lemi;eKarjala;Customer 37 Dental examination follow-up.;Service completed - follow-up guidance documented.
+61;38;15.6.2025;Vaccination;Dr. Helmi Helminen;Hyvinkää;HUS;Customer 38 Vaccination follow-up.;Service completed - follow-up guidance documented.
+62;39;18.6.2025;Eye examination;Nurse Marja Marjanen;Lappeenranta;eKarjala;Customer 39 Eye examination follow-up.;Service completed - follow-up guidance documented.
+63;40;21.6.2025;Annual health check;Dr. Matti Mattila;Espoo;HUS;Customer 40 Annual health check follow-up.;Service completed - follow-up guidance documented.
+64;41;24.6.2025;Cardiology consultation;Dr. Aino Aalto;Lemi;eKarjala;Customer 41 Cardiology consultation follow-up.;Service completed - follow-up guidance documented.
+65;42;27.6.2025;Dermatology consultation;Nurse Olli Ojala;Hyvinkää;HUS;Customer 42 Dermatology consultation follow-up.;Service completed - follow-up guidance documented.
+66;43;30.6.2025;Laboratory tests;Dr. Helmi Helminen;Lappeenranta;eKarjala;Customer 43 Laboratory tests follow-up.;Service completed - follow-up guidance documented.
+67;44;3.7.2025;Physiotherapy;Nurse Marja Marjanen;Espoo;HUS;Customer 44 Physiotherapy follow-up.;Service completed - follow-up guidance documented.
+68;45;6.7.2025;General doctor;Dr. Matti Mattila;Lemi;eKarjala;Customer 45 General doctor follow-up.;Service completed - follow-up guidance documented.
+69;46;9.7.2025;Blood test;Dr. Aino Aalto;Hyvinkää;HUS;Customer 46 Blood test follow-up.;Service completed - follow-up guidance documented.
+70;47;12.7.2025;Dental examination;Nurse Olli Ojala;Lappeenranta;eKarjala;Customer 47 Dental examination follow-up.;Service completed - follow-up guidance documented.
+71;48;15.7.2025;Vaccination;Dr. Helmi Helminen;Espoo;HUS;Customer 48 Vaccination follow-up.;Service completed - follow-up guidance documented.
+72;49;18.7.2025;Eye examination;Nurse Marja Marjanen;Lemi;eKarjala;Customer 49 Eye examination follow-up.;Service completed - follow-up guidance documented.
+73;50;21.7.2025;Annual health check;Dr. Matti Mattila;Hyvinkää;HUS;Customer 50 Annual health check follow-up.;Service completed - follow-up guidance documented.
+74;51;24.7.2025;Cardiology consultation;Dr. Aino Aalto;Lappeenranta;eKarjala;Customer 51 Cardiology consultation follow-up.;Service completed - follow-up guidance documented.
+75;52;27.7.2025;Dermatology consultation;Nurse Olli Ojala;Espoo;HUS;Customer 52 Dermatology consultation follow-up.;Service completed - follow-up guidance documented.
+76;53;30.7.2025;Laboratory tests;Dr. Helmi Helminen;Lemi;eKarjala;Customer 53 Laboratory tests follow-up.;Service completed - follow-up guidance documented.
+77;54;2.8.2025;Physiotherapy;Nurse Marja Marjanen;Hyvinkää;HUS;Customer 54 Physiotherapy follow-up.;Service completed - follow-up guidance documented.
+78;55;5.8.2025;General doctor;Dr. Matti Mattila;Lappeenranta;eKarjala;Customer 55 General doctor follow-up.;Service completed - follow-up guidance documented.
+79;56;8.8.2025;Blood test;Dr. Aino Aalto;Espoo;HUS;Customer 56 Blood test follow-up.;Service completed - follow-up guidance documented.
+80;57;11.8.2025;Dental examination;Nurse Olli Ojala;Lemi;eKarjala;Customer 57 Dental examination follow-up.;Service completed - follow-up guidance documented.
+81;58;14.8.2025;Vaccination;Dr. Helmi Helminen;Hyvinkää;HUS;Customer 58 Vaccination follow-up.;Service completed - follow-up guidance documented.
+82;59;17.8.2025;Eye examination;Nurse Marja Marjanen;Lappeenranta;eKarjala;Customer 59 Eye examination follow-up.;Service completed - follow-up guidance documented.
+83;60;20.8.2025;Annual health check;Dr. Matti Mattila;Espoo;HUS;Customer 60 Annual health check follow-up.;Service completed - follow-up guidance documented.
+84;61;23.8.2025;Cardiology consultation;Dr. Aino Aalto;Lemi;eKarjala;Customer 61 Cardiology consultation follow-up.;Service completed - follow-up guidance documented.
+85;62;26.8.2025;Dermatology consultation;Nurse Olli Ojala;Hyvinkää;HUS;Customer 62 Dermatology consultation follow-up.;Service completed - follow-up guidance documented.
+86;63;29.8.2025;Laboratory tests;Dr. Helmi Helminen;Lappeenranta;eKarjala;Customer 63 Laboratory tests follow-up.;Service completed - follow-up guidance documented.
+87;64;1.9.2025;Physiotherapy;Nurse Marja Marjanen;Espoo;HUS;Customer 64 Physiotherapy follow-up.;Service completed - follow-up guidance documented.
+88;65;4.9.2025;General doctor;Dr. Matti Mattila;Lemi;eKarjala;Customer 65 General doctor follow-up.;Service completed - follow-up guidance documented.
+89;66;7.9.2025;Blood test;Dr. Aino Aalto;Hyvinkää;HUS;Customer 66 Blood test follow-up.;Service completed - follow-up guidance documented.
+90;67;10.9.2025;Dental examination;Nurse Olli Ojala;Lappeenranta;eKarjala;Customer 67 Dental examination follow-up.;Service completed - follow-up guidance documented.
+91;68;13.9.2025;Vaccination;Dr. Helmi Helminen;Espoo;HUS;Customer 68 Vaccination follow-up.;Service completed - follow-up guidance documented.
+92;69;16.9.2025;Eye examination;Nurse Marja Marjanen;Lemi;eKarjala;Customer 69 Eye examination follow-up.;Service completed - follow-up guidance documented.
+93;70;19.9.2025;Annual health check;Dr. Matti Mattila;Hyvinkää;HUS;Customer 70 Annual health check follow-up.;Service completed - follow-up guidance documented.
+94;71;22.9.2025;Cardiology consultation;Dr. Aino Aalto;Lappeenranta;eKarjala;Customer 71 Cardiology consultation follow-up.;Service completed - follow-up guidance documented.
+95;72;25.9.2025;Dermatology consultation;Nurse Olli Ojala;Espoo;HUS;Customer 72 Dermatology consultation follow-up.;Service completed - follow-up guidance documented.
+96;73;28.9.2025;Laboratory tests;Dr. Helmi Helminen;Lemi;eKarjala;Customer 73 Laboratory tests follow-up.;Service completed - follow-up guidance documented.
+97;74;1.10.2025;Physiotherapy;Nurse Marja Marjanen;Hyvinkää;HUS;Customer 74 Physiotherapy follow-up.;Service completed - follow-up guidance documented.
+98;75;4.10.2025;General doctor;Dr. Matti Mattila;Lappeenranta;eKarjala;Customer 75 General doctor follow-up.;Service completed - follow-up guidance documented.
+99;76;7.10.2025;Blood test;Dr. Aino Aalto;Espoo;HUS;Customer 76 Blood test follow-up.;Service completed - follow-up guidance documented.
+100;77;10.10.2025;Dental examination;Nurse Olli Ojala;Lemi;eKarjala;Customer 77 Dental examination follow-up.;Service completed - follow-up guidance documented.
