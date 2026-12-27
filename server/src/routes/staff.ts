@@ -145,7 +145,9 @@ staffRouter.get("/patients/:customerId/prescriptions", async (req: CustomRequest
                 Medicine: prescription.medicine,
                 RecordedBy: prescription.recordedBy,
                 Municipality: prescription.municipality,
+                careArea: prescription.careArea,
                 Details: prescription.details,
+                Notes: prescription.notes,
             })),
         });
     } catch (error) {
@@ -448,5 +450,249 @@ staffRouter.post("/patients/:customerId/medicalHistory/:partition/:recordId/:mon
         return res.status(500).json({ message: "Internal server error." });
     }
 });
+
+// Creates a prescription for the selected patient in the staff member's care area.
+staffRouter.post("/patients/:customerId/prescriptions", async (req: CustomRequest, res: Response) => {
+    try {
+        const customerId = Number(req.params.customerId);
+        if (!Number.isSafeInteger(customerId) || customerId < 1) {
+            return res.status(400).json({ message: "Invalid customer ID." });
+        }
+
+        const body = req.body as {
+            Date?: unknown;
+            Medicine?: unknown;
+            Details?: unknown;
+            Notes?: unknown;
+        };
+
+        if (typeof body.Date !== "string") {
+            return res.status(400).json({ message: "A valid date is required." });
+        }
+
+        const date = new Date(`${body.Date}T00:00:00.000Z`);
+        if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== body.Date) {
+            return res.status(400).json({ message: "Invalid prescription date." });
+        }
+
+        if (typeof body.Medicine !== "string" || !body.Medicine.trim()) {
+            return res.status(400).json({ message: "Medicine is required." });
+        }
+
+        if (body.Details !== undefined && typeof body.Details !== "string") {
+            return res.status(400).json({ message: "Details must be text." });
+        }
+
+        const [customer, staff] = await Promise.all([
+            Customer.findOne({ userID: customerId }).select("_id"),
+            Staff.findById(req.user!.userId).select("fullName municipality careArea"),
+        ]);
+
+        if (!customer) {
+            return res.status(404).json({ message: "Patient not found." });
+        }
+
+        if (!staff || (staff.careArea !== "hus" && staff.careArea !== "eKarjala")) {
+            return res.status(403).json({ message: "Staff care area is not configured." });
+        }
+
+        const connection = databases.medical;
+        if (connection.readyState !== 1 || !connection.db) {
+            return res.status(503).json({ message: "Medical database unavailable." });
+        }
+
+        const now = new Date();
+        const prescription = {
+            prescriptionId: new Types.ObjectId().toHexString(),
+            customerId,
+            date,
+            medicine: body.Medicine.trim(),
+            details: typeof body.Details === "string" ? body.Details.trim() : "",
+            recordedBy: staff.fullName,
+            municipality: staff.municipality,
+            careArea: staff.careArea === "hus" ? "HUS" : "eKarjala",
+            notes: typeof body.Notes === "string" ? body.Notes.trim() : "",
+            createdAt: now,
+            updatedAt: now,
+        };
+
+        const result = await connection.db.collection("prescriptions").insertOne(prescription);
+
+        return res.status(201).json({
+            prescription: {
+            _id: String(result.insertedId),
+            Date: prescription.date,
+            Medicine: prescription.medicine,
+            RecordedBy: prescription.recordedBy,
+            Municipality: prescription.municipality,
+            Details: prescription.details,
+            careArea: prescription.careArea,
+            Notes: prescription.notes,
+            },
+        });
+    } catch (error) {
+        console.error("Error creating prescription:", error);
+        return res.status(500).json({ message: "Internal server error." });
+    }
+},);
+
+// Updates the details field only, and only for prescriptions from the staff member's care area.
+staffRouter.patch("/patients/:customerId/prescriptions/:mongoId", async (req: CustomRequest, res: Response) => {
+    try {
+        const customerId = Number(req.params.customerId);
+        const mongoId = req.params.mongoId;
+
+        if (
+            !Number.isSafeInteger(customerId) ||
+            customerId < 1 ||
+            typeof mongoId !== "string" ||
+            !Types.ObjectId.isValid(mongoId)
+        ) {
+            return res.status(400).json({ message: "Invalid prescription reference." });
+        }
+
+        const staff = await Staff.findById(req.user!.userId).select("careArea");
+        if (!staff || (staff.careArea !== "hus" && staff.careArea !== "eKarjala")) {
+            return res.status(403).json({ message: "Staff care area is not configured." });
+        }
+
+        const connection = databases.medical;
+        if (connection.readyState !== 1 || !connection.db) {
+            return res.status(503).json({ message: "Medical database unavailable." });
+        }
+
+        const result = await connection.db.collection("prescriptions").updateOne(
+            {
+            _id: new Types.ObjectId(mongoId),
+            customerId,
+            careArea: staff.careArea === "hus" ? "HUS" : "eKarjala",
+            },
+            {
+            $set: {
+                medicine: typeof req.body.Medicine === "string" ? req.body.Medicine.trim() : "",
+                notes: typeof req.body.Notes === "string" ? req.body.Notes.trim() : "",
+                updatedAt: new Date(),
+            },
+            },
+        );
+
+        if (result.matchedCount === 0) {
+            return res.status(404).json({ message: "Prescription not found in your care area." });
+        }
+
+        return res.json({ message: "Prescription details updated." });
+    } catch (error) {
+        console.error("Error updating prescription:", error);
+        return res.status(500).json({ message: "Internal server error." });
+    }
+},);
+
+// Retrieves reports for a prescription.
+staffRouter.get("/patients/:customerId/prescriptions/:mongoId/reports", async (req: CustomRequest, res: Response) => {
+    try {
+        const customerId = Number(req.params.customerId);
+        const mongoId = req.params.mongoId;
+
+        if (
+            !Number.isSafeInteger(customerId) ||
+            customerId < 1 ||
+            typeof mongoId !== "string" ||
+            !Types.ObjectId.isValid(mongoId)
+        ) {
+            return res.status(400).json({ message: "Invalid prescription reference." });
+        }
+
+        const db = databases.medical.db;
+        if (databases.medical.readyState !== 1 || !db) {
+            return res.status(503).json({ message: "Medical database unavailable." });
+        }
+
+        const reports = await db.collection("prescriptionReports")
+            .find({ customerId, prescriptionMongoId: mongoId })
+            .sort({ createdAt: -1 })
+            .toArray();
+
+        return res.json({
+            reports: reports.map((report) => ({
+            _id: String(report._id),
+            reason: report.reason,
+            reportedBy: report.reportedBy,
+            createdAt: report.createdAt,
+            })),
+        });
+    } catch (error) {
+        console.error("Error loading prescription reports:", error);
+        return res.status(500).json({ message: "Internal server error." });
+    }    
+},);
+
+// Reports a prescription belonging to another care area.
+staffRouter.post("/patients/:customerId/prescriptions/:mongoId/reports", async (req: CustomRequest, res: Response) => {
+        try {
+            const customerId = Number(req.params.customerId);
+            const mongoId = req.params.mongoId;
+
+            if (
+                !Number.isSafeInteger(customerId) ||
+                customerId < 1 ||
+                typeof mongoId !== "string" ||
+                !Types.ObjectId.isValid(mongoId)
+            ) {
+                return res.status(400).json({ message: "Invalid prescription reference." });
+            }
+
+            const body = req.body as { reason?: unknown };
+            if (typeof body.reason !== "string" || !body.reason.trim()) {
+                return res.status(400).json({ message: "A reason is required." });
+            }
+
+            const staff = await Staff.findById(req.user!.userId)
+                .select("fullName careArea");
+
+            if (!staff || (staff.careArea !== "hus" && staff.careArea !== "eKarjala")) {
+                return res.status(403).json({ message: "Staff care area is not configured." });
+            }
+
+            const db = databases.medical.db;
+            if (databases.medical.readyState !== 1 || !db) {
+                return res.status(503).json({ message: "Medical database unavailable." });
+            }
+
+            const staffCareArea = staff.careArea === "hus" ? "HUS" : "eKarjala";
+            const prescription = await db.collection("prescriptions").findOne({
+                _id: new Types.ObjectId(mongoId),
+                customerId,
+                careArea: { $ne: staffCareArea },
+            });
+
+            if (!prescription) {
+                return res.status(404).json({
+                message: "Prescription not found in another care area.",
+                });
+            }
+
+            const report = {
+                customerId,
+                prescriptionMongoId: mongoId,
+                reason: body.reason.trim(),
+                reportedBy: staff.fullName,
+                createdAt: new Date(),
+            };
+
+            const result = await db.collection("prescriptionReports").insertOne(report);
+
+            return res.status(201).json({
+                report: {
+                _id: String(result.insertedId),
+                reason: report.reason,
+                reportedBy: report.reportedBy,
+                createdAt: report.createdAt,
+                },
+            });
+    } catch (error) {
+        console.error("Error submitting prescription report:", error);
+        return res.status(500).json({ message: "Internal server error." });
+    }
+},);
 
 export default staffRouter

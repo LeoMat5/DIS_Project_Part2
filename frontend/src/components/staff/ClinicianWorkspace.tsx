@@ -27,15 +27,22 @@ type Prescription = {
   Date: string;
   Medicine: string;
   RecordedBy: string;
+  Notes?: string;
   Municipality: string;
   Details?: string;
+  careArea?: string;
 };
 
-type MedicalRecordReport = {
+type Report = {
   _id: string;
   reason: string;
   reportedBy: string;
   createdAt: string;
+};
+
+type ReportTarget = {
+  key: string;
+  url: string;
 };
 
 type CareArea = "hus" | "eKarjala";
@@ -83,18 +90,25 @@ export default function ClinicianWorkspace({
 
   const [showAddRecord, setShowAddRecord] = useState(false);
   const [viewingRecord, setViewingRecord] = useState<MedicalRecord | null>(null);
-  const [saveError, setSaveError] = useState<string | null>(null);
   const [recordDraft, setRecordDraft] = useState({Date: new Date().toISOString().slice(0, 10), Record: "", Municipality: "", Details: "", Notes: "",});
-  
   const [editingRecord, setEditingRecord] = useState<MedicalRecord | null>(null);
   const [editDraft, setEditDraft] = useState({Notes: ""});
+  
+  const [saveError, setSaveError] = useState<string | null>(null);
   const [editError, setEditError] = useState<string | null>(null);
+  
+  const [showAddPrescription, setShowAddPrescription] = useState(false);
+  const [viewingPrescription, setViewingPrescription] = useState<Prescription | null>(null);
+  const [prescriptionDraft, setPrescriptionDraft] = useState({Date: new Date().toISOString().slice(0, 10), Medicine: "", RecordedBy: staffName, Details: "", Notes: "",});
+  const [editingPrescription, setEditingPrescription] = useState<Prescription | null>(null);
+  const [prescriptionEditDraft, setPrescriptionEditDraft] = useState({Medicine: "", Notes: "",});
 
-  const [openReportId, setOpenReportId] = useState<string | null>(null);
-  const [reports, setReports] = useState<MedicalRecordReport[]>([]);
+  const [openReportKey, setOpenReportKey] = useState<string | null>(null);
+  const [reports, setReports] = useState<Report[]>([]);
   const [reportReason, setReportReason] = useState("");
   const [reportError, setReportError] = useState<string | null>(null);
 
+  // Creates a new medical record for the selected patient
   async function saveMedicalRecord(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -128,6 +142,7 @@ export default function ClinicianWorkspace({
     }
   }
 
+  // Updates an existing medical record for the selected patient
   async function saveMedicalRecordEdit(
     event: React.FormEvent<HTMLFormElement>,
     record: MedicalRecord,
@@ -166,6 +181,79 @@ export default function ClinicianWorkspace({
     }
   }
 
+  async function savePrescription(event: React.FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+  if (!selectedPatient) return;
+
+  const token = localStorage.getItem("token");
+  if (!token) return;
+
+  try {
+    const response = await fetch(
+      `/api/staff/patients/${selectedPatient.userID}/prescriptions`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(prescriptionDraft),
+      },
+    );
+
+    if (!response.ok) throw new Error(await response.text());
+
+    setShowAddPrescription(false);
+    setSaveError(null);
+    setPrescriptionDraft({
+      Date: new Date().toISOString().slice(0, 10),
+      Medicine: "",
+      RecordedBy: staffName,
+      Details: "",
+      Notes: "",
+    });
+    onRecordAdded(); // Reloads this patient's records and prescriptions.
+  } catch (error) {
+    setSaveError(
+      error instanceof Error ? error.message : "Could not save prescription.",
+    );
+  }
+}
+
+async function savePrescriptionEdit(event: React.FormEvent<HTMLFormElement>, prescription: Prescription,) {
+    event.preventDefault();
+    if (!selectedPatient) return;
+
+    const token = localStorage.getItem("token");
+    if (!token) return;
+    
+
+    try {
+      const response = await fetch(
+        `/api/staff/patients/${selectedPatient.userID}/prescriptions/${prescription._id}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ Medicine: prescriptionEditDraft.Medicine, Notes: prescriptionEditDraft.Notes }),
+        },
+      );
+
+      if (!response.ok) throw new Error(await response.text());
+
+      setEditingPrescription(null);
+      setSaveError(null);
+      onRecordAdded();
+    } catch (error) {
+      setSaveError(
+        error instanceof Error ? error.message : "Could not update prescription.",
+      );
+    }
+  }
+
+  // patient search filter
   const filteredPatients = patients.filter((patient) => {
     const query = patientSearch.trim().toLocaleLowerCase();
     return (
@@ -180,29 +268,26 @@ export default function ClinicianWorkspace({
     );
   }
 
-  async function openReportHistory(record: MedicalRecord) {
-    if (!selectedPatient) return;
-
-    if (openReportId === record._id) {
-      setOpenReportId(null);
-      return;
-    }
-
+  function getPrescriptionReportUrl(prescription: Prescription, patientId: number) {
+    return `/api/staff/patients/${patientId}/prescriptions/${prescription._id}/reports`;
+  }
+ 
+  async function openReportHistory(target: ReportTarget) {
     const token = localStorage.getItem("token");
     if (!token) return;
 
-    setOpenReportId(record._id);
+    setOpenReportKey(target.key);
     setReports([]);
+    setReportReason("");
     setReportError(null);
 
     try {
-      const response = await fetch(getReportUrl(record, selectedPatient.userID), {
+      const response = await fetch(target.url, {
         headers: { Authorization: `Bearer ${token}` },
       });
-
       if (!response.ok) throw new Error(await response.text());
 
-      const data = await response.json() as { reports: MedicalRecordReport[] };
+      const data = await response.json() as { reports: Report[] };
       setReports(data.reports);
     } catch (error) {
       setReportError(error instanceof Error ? error.message : "Could not load reports.");
@@ -211,7 +296,7 @@ export default function ClinicianWorkspace({
 
   async function submitReport(
     event: React.FormEvent<HTMLFormElement>,
-    record: MedicalRecord,
+    target: ReportTarget,
   ) {
     event.preventDefault();
     if (!selectedPatient) return;
@@ -220,7 +305,7 @@ export default function ClinicianWorkspace({
     if (!token) return;
     
     try {
-      const response = await fetch(getReportUrl(record, selectedPatient.userID), {
+      const response = await fetch(target.url, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -228,10 +313,9 @@ export default function ClinicianWorkspace({
         },
         body: JSON.stringify({ reason: reportReason }),
       });
-
       if (!response.ok) throw new Error(await response.text());
 
-      const data = await response.json() as { report: MedicalRecordReport };
+      const data = await response.json() as { report: Report };
       setReports((current) => [data.report, ...current]);
       setReportReason("");
       setReportError(null);
@@ -339,8 +423,7 @@ export default function ClinicianWorkspace({
                         type="date"
                         required
                         value={recordDraft.Date}
-                        onChange={(event) =>
-                          setRecordDraft({ ...recordDraft, Date: event.target.value })
+                        onChange={(event) => setRecordDraft({ ...recordDraft, Date: event.target.value })
                         }
                       />
                     </label>
@@ -350,8 +433,7 @@ export default function ClinicianWorkspace({
                       <input
                         required
                         value={recordDraft.Record}
-                        onChange={(event) =>
-                          setRecordDraft({ ...recordDraft, Record: event.target.value })
+                        onChange={(event) => setRecordDraft({ ...recordDraft, Record: event.target.value })
                         }
                       />
                     </label>
@@ -365,8 +447,7 @@ export default function ClinicianWorkspace({
                       Details
                       <textarea
                         value={recordDraft.Details}
-                        onChange={(event) =>
-                          setRecordDraft({ ...recordDraft, Details: event.target.value })
+                        onChange={(event) => setRecordDraft({ ...recordDraft, Details: event.target.value })
                         }
                       />
                     </label>
@@ -375,8 +456,7 @@ export default function ClinicianWorkspace({
                       Notes
                       <textarea
                         value={recordDraft.Notes}
-                        onChange={(event) =>
-                          setRecordDraft({ ...recordDraft, Notes: event.target.value })
+                        onChange={(event) => setRecordDraft({ ...recordDraft, Notes: event.target.value })
                         }
                       />
                     </label>
@@ -425,7 +505,9 @@ export default function ClinicianWorkspace({
                                 Edit
                               </button>
                             ) : (
-                              <button type="button" onClick={() => void openReportHistory(record)}>
+                              <button type="button" onClick={() => void openReportHistory({
+                                key: `record:${record._id}`,
+                                url: getReportUrl(record, selectedPatient.userID),})}>
                                 Report
                               </button>
                             )}
@@ -475,7 +557,7 @@ export default function ClinicianWorkspace({
                           </tr>
                         )}
 
-                        {openReportId === record._id && (
+                        {openReportKey === `record:${record._id}` && (
                           <tr>
                             <td colSpan={5}>
                               {reports.map((report) => (
@@ -488,14 +570,13 @@ export default function ClinicianWorkspace({
                                 </div>
                               ))}
 
-                              {reports.length === 0 && <p>No reports.</p>}
+                              {reports.length === 0 && <p>No previous reports.</p>}
 
                               <form
                                 className="service-request-form service-request-form--report"
-                                onSubmit={(event) => submitReport(event, record)}
+                                onSubmit={(event) => submitReport(event, {key: `record:${record._id}`, url: getReportUrl(record, selectedPatient.userID),})}
                               >
-                                <label>
-                                  Reason for report
+                                <label> Reason for report
                                   <textarea
                                     required
                                     value={reportReason}
@@ -507,7 +588,7 @@ export default function ClinicianWorkspace({
 
                                 <div className="record-edit-actions">
                                   <button type="submit">Submit report</button>
-                                  <button type="button" onClick={() => setOpenReportId(null)}>
+                                  <button type="button" onClick={() => setOpenReportKey(null)}>
                                     Cancel
                                   </button>
                                 </div>
@@ -525,8 +606,76 @@ export default function ClinicianWorkspace({
               <section className="data-card">
                 <header>
                   <h2>Prescriptions</h2>
-                  <button type="button">Add prescription</button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPrescriptionDraft({
+                        Date: new Date().toISOString().slice(0, 10),
+                        Medicine: "",
+                        RecordedBy: staffName,
+                        Details: "",
+                        Notes: "",
+                      });
+                      setSaveError(null);
+                      setShowAddPrescription(true);
+                    }}
+                  >
+                    Add prescription
+                </button>
                 </header>
+
+                {showAddPrescription && (
+                  <form className="service-request-form" onSubmit={savePrescription}>
+                    <label> 
+                      Date
+                      <input
+                        type="date"
+                        required
+                        value={prescriptionDraft.Date}
+                        onChange={(event) => setPrescriptionDraft({ ...prescriptionDraft, Date: event.target.value })
+                        }
+                      />
+                    </label>
+
+                    <label> 
+                      Medicine
+                      <input
+                        required
+                        value={prescriptionDraft.Medicine}
+                        onChange={(event) => setPrescriptionDraft({ ...prescriptionDraft, Medicine: event.target.value })
+                        }
+                      />
+                    </label>
+
+                    <label>
+                      Recorded by
+                      <input value={staffName} readOnly />
+                    </label>
+
+                    <label> 
+                      Details
+                      <textarea value={prescriptionDraft.Details}
+                        onChange={(event) => setPrescriptionDraft({ ...prescriptionDraft, Details: event.target.value })}
+                      />
+                    </label>
+
+                    <label> 
+                      Notes
+                      <textarea value={prescriptionDraft.Notes}
+                        onChange={(event) => setPrescriptionDraft({ ...prescriptionDraft, Notes: event.target.value })}
+                      />
+                    </label>
+
+                    {saveError && <p role="alert">{saveError}</p>}
+
+                    <div className="record-edit-actions">
+                      <button type="submit">Save prescription</button>
+                      <button type="button" onClick={() => setShowAddPrescription(false)}>
+                        Cancel
+                      </button>
+                    </div>
+                  </form>
+                )}
 
                 <div className="table-wrap">
                   <table>
@@ -541,16 +690,129 @@ export default function ClinicianWorkspace({
                     </thead>
                     <tbody>
                       {prescriptions.map((prescription) => (
-                          <tr key={prescription._id}>
-                          <td>{formatDate(prescription.Date)}</td>
-                          <td>{prescription.Medicine}</td>
-                          <td className="muted">{prescription.RecordedBy}</td>
-                          <td>{prescription.Municipality}</td>
-                          <td className="actions">
-                            <button type="button">View</button>
-                            <button type="button">Edit</button>
-                          </td>
-                        </tr>
+                          <Fragment key={prescription._id}>
+                            <tr>
+                              <td>{formatDate(prescription.Date)}</td>
+                              <td>{prescription.Medicine}</td>
+                              <td className="muted">{prescription.RecordedBy}</td>
+                              <td>{prescription.Municipality}</td>
+                              <td className="actions">
+                                <button type="button" onClick={() => setViewingPrescription(prescription)}>
+                                  View
+                                </button>
+                                {prescription.careArea?.toLowerCase() === careArea.toLowerCase() ? (
+                                  <button type="button"
+                                    onClick={() => {
+                                      setSaveError(null);
+                                      setEditingPrescription(prescription);
+                                      setPrescriptionEditDraft({
+                                        Medicine: prescription.Medicine ?? "",
+                                        Notes: prescription.Notes ?? "",
+                                      });
+                                    }}
+                                  >
+                                    Edit
+                                  </button>
+                                ) : (
+                                  <button type="button" onClick={() => void openReportHistory({
+                                      key: `prescription:${prescription._id}`,
+                                      url: getPrescriptionReportUrl(prescription, selectedPatient.userID),
+                                    })}>
+                                    Report
+                                  </button>
+                                )}
+                              </td>
+                            </tr>
+
+                            {viewingPrescription?._id === prescription._id && (
+                              <tr>
+                                <td colSpan={5}>
+                                  <div className="record-details">
+                                    <p>Details: {prescription.Details || "—"}</p>
+                                    <p>Notes: {prescription.Notes || "—"}</p>
+                                    <button type="button" onClick={() => setViewingPrescription(null)}>
+                                      Close
+                                    </button>
+                                  </div>
+                                </td>
+                              </tr>
+                            )}
+
+                            {editingPrescription?._id === prescription._id && (
+                              <tr>
+                                <td colSpan={5}>
+                                  <form
+                                    className="service-request-form service-request-form--notes"
+                                    onSubmit={(event) => savePrescriptionEdit(event, prescription)}
+                                  >
+                                    <label>
+                                      Medicine
+                                      <textarea
+                                        value={prescriptionEditDraft.Medicine}
+                                        onChange={(event) => setPrescriptionEditDraft({...prescriptionEditDraft, Medicine: event.target.value})}/>
+                                    </label>
+
+                                    <label>
+                                      Notes
+                                      <textarea
+                                        value={prescriptionEditDraft.Notes}
+                                        onChange={(event) => setPrescriptionEditDraft({...prescriptionEditDraft, Notes: event.target.value})}/>
+                                    </label>
+
+                                    {saveError && <p role="alert">{saveError}</p>}
+
+                                    <div className="record-edit-actions">
+                                      <button type="submit">Save changes</button>
+                                      <button type="button" onClick={() => setEditingPrescription(null)}>
+                                        Cancel
+                                      </button>
+                                    </div>
+                                  </form>
+                                </td>
+                              </tr>
+                            )}
+
+                            {openReportKey === `prescription:${prescription._id}` && (
+                              <tr>
+                                <td colSpan={5}>
+                                  {reports.map((report) => (
+                                    <div key={report._id}>
+                                      <p>{report.reason}</p>
+                                      <small>{report.reportedBy} · {new Date(report.createdAt).toLocaleDateString("fi-FI")}</small>
+                                    </div>
+                                  ))}
+
+                                  {reports.length === 0 && <p>No previous reports.</p>}
+
+                                  <form
+                                    className="service-request-form service-request-form--report"
+                                    onSubmit={(event) => submitReport(event, {
+                                      key: `prescription:${prescription._id}`,
+                                      url: getPrescriptionReportUrl(prescription, selectedPatient.userID,),
+                                    })}
+                                  >
+                                    <label>
+                                      Reason for report
+                                      <textarea
+                                        required
+                                        value={reportReason}
+                                        onChange={(event) => setReportReason(event.target.value)}
+                                      />
+                                    </label>
+
+                                    {reportError && <p role="alert">{reportError}</p>}
+
+                                    <div className="record-edit-actions">
+                                      <button type="submit">Submit report</button>
+                                      <button type="button" onClick={() => setOpenReportKey(null)}>
+                                        Cancel
+                                      </button>
+                                    </div>
+                                  </form>
+                                </td>
+                              </tr>
+                            )}
+                          </Fragment>
                       ))}
                     </tbody>
                   </table>
