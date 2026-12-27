@@ -235,14 +235,9 @@ customerRouter.post("/serviceRequests", async (req: CustomRequest, res: Response
 		}
 
 		const body = req.body as {
-			requestId?: unknown
 			service?: unknown
 			municipality?: unknown
 			details?: unknown
-		}
-		if (typeof body.requestId !== "number" || !Number.isSafeInteger(body.requestId)
-			|| body.requestId < 1) {
-			return res.status(400).json({ message: "A positive numeric request ID is required." })
 		}
 		if (typeof body.service !== "string" || !body.service.trim()
 			|| typeof body.municipality !== "string" || !body.municipality.trim()) {
@@ -263,8 +258,16 @@ customerRouter.post("/serviceRequests", async (req: CustomRequest, res: Response
 		}
 
 		const ServiceRequest = getRegionalServiceRequestModel(connection, careArea)
+		const latestRequest = await ServiceRequest.findOne()
+			.sort({ RequestID: -1 })
+			.select("RequestID")
+			.lean()
+		const nextRequestId = latestRequest
+			? latestRequest.RequestID + 1
+			: 1
+
 		const serviceRequest = await ServiceRequest.create({
-			RequestID: body.requestId,
+			RequestID: nextRequestId,
 			CustomerID: customer.userID,
 			Date: new Date().toISOString(),
 			Service: body.service.trim(),

@@ -99,3 +99,13 @@ RequestID;CustomerID;Date;Service;Municipality;CareArea;Status;Details
 98;75;4.10.2025;Vaccination;Lappeenranta;eKarjala;Pending;Customer 75 requests Vaccination.
 99;76;7.10.2025;Eye examination;Espoo;HUS;Approved;Customer 76 requests Eye examination.
 100;77;10.10.2025;Annual health check;Lemi;eKarjala;Completed;Customer 77 requests Annual health check.
+101;1000000;8.1.2026;General doctor;Lappeenranta;eKarjala;Pending;Need a general health check
+102;1000000;19.1.2026;Laboratory tests;Imatra;eKarjala;Approved;Request for blood tests
+103;1000000;30.1.2026;Physiotherapy;Lemi;eKarjala;Completed;Back pain follow-up
+104;1000000;10.2.2026;Dental examination;Ruokolahti;eKarjala;Pending;Routine dental examination
+105;1000000;21.2.2026;Vaccination;Lappeenranta;eKarjala;Approved;Seasonal vaccination
+106;1000000;4.3.2026;Eye examination;Imatra;eKarjala;Completed;Vision check
+107;1000000;15.3.2026;Annual health check;Lemi;eKarjala;Pending;Annual preventive check
+108;1000000;26.3.2026;Cardiology consultation;Ruokolahti;eKarjala;Approved;Heart rhythm follow-up
+109;1000000;6.4.2026;Dermatology consultation;Lappeenranta;eKarjala;Completed;Skin irritation follow-up
+110;1000000;17.4.2026;Blood test;Imatra;eKarjala;Rejected;Requested date was unavailable

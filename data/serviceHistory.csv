@@ -99,3 +99,13 @@ ServiceID;CustomerID;Date;Record;RecordedBy;Municipality;CareArea;Details;Notes
 98;75;4.10.2025;General doctor;Dr. Matti Mattila;Lappeenranta;eKarjala;Customer 75 General doctor follow-up.;Service completed - follow-up guidance documented.
 99;76;7.10.2025;Blood test;Dr. Aino Aalto;Espoo;HUS;Customer 76 Blood test follow-up.;Service completed - follow-up guidance documented.
 100;77;10.10.2025;Dental examination;Nurse Olli Ojala;Lemi;eKarjala;Customer 77 Dental examination follow-up.;Service completed - follow-up guidance documented.
+101;1000000;3.1.2026;General doctor;Dr. Matti Mattila;Lappeenranta;eKarjala;General health consultation;No further action
+102;1000000;14.1.2026;Laboratory tests;Dr. Helmi Helminen;Imatra;eKarjala;Blood sample and cholesterol test;Results discussed
+103;1000000;25.1.2026;Physiotherapy;Nurse Marja Marjanen;Lemi;eKarjala;Mobility assessment;Home exercises provided
+104;1000000;5.2.2026;Dental examination;Dr. Aino Aalto;Ruokolahti;eKarjala;Dental examination;Routine follow-up
+105;1000000;16.2.2026;Vaccination;Nurse Olli Ojala;Lappeenranta;eKarjala;Routine vaccination;Post-vaccination guidance provided
+106;1000000;27.2.2026;Eye examination;Dr. Matti Mattila;Imatra;eKarjala;Vision assessment;Follow-up in one year
+107;1000000;10.3.2026;Annual health check;Dr. Helmi Helminen;Lemi;eKarjala;Annual health assessment;All findings discussed
+108;1000000;21.3.2026;Cardiology consultation;Dr. Aino Aalto;Ruokolahti;eKarjala;Heart rhythm assessment;Medication review completed
+109;1000000;1.4.2026;Dermatology consultation;Nurse Marja Marjanen;Lappeenranta;eKarjala;Skin examination;Treatment plan provided
+110;1000000;12.4.2026;Blood test;Dr. Matti Mattila;Imatra;eKarjala;Blood panel;Results reviewed

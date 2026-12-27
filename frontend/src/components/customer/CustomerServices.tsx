@@ -88,9 +88,6 @@ export default function CustomerServices({ careArea }: { careArea: CareArea }) {
     setSubmitting(true);
     setError("");
     try {
-      const nextRequestId = serviceRequests.length
-        ? Math.max(...serviceRequests.map((request) => request.RequestID)) + 1
-        : 1;
       const response = await fetch(`/api/customer/serviceRequests?careArea=${careArea}`, {
         method: "POST",
         headers: {
@@ -98,7 +95,6 @@ export default function CustomerServices({ careArea }: { careArea: CareArea }) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          requestId: nextRequestId,
           service,
           municipality,
           details,
