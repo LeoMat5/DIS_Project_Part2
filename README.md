@@ -77,7 +77,221 @@ Before starting, `npm run db:start` automatically creates the required `mongodb/
 npm run db:setup
 ```
 
-### Seed MongoDB from CSV files
+## First-time database initialization
+
+The following steps are required when setting up the MongoDB cluster for the first time. They do not need to be repeated during normal application startup.
+
+### 1. Start MongoDB instances
+
+Open a terminal in the project root and run:
+
+```sh
+npm run db:start
+```
+
+The required database directories are created automatically. Keep the terminal running throughout the initialization process.
+
+### 2. Initialize the HUS replica set
+
+Open a separate terminal and connect to the first HUS instance:
+
+```sh
+mongosh --port 27018
+```
+
+Initialize the replica set:
+
+```javascript
+rs.initiate({
+    _id: "husRS",
+    members: [
+        { _id: 0, host: "localhost:27018" },
+        { _id: 1, host: "localhost:27022" },
+        { _id: 2, host: "localhost:27023" }
+    ]
+})
+```
+
+Verify the replica set status:
+
+```javascript
+rs.status()
+```
+
+Wait until one member is PRIMARY and the remaining two are SECONDARY.
+
+### 3. Initialize the eKarjala replica set
+
+Connect to the first eKarjala instance:
+
+```sh
+mongosh --port 27019
+```
+
+Initialize the replica set:
+
+```javascript
+rs.initiate({
+    _id: "ekarjalaRS",
+    members: [
+        { _id: 0, host: "localhost:27019" },
+        { _id: 1, host: "localhost:27020" },
+        { _id: 2, host: "localhost:27021" }
+    ]
+})
+```
+
+Verify the replica set status:
+
+```javascript
+rs.status()
+```
+
+Wait until one member is PRIMARY and the remaining two are SECONDARY.
+
+### 4. Initialize the config server replica set
+
+Connect to the config server:
+
+```sh
+mongosh --port 27024
+```
+
+Initialize the config server replica set:
+
+```javascript
+rs.initiate({
+    _id: "configRS",
+    configsvr: true,
+    members: [
+        { _id: 0, host: "localhost:27024" }
+    ]
+})
+```
+
+Verify the config server status:
+
+```javascript
+rs.status()
+```
+
+Wait until the config server becomes PRIMARY.
+
+### 5. Verify the mongos connection
+
+Connect to the MongoDB router:
+
+```sh
+mongosh --port 27025
+```
+
+If mongos failed to start before the config server was initialized, start it manually in a separate terminal:
+
+```sh
+npm run db:mongos
+```
+
+Verify the router connection in MongoDB Shell:
+
+```javascript
+db.adminCommand({ hello: 1 })
+```
+
+The response should contain:
+
+```javascript
+msg: "isdbgrid"
+```
+
+This confirms that the connection is established through the MongoDB router.
+
+### 6. Register shards
+
+While connected to mongos on port 27025, register both regional replica sets as shards:
+
+```javascript
+sh.addShard(
+    "husRS/localhost:27018,localhost:27022,localhost:27023"
+)
+
+sh.addShard(
+    "ekarjalaRS/localhost:27019,localhost:27020,localhost:27021"
+)
+```
+
+Verify the registered shards:
+
+```javascript
+db.adminCommand({ listShards: 1 })
+```
+
+Both husRS and ekarjalaRS should appear in the response.
+
+### 7. Configure sharding zones
+
+Associate the regional replica sets with their corresponding healthcare region zones:
+
+```javascript
+sh.addShardToZone("husRS", "HUS")
+sh.addShardToZone("ekarjalaRS", "EKARJALA")
+```
+
+Verify the configuration:
+
+```javascript
+sh.status()
+```
+
+Medical record collections use the following compound shard key:
+
+```javascript
+{ careArea: 1, recordId: 1 }
+```
+
+Collection-specific zone ranges and sharding configurations are created automatically during seeding.
+
+### 8. Seed MongoDB from CSV files
+
+Open a regular terminal in the project root and run:
+
+```sh
+npm run db:seed
+```
+
+The seed script imports the data, creates the required medical record partitions, and configures their sharding.
+
+### 9. Verify database configuration
+
+Connect through mongos:
+
+```sh
+mongosh --port 27025
+```
+
+Verify that the medical record partitions exist:
+
+```javascript
+use medicalDB
+show collections
+```
+
+Verify the physical distribution of documents between shards:
+
+```javascript
+sh.getShardedDataDistribution()
+```
+
+Verify the overall sharding configuration:
+
+```javascript
+sh.status()
+```
+
+The database cluster is now ready for use.
+
+All initialization settings are stored in the local MongoDB data directories. These initialization steps do not need to be repeated unless the database environment is recreated.
+
+### Standalone instruction for MongoDB seeding from CSV files
 
 With the MongoDB instances running, seed the databases from the CSV files in `data/`:
 
@@ -121,9 +335,11 @@ npm run dev
 This starts the MongoDB instances, backend, and Vite frontend concurrently. Do not also run `npm run db:start` when using this command. Vite prints the frontend URL in the terminal. Press `Ctrl+C` to stop all processes.
 
 ## Backend potentially crashing
+
 If the backend crashes during the run, it might be because the running PC can't manage the almost ten different databases within the same terminal. For example, laptops might have a problem with this. To get more stable backend, run each individually (see scripts in root level package.json) or few per terminal.
 
 ## Databases
+
 The system consists of two logical databases:
 - loginDB – Stores user accounts and authentication-related information.
 - medicalDB – Stores distributed medical records and is accessed through a MongoDB router (mongos).
@@ -162,16 +378,20 @@ medicalrecords_minor_YYYY_MM
 Each medical record partition is independently sharded according to the healthcare region.
 
 ## Newest and valid credentials
+
 Can be found from either data file (server) or from server/middleware/utility/dummyCredentials.ts
 
 ## Prototyping hardcoded account and password for Medical staff
+
 Work account: staff
 Password: pass
 
 ## Prototyping hardcoded account and password for Admin
+
 Work account: admin
 Password: apass
 
 ## Prototyping hardcoded account and password for Customer
+
 Bank Number: 67128
 Password: 9273
