@@ -12,6 +12,7 @@ import { updateMedicalRecordNotes } from "../services/medicalRecordService";
 
 const staffRouter: Router = Router()
 
+// Retrieves the authenticated staff member's profile.
 staffRouter.get("/", async (req: CustomRequest, res: Response) => {
     try {
         const staff = await Staff.findById(req.user!.userId).select("_id fullName role speciality municipality careArea");
@@ -27,6 +28,7 @@ staffRouter.get("/", async (req: CustomRequest, res: Response) => {
     }
 });
 
+// Retrieves basic patient information from the customer registry.
 staffRouter.get("/patients", async (req: CustomRequest, res: Response) => {
     try {
         const patients = await Customer.find().select("_id userID fullName address");
@@ -39,6 +41,7 @@ staffRouter.get("/patients", async (req: CustomRequest, res: Response) => {
     }
 });
 
+// Retrieves a patient's medical history across partitions within the selected healthcare region.
 staffRouter.get("/patients/:customerId/medicalHistory", async (req: CustomRequest, res: Response) => {
     try {
         const customerId = Number(req.params.customerId);
@@ -106,6 +109,7 @@ staffRouter.get("/patients/:customerId/medicalHistory", async (req: CustomReques
     }
 });
 
+// Retrieves a patient's prescriptions regardless of healthcare region.
 staffRouter.get("/patients/:customerId/prescriptions", async (req: CustomRequest, res: Response) => {
     try {
         const customerId = Number(req.params.customerId);
@@ -146,6 +150,7 @@ staffRouter.get("/patients/:customerId/prescriptions", async (req: CustomRequest
     }
 });
 
+// Creates a medical record in the appropriate age-based and monthly partition.
 staffRouter.post("/patients/:customerId/medicalHistory", async (req: CustomRequest, res: Response) => {
         try {
             const customerId = Number(req.params.customerId);
@@ -229,6 +234,7 @@ staffRouter.post("/patients/:customerId/medicalHistory", async (req: CustomReque
     },
 );
 
+// Updates medical record notes using the Last Write Wins mechanism.
 staffRouter.patch("/patients/:customerId/medicalHistory/:partition/:recordId/:mongoId", async (req: CustomRequest, res: Response) => {
     try {
         const {
@@ -288,6 +294,7 @@ staffRouter.patch("/patients/:customerId/medicalHistory/:partition/:recordId/:mo
     },
 );
 
+// Validates and parses medical record identifiers used by reporting endpoints.
 function parseReportTarget(
     customerIdParam: unknown,
     partition: unknown,
@@ -316,6 +323,7 @@ function parseReportTarget(
     return { customerId, partition, recordId, mongoId };
 }
 
+// Retrieves reports associated with a specific medical record.
 staffRouter.get("/patients/:customerId/medicalHistory/:partition/:recordId/:mongoId/reports", async (req: CustomRequest, res: Response) => {
         try {
         const target = parseReportTarget(
@@ -359,6 +367,7 @@ staffRouter.get("/patients/:customerId/medicalHistory/:partition/:recordId/:mong
     },
 );
 
+// Allows staff to report a medical record belonging to another healthcare region.
 staffRouter.post("/patients/:customerId/medicalHistory/:partition/:recordId/:mongoId/reports", async (req: CustomRequest, res: Response) => {
   try {
     const target = parseReportTarget(
