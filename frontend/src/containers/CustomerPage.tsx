@@ -46,6 +46,10 @@ export default function CustomerPageContainer() {
   const [medicalRecords, setMedicalRecords] = useState<string[][]>([]);
   const [prescriptions, setPrescriptions] = useState<string[][]>([]);
   const navigateHome = () => navigate("/home");
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    navigate("/home", { replace: true });
+  };
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -95,7 +99,13 @@ export default function CustomerPageContainer() {
 
   return (
     <main className="workspace">
-      <Sidebar mode="patient" active={active} setActive={setActive} navigate={navigateHome} />
+      <Sidebar
+        mode="patient"
+        active={active}
+        setActive={setActive}
+        navigate={navigateHome}
+        logout={handleLogout}
+      />
       <div className="workspace__content">
         <header className="workspace__title">
           <h1>Patient workspace</h1>

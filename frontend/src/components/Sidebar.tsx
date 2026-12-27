@@ -35,7 +35,7 @@ export default function Sidebar({
         ))}
 
         {logout && (
-          <button type="button" onClick={logout}>
+          <button className="logout-button" type="button" onClick={logout}>
             Logout
           </button>
         )}

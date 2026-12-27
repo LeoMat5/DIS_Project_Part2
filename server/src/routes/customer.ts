@@ -49,8 +49,10 @@ customerRouter.get("/prescriptions", async (req: CustomRequest, res: Response) =
 			return res.status(503).json({ message: "Care area database unavailable." })
 		}
 
+		const databaseCareArea = careArea === "hus" ? "HUS" : "eKarjala"
 		const prescriptions = await connection.db.collection("prescriptions").find({
-			customerId: customer.userID
+			customerId: customer.userID,
+			careArea: databaseCareArea
 		}).toArray()
 
 		return res.json({

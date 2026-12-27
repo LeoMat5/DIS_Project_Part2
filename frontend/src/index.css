@@ -355,6 +355,18 @@
   font-family: "Inter:Semi Bold", Arial, sans-serif;
   font-weight: 600;
 }
+.sidebar nav button.logout-button {
+  margin-top: 32px;
+  border: 1px solid #d92d20;
+  color: #b42318;
+  background: #fff5f4;
+  text-align: center;
+  font-weight: 700;
+}
+.sidebar nav button.logout-button:hover {
+  color: white;
+  background: #d92d20;
+}
 .workspace__content {
   width: calc(100% - 233px);
   display: flex;
@@ -709,6 +721,10 @@ small {
   }
   .sidebar nav button {
     flex: 0 0 auto;
+  }
+  .sidebar nav button.logout-button {
+    margin-top: 0;
+    margin-left: 24px;
   }
   .workspace__content {
     width: 100%;
