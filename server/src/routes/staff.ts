@@ -1,4 +1,3 @@
-// Muokatkaa oman tarpeen mukaan
 import { Request, Response, Router } from "express"
 import { Staff, IStaff } from "../models/staff"
 import { CustomRequest } from "../middleware/validators/authenticate";
@@ -67,7 +66,10 @@ staffRouter.get("/patients/:customerId/medicalHistory", async (req: CustomReques
             return res.status(503).json({ message: "Medical database unavailable." });
         }
 
+        // Maps the requested healthcare region to its database representation.
         const databaseCareArea = careArea === "hus" ? "HUS" : "eKarjala";
+
+        // Identifies all age-based and monthly medical record partitions.
         const partitions = await db.listCollections(
             {
                 name: /^medicalrecords_(adult|minor)_\d{4}_(0[1-9]|1[0-2])$/,
@@ -76,6 +78,7 @@ staffRouter.get("/patients/:customerId/medicalHistory", async (req: CustomReques
             { nameOnly: true },
         ).toArray();
 
+        // Retrieves the patient's regional medical records from all partitions concurrently.
         const results = await Promise.all(
             partitions.map(async (partition) => ({
                 partition: partition.name,
@@ -86,6 +89,7 @@ staffRouter.get("/patients/:customerId/medicalHistory", async (req: CustomReques
             })),   
         );
 
+        // Combines partition results and formats them for the frontend.
         const medicalHistory = results.flatMap(({partition, records}) =>
             records.map((record) => ({
                 _id: String(record._id),
@@ -158,12 +162,14 @@ staffRouter.post("/patients/:customerId/medicalHistory", async (req: CustomReque
                 return res.status(400).json({ message: "Invalid customer ID." });
             }
 
+            // Retrieves the staff member's healthcare region and professional details.
             const staff = await Staff.findById(req.user!.userId).select("fullName municipality careArea assignedPatientIds");
             if (!staff) return;
             if (staff.careArea !== "hus" && staff.careArea !== "eKarjala") {
                 return res.status(403).json({ message: "Staff care area is not configured." });
             }
 
+            // Retrieves the patient's date of birth for age-based partitioning.
             const customer = await Customer.findOne({ userID: customerId }).select("dateOfBirth");
             if (!customer) return;
             if (!customer.dateOfBirth) return;
@@ -191,15 +197,19 @@ staffRouter.post("/patients/:customerId/medicalHistory", async (req: CustomReque
                 return res.status(503).json({ message: "Medical database unavailable." });
             }
 
+            // Determines the correct partition based on the patient's age at the record date and the record month.
             const partitionName = getPartitionName(customer.dateOfBirth, date);
+            // Creates and configures the sharded partition if it does not exist.
             const partitions = await getMedicalRecordPartitions(connection);
             if (!partitions.includes(partitionName)) {
                 await configurePartition(connection, partitionName);
             }
 
+            // Selects the regional shard key and partition-specific model.
             const databaseCareArea = staff.careArea === "hus" ? "HUS" : "eKarjala";
             const MedicalRecord = getMedicalRecordModel(connection, partitionName);
 
+            // Stores the medical record in the selected partition through mongos.
             const created = await MedicalRecord.create({
                 recordId: Date.now(),
                 customerId,
@@ -262,6 +272,7 @@ staffRouter.patch("/patients/:customerId/medicalHistory/:partition/:recordId/:mo
             return res.status(400).json({ message: "Invalid record reference." });
         }
 
+        // Determines the healthcare region from the authenticated staff member.
         const staff = await Staff.findById(req.user!.userId).select("careArea");
         if (!staff || (staff.careArea !== "hus" && staff.careArea !== "eKarjala")) {
             return res.status(403).json({ message: "Staff care area is not configured." });
@@ -273,6 +284,7 @@ staffRouter.patch("/patients/:customerId/medicalHistory/:partition/:recordId/:mo
         }
 
         const careArea = staff.careArea === "hus" ? "HUS" : "eKarjala";
+        // Applies a timestamp-based conditional update using the Last Write Wins mechanism.
         const updated = await updateMedicalRecordNotes(
             databases.medical,
             partition,
@@ -282,6 +294,7 @@ staffRouter.patch("/patients/:customerId/medicalHistory/:partition/:recordId/:mo
             new Date(),
         );
 
+        // Returns a conflict response if the conditional update does not match a record.
         if (!updated) {
             return res.status(409).json({ message: "Record was not updated." });
         }
@@ -342,6 +355,7 @@ staffRouter.get("/patients/:customerId/medicalHistory/:partition/:recordId/:mong
             return res.status(503).json({ message: "Medical database unavailable." });
         }
 
+        // Retrieves reports linked to the specified medical record, newest first.
         const reports = await db.collection("medicalRecordReports")
             .find({
             customerId: target.customerId,
@@ -397,6 +411,8 @@ staffRouter.post("/patients/:customerId/medicalHistory/:partition/:recordId/:mon
 
     const staffCareArea = staff.careArea === "hus" ? "HUS" : "eKarjala";
     const MedicalRecord = getMedicalRecordModel(databases.medical, target.partition);
+    
+    // Verifies that the reported medical record belongs to another healthcare region.
     const record = await MedicalRecord.findOne({
         _id: new Types.ObjectId(target.mongoId),
         customerId: target.customerId,
@@ -405,6 +421,7 @@ staffRouter.post("/patients/:customerId/medicalHistory/:partition/:recordId/:mon
     });
     if (!record) return;
 
+    // Builds a report linked to the original medical record and reporting staff member.
     const report = {
         customerId: target.customerId,
         partition: target.partition,
@@ -415,6 +432,7 @@ staffRouter.post("/patients/:customerId/medicalHistory/:partition/:recordId/:mon
         createdAt: new Date(),
     };
 
+    // Stores the report without modifying the original medical record.
     const result = await db.collection("medicalRecordReports").insertOne(report);
 
     return res.status(201).json({

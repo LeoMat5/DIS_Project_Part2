@@ -395,3 +395,30 @@ Password: apass
 
 Bank Number: 67128
 Password: 9273
+
+
+
+## ------------------------------------------------------------------------
+
+## CREDITS
+## The project uses existing libraries, database features, and official
+## documentation. MongoDB's native replication and sharding mechanisms
+## are used instead of implementing custom distributed database protocols.
+
+### MongoDB
+- [MongoDB Replication](https://www.mongodb.com/docs/manual/replication/)
+- [MongoDB Sharding](https://www.mongodb.com/docs/manual/sharding/)
+- [Deploy a Sharded Cluster](https://www.mongodb.com/docs/manual/tutorial/deploy-shard-cluster/)
+- [Zone-Based Sharding](https://www.mongodb.com/docs/manual/core/zone-sharding/)
+- [Sharded Data Distribution](https://www.mongodb.com/docs/manual/reference/operator/aggregation/shardeddatadistribution/)
+- [Atomicity and Transactions](https://www.mongodb.com/docs/manual/core/write-operations-atomicity/)
+
+### Libraries and frameworks
+- [Mongoose](https://mongoosejs.com/docs/)
+- [Express](https://expressjs.com/)
+- [React](https://react.dev/)
+- [Material UI](https://mui.com/)
+- [Vite](https://vite.dev/)
+- [Concurrently](https://github.com/open-cli-tools/concurrently)
+
+## ------------------------------------------------------------------------
