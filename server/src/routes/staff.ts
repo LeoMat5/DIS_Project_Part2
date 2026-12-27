@@ -4,6 +4,11 @@ import { Staff, IStaff } from "../models/staff"
 import { CustomRequest } from "../middleware/validators/authenticate";
 import { Customer } from "../models/customer";
 import { databases } from "../server";
+import { configurePartition, getMedicalRecordPartitions, getPartitionName } from "../utility/partitioning";
+import { getMedicalRecordModel } from "../models/medicalRecord";
+import { Types } from "mongoose";
+import { isMedicalRecordPartition } from "../utility/partitioning";
+import { updateMedicalRecordNotes } from "../services/medicalRecordService";
 
 const staffRouter: Router = Router()
 
@@ -24,7 +29,7 @@ staffRouter.get("/", async (req: CustomRequest, res: Response) => {
 
 staffRouter.get("/patients", async (req: CustomRequest, res: Response) => {
     try {
-        const patients = await Customer.find().select("_id userID fullName dateOfBirth");
+        const patients = await Customer.find().select("_id userID fullName address");
 
         return res.json({ patients });
 
@@ -69,26 +74,30 @@ staffRouter.get("/patients/:customerId/medicalHistory", async (req: CustomReques
         ).toArray();
 
         const results = await Promise.all(
-            partitions.map((partition) =>
-                db.collection(partition.name).find({
+            partitions.map(async (partition) => ({
+                partition: partition.name,
+                records: await db.collection(partition.name).find({
                     customerId,
                     careArea: databaseCareArea,
                 }).toArray(),
-            ),
+            })),   
         );
 
-        const medicalHistory = results.flat().map((record) => ({
-            _id: String(record._id),
-            RecordID: record.recordId,
-            Date: record.date,
-            Record: record.record,
-            RecordedBy: record.recordedBy,
-            Municipality: record.municipality,
-            careArea: databaseCareArea === "HUS" ? "hus" : "eKarjala",
-            Details: record.details,
-            Notes: record.notes,
-            UpdatedAt: record.updatedAt,
-        }));
+        const medicalHistory = results.flatMap(({partition, records}) =>
+            records.map((record) => ({
+                _id: String(record._id),
+                RecordID: record.recordId,
+                Partition: partition,
+                Date: record.date,
+                Record: record.record,
+                RecordedBy: record.recordedBy,
+                Municipality: record.municipality,
+                careArea: databaseCareArea === "HUS" ? "hus" : "eKarjala",
+                Details: record.details,
+                Notes: record.notes,
+                UpdatedAt: record.updatedAt,
+            })),
+        );
 
         return res.json({ medicalHistory });
     } catch (error) {
@@ -133,6 +142,282 @@ staffRouter.get("/patients/:customerId/prescriptions", async (req: CustomRequest
         });
     } catch (error) {
         console.error("Error fetching patient prescriptions:", error);
+        return res.status(500).json({ message: "Internal server error." });
+    }
+});
+
+staffRouter.post("/patients/:customerId/medicalHistory", async (req: CustomRequest, res: Response) => {
+        try {
+            const customerId = Number(req.params.customerId);
+            if (!Number.isSafeInteger(customerId) || customerId < 1) {
+                return res.status(400).json({ message: "Invalid customer ID." });
+            }
+
+            const staff = await Staff.findById(req.user!.userId).select("fullName municipality careArea assignedPatientIds");
+            if (!staff) return;
+            if (staff.careArea !== "hus" && staff.careArea !== "eKarjala") {
+                return res.status(403).json({ message: "Staff care area is not configured." });
+            }
+
+            const customer = await Customer.findOne({ userID: customerId }).select("dateOfBirth");
+            if (!customer) return;
+            if (!customer.dateOfBirth) return;
+
+            const body = req.body as {
+                Date?: unknown;
+                Record?: unknown;
+                Municipality?: unknown;
+                Details?: unknown;
+                Notes?: unknown;
+            };
+
+            const date = new Date(`${body.Date}T00:00:00.000Z`);
+            if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== body.Date
+            ) {
+                return res.status(400).json({ message: "Invalid record date." });
+            }
+
+            if (typeof body.Record !== "string" || !body.Record.trim()) {
+                return res.status(400).json({ message: "Record text is required." });
+            }
+
+            const connection = databases.medical;
+            if (connection.readyState !== 1 || !connection.db) {
+                return res.status(503).json({ message: "Medical database unavailable." });
+            }
+
+            const partitionName = getPartitionName(customer.dateOfBirth, date);
+            const partitions = await getMedicalRecordPartitions(connection);
+            if (!partitions.includes(partitionName)) {
+                await configurePartition(connection, partitionName);
+            }
+
+            const databaseCareArea = staff.careArea === "hus" ? "HUS" : "eKarjala";
+            const MedicalRecord = getMedicalRecordModel(connection, partitionName);
+
+            const created = await MedicalRecord.create({
+                recordId: Date.now(),
+                customerId,
+                date,
+                record: body.Record.trim(),
+                recordedBy: staff.fullName,
+                municipality: staff.municipality,
+                careArea: databaseCareArea,
+                details: typeof body.Details === "string" ? body.Details.trim() : "",
+                notes: typeof body.Notes === "string" ? body.Notes.trim() : "",
+            });
+
+            return res.status(201).json({
+                medicalRecord: {
+                    _id: String(created._id),
+                    RecordID: created.recordId,
+                    CustomerID: created.customerId,
+                    Date: created.date,
+                    Record: created.record,
+                    RecordedBy: created.recordedBy,
+                    Municipality: created.municipality,
+                    careArea: staff.careArea,
+                    Details: created.details,
+                    Notes: created.notes,
+                    UpdatedAt: created.updatedAt,
+                },
+            });
+        } catch (error) {
+            console.error("Error creating medical record:", error);
+            return res.status(500).json({ message: "Internal server error." });
+        }
+    },
+);
+
+staffRouter.patch("/patients/:customerId/medicalHistory/:partition/:recordId/:mongoId", async (req: CustomRequest, res: Response) => {
+    try {
+        const {
+            customerId: customerIdParam,
+            partition,
+            recordId: recordIdParam,
+        } = req.params;
+
+        if (
+            typeof customerIdParam !== "string" ||
+            typeof partition !== "string" ||
+            typeof recordIdParam !== "string") {
+            return res.status(400).json({ message: "Invalid record reference." });
+        }
+
+        const customerId = Number(customerIdParam);
+        const recordId = Number(recordIdParam);
+
+        if (
+            !Number.isSafeInteger(customerId) ||
+            customerId < 1 ||
+            !Number.isSafeInteger(recordId) ||
+            recordId < 1 ||
+            !isMedicalRecordPartition(partition)) {
+            return res.status(400).json({ message: "Invalid record reference." });
+        }
+
+        const staff = await Staff.findById(req.user!.userId).select("careArea");
+        if (!staff || (staff.careArea !== "hus" && staff.careArea !== "eKarjala")) {
+            return res.status(403).json({ message: "Staff care area is not configured." });
+        }
+
+        const body = req.body as { Notes?: unknown };
+        if (typeof body.Notes !== "string") {
+            return res.status(400).json({ message: "Notes must be text." });
+        }
+
+        const careArea = staff.careArea === "hus" ? "HUS" : "eKarjala";
+        const updated = await updateMedicalRecordNotes(
+            databases.medical,
+            partition,
+            recordId,
+            careArea,
+            body.Notes.trim(),
+            new Date(),
+        );
+
+        if (!updated) {
+            return res.status(409).json({ message: "Record was not updated." });
+        }
+
+        return res.json({ message: "Notes updated." });
+        } catch (error) {
+            console.error("Error updating medical record notes:", error);
+            return res.status(500).json({ message: "Internal server error." });
+        }
+    },
+);
+
+function parseReportTarget(
+    customerIdParam: unknown,
+    partition: unknown,
+    recordIdParam: unknown,
+    mongoId: unknown,
+    ) {
+    if (typeof customerIdParam !== "string" ||
+        typeof partition !== "string" ||
+        typeof recordIdParam !== "string" ||
+        typeof mongoId !== "string") {
+        return null;
+    }
+
+    const customerId = Number(customerIdParam);
+    const recordId = Number(recordIdParam);
+
+    if (!Number.isSafeInteger(customerId) ||
+        customerId < 1 ||
+        !Number.isSafeInteger(recordId) ||
+        recordId < 1 ||
+        !isMedicalRecordPartition(partition) ||
+        !Types.ObjectId.isValid(mongoId)) {
+        return null;
+    }
+
+    return { customerId, partition, recordId, mongoId };
+}
+
+staffRouter.get("/patients/:customerId/medicalHistory/:partition/:recordId/:mongoId/reports", async (req: CustomRequest, res: Response) => {
+        try {
+        const target = parseReportTarget(
+            req.params.customerId,
+            req.params.partition,
+            req.params.recordId,
+            req.params.mongoId,
+        );
+
+        if (!target) {
+            return res.status(400).json({ message: "Invalid record reference." });
+        }
+
+        const db = databases.medical.db;
+        if (databases.medical.readyState !== 1 || !db) {
+            return res.status(503).json({ message: "Medical database unavailable." });
+        }
+
+        const reports = await db.collection("medicalRecordReports")
+            .find({
+            customerId: target.customerId,
+            partition: target.partition,
+            recordId: target.recordId,
+            recordMongoId: target.mongoId,
+            })
+            .sort({ createdAt: -1 })
+            .toArray();
+
+        return res.json({
+            reports: reports.map((report) => ({
+            _id: String(report._id),
+            reason: report.reason,
+            reportedBy: report.reportedBy,
+            createdAt: report.createdAt,
+            })),
+        });
+        } catch (error) {
+        console.error("Error loading record reports:", error);
+        return res.status(500).json({ message: "Internal server error." });
+        }
+    },
+);
+
+staffRouter.post("/patients/:customerId/medicalHistory/:partition/:recordId/:mongoId/reports", async (req: CustomRequest, res: Response) => {
+  try {
+    const target = parseReportTarget(
+        req.params.customerId,
+        req.params.partition,
+        req.params.recordId,
+        req.params.mongoId,
+    );
+
+    if (!target) return;
+
+    const body = req.body as { reason?: unknown };
+    if (typeof body.reason !== "string" || !body.reason.trim()) {
+        return res.status(400).json({ message: "A reason is required." });
+    }
+  
+    const staff = await Staff.findById(req.user!.userId).select("fullName careArea");
+
+    if (!staff || (staff.careArea !== "hus" && staff.careArea !== "eKarjala")) {
+        return res.status(403).json({ message: "Staff care area is not configured." });
+    }
+
+    const db = databases.medical.db;
+    if (databases.medical.readyState !== 1 || !db) {
+        return res.status(503).json({ message: "Medical database unavailable." });
+    }
+
+    const staffCareArea = staff.careArea === "hus" ? "HUS" : "eKarjala";
+    const MedicalRecord = getMedicalRecordModel(databases.medical, target.partition);
+    const record = await MedicalRecord.findOne({
+        _id: new Types.ObjectId(target.mongoId),
+        customerId: target.customerId,
+        recordId: target.recordId,
+        careArea: { $ne: staffCareArea },
+    });
+    if (!record) return;
+
+    const report = {
+        customerId: target.customerId,
+        partition: target.partition,
+        recordId: target.recordId,
+        recordMongoId: target.mongoId,
+        reason: body.reason.trim(),
+        reportedBy: staff.fullName,
+        createdAt: new Date(),
+    };
+
+    const result = await db.collection("medicalRecordReports").insertOne(report);
+
+    return res.status(201).json({
+        report: {
+            _id: String(result.insertedId),
+            reason: report.reason,
+            reportedBy: report.reportedBy,
+            createdAt: report.createdAt,
+        },
+    });
+    } catch (error) {
+        console.error("Error submitting record report:", error);
         return res.status(500).json({ message: "Internal server error." });
     }
 });

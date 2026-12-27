@@ -791,3 +791,38 @@ small {
   list-style: none;
   padding: 0;
 }
+
+.service-request-form--notes {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.service-request-form--notes > label,
+.service-request-form--notes > p,
+.service-request-form--notes .record-edit-actions {
+  grid-column: 1 / -1;
+}
+
+.service-request-form--notes textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.service-request-form--report {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.service-request-form--report > label,
+.service-request-form--report > p,
+.service-request-form--report .record-edit-actions {
+  grid-column: 1 / -1;
+}
+
+.service-request-form--report textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.record-edit-actions {
+  display: flex;
+  gap: 12px;
+}

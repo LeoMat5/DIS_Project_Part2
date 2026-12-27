@@ -8,7 +8,7 @@ interface IStaff extends Document {
     accessRole: string
     speciality: string
     municipality: string
-    careArea: string
+    careArea: "hus" | "eKarjala"
     password: string
 }
 

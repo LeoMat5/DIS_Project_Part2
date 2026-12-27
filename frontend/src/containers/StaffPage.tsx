@@ -6,6 +6,7 @@ import ClinicianWorkspace from "../components/staff/ClinicianWorkspace";
 
 type StaffProfile = {
   fullName: string;
+  municipality: string;
   careArea: "hus" | "eKarjala";
 };
 
@@ -26,6 +27,8 @@ type MedicalRecord = {
   Details?: string;
   Notes?: string;
   UpdatedAt?: string;
+  RecordID: number;
+  Partition: string;
 };
 
 type Prescription = {
@@ -40,6 +43,7 @@ type Prescription = {
 export default function HospitalStaffContainer() {  
   const navigate = useNavigate()
   const [staffName, setStaffName] = useState("Staff");
+  const [staffMunicipality, setStaffMunicipality] = useState("");
   const [patients, setPatients] = useState<Patient[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -50,6 +54,7 @@ export default function HospitalStaffContainer() {
   const [careArea, setCareArea] = useState<"hus" | "eKarjala">("eKarjala");
   const [detailsLoading, setDetailsLoading] = useState(false);
   const [detailsError, setDetailsError] = useState<string | null>(null);
+  const [recordRefresh, setRecordRefresh] = useState(0);
 
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -78,6 +83,7 @@ export default function HospitalStaffContainer() {
         const patientsData: { patients: Patient[] } = await patientsResponse.json();
 
         setStaffName(profileData.staff.fullName);
+        setStaffMunicipality(profileData.staff.municipality);
         setCareArea(profileData.staff.careArea);
         setPatients(patientsData.patients);
       } catch (error) {
@@ -111,9 +117,7 @@ export default function HospitalStaffContainer() {
 
       try {
         const token = localStorage.getItem("token");
-        if (!token) {
-          throw new Error("You must sign in to view patient records.");
-        }
+        if (!token) return;
 
         const base = `/api/staff/patients/${patient.userID}`;
         const options = {
@@ -161,7 +165,7 @@ export default function HospitalStaffContainer() {
 
     loadPatientDetails();
     return () => controller.abort();
-  }, [selectedPatient?.userID]);
+  }, [selectedPatient?.userID, recordRefresh]);
 
   return (
     <ClinicianWorkspace
@@ -178,6 +182,8 @@ export default function HospitalStaffContainer() {
       detailsLoading={detailsLoading}
       detailsError={detailsError}
       logout={handleLogout}
+      staffMunicipality={staffMunicipality}
+      onRecordAdded={() => setRecordRefresh((value) => value + 1)}
     />
   )
 }
