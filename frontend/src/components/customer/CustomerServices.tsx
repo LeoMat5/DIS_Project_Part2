@@ -71,7 +71,8 @@ export default function CustomerServices({ careArea }: { careArea: CareArea }) {
         console.error("Failed to load customer services:", loadError);
         setError("Could not load services.");
       });
-  }, [careArea]);
+  }, [careArea]); // Data depends on the selected care area, which is why 
+  // this is often refetched when the care area is changed.
 
   // service request form
   // sends request to the backend

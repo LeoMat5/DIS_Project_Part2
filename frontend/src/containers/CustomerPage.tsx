@@ -60,9 +60,11 @@ export default function CustomerPageContainer() {
   };
 
   useEffect(() => {
+    // gets the login token from local storage and uses it to fetch customer data
     const token = localStorage.getItem("token");
     if (!token) return;
 
+    // Helper function to make authenticated requests
     const request = async <T,>(url: string): Promise<T> => {
       const response = await fetch(url, {
         headers: { Authorization: `Bearer ${token}` },
