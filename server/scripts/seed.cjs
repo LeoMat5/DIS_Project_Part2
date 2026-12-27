@@ -297,6 +297,33 @@ function buildSeedPlan(
 function printSummary(plan, partitions = buildMedicalPartitions(plan)) {
     console.table([
         { database: "loginDB", collection: "customers", eligible: plan.customers.length },
+        {
+            database: "medicalDB",
+            collection: "prescriptions",
+            eligible: plan.prescriptions.ekarjala.length + plan.prescriptions.hus.length,
+            HUS: plan.prescriptions.hus.length,
+            eKarjala: plan.prescriptions.ekarjala.length
+        },
+        {
+            database: "medicalDB",
+            collection: "husServiceHistory",
+            eligible: plan.serviceHistory.hus.length
+        },
+        {
+            database: "medicalDB",
+            collection: "eKarjalaServiceHistory",
+            eligible: plan.serviceHistory.ekarjala.length
+        },
+        {
+            database: "medicalDB",
+            collection: "husServiceRequests",
+            eligible: plan.serviceRequests.hus.length
+        },
+        {
+            database: "medicalDB",
+            collection: "eKarjalaServiceRequests",
+            eligible: plan.serviceRequests.ekarjala.length
+        },
         ...[...partitions.entries()].sort(([a], [b]) => a.localeCompare(b))
             .map(([collection, records]) => ({
                 database: "medicalDB",
@@ -488,18 +515,18 @@ async function main() {
     const customerFile = fs.existsSync(path.join(DATA_DIR, "customers.csv"))
         ? "customers.csv" : "customers(1).csv";
 
-    // Only customers and medical records are migrated to the new architecture here.
-    // Prescription, service history and service request mapping functions are retained
-    // for the later migration of those features. Do not write to the old regional DBs.
     const plan = buildSeedPlan(
         readCsv(customerFile),
         readCsv("eKarjalaMedicalRecords.csv"),
-        readCsv("husMedicalRecords.csv")
+        readCsv("husMedicalRecords.csv"),
+        readCsv("prescriptions.csv"),
+        readCsv("serviceHistory.csv"),
+        readCsv("serviceRequests.csv")
     );
     const partitions = buildMedicalPartitions(plan);
     printSummary(plan, partitions);
 
-    console.log("Scope: customers and medical records only. Prescriptions, service history and service requests are not seeded by this version.");
+    console.log("Scope: customers, medical records, prescriptions, service history and service requests.");
 
     if (process.argv.includes("--check")) {
         console.log("Check only: no database writes.");
@@ -517,6 +544,37 @@ async function main() {
                 password: await bcrypt.hash(customer.password, 12)
             }));
         });
+
+        await insertMissing(
+            medicalConnection,
+            "prescriptions",
+            "prescriptionId",
+            [...plan.prescriptions.ekarjala, ...plan.prescriptions.hus]
+        );
+        await insertMissing(
+            medicalConnection,
+            "husServiceHistory",
+            "ServiceID",
+            plan.serviceHistory.hus
+        );
+        await insertMissing(
+            medicalConnection,
+            "eKarjalaServiceHistory",
+            "ServiceID",
+            plan.serviceHistory.ekarjala
+        );
+        await insertMissing(
+            medicalConnection,
+            "husServiceRequests",
+            "RequestID",
+            plan.serviceRequests.hus
+        );
+        await insertMissing(
+            medicalConnection,
+            "eKarjalaServiceRequests",
+            "RequestID",
+            plan.serviceRequests.ekarjala
+        );
 
         await seedMedicalPartitions(medicalConnection, partitions);
     });
