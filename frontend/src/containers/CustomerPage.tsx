@@ -12,12 +12,15 @@ type CustomerProfile = {
 };
 
 type MedicalRecord = {
+  RecordID: number;
   Date: string;
   Record: string;
   RecordedBy: string;
   Municipality: string;
   Details?: string;
   details?: string;
+  Notes?: string;
+  UpdatedAt?: string;
 };
 
 type Prescription = {
@@ -27,9 +30,11 @@ type Prescription = {
   RecordedBy: string;
   Municipality: string;
   details?: string;
+  Notes?: string;
 };
 
 type CareArea = "hus" | "eKarjala";
+type Detail = [label: string, value: string];
 
 const formatDate = (date: string) => {
   const parsedDate = new Date(date);
@@ -45,6 +50,8 @@ export default function CustomerPageContainer() {
   const [customer, setCustomer] = useState<CustomerProfile | null>(null);
   const [medicalRecords, setMedicalRecords] = useState<string[][]>([]);
   const [prescriptions, setPrescriptions] = useState<string[][]>([]);
+  const [medicalRecordDetails, setMedicalRecordDetails] = useState<Detail[][]>([]);
+  const [prescriptionDetails, setPrescriptionDetails] = useState<Detail[][]>([]);
   const navigateHome = () => navigate("/home");
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -79,6 +86,17 @@ export default function CustomerPageContainer() {
             record.RecordedBy,
             record.Municipality,
             record.Details ?? "standard",
+            String(record.RecordID),
+          ]),
+        );
+        setMedicalRecordDetails(
+          medicalHistoryData.medicalHistory.map((record) => [
+            ["Details", record.Details ?? record.details ?? "—"],
+            ["Notes", record.Notes ?? "—"],
+            ["Updated at", record.UpdatedAt
+              ? formatDate(record.UpdatedAt)
+              : "—"],
+            ["Record ID", String(record.RecordID)],
           ]),
         );
         setPrescriptions(
@@ -89,6 +107,13 @@ export default function CustomerPageContainer() {
             prescription.Municipality,
             prescription.details ?? "standard",
             prescription.PrescriptionID,
+          ]),
+        );
+        setPrescriptionDetails(
+          prescriptionsData.prescriptions.map((prescription) => [
+            ["Details", prescription.details ?? "—"],
+            ["Notes", prescription.Notes ?? "—"],
+            ["Prescription ID", prescription.PrescriptionID],
           ]),
         );
       })
@@ -132,8 +157,18 @@ export default function CustomerPageContainer() {
               <span>{customer?.fullName}</span>
               <strong>{customer?.address}</strong>
             </section>
-            <DataSection title="Medical records" rows={medicalRecords} readOnly />
-            <DataSection title="Prescriptions" rows={prescriptions} readOnly />
+            <DataSection
+              title="Medical records"
+              rows={medicalRecords}
+              detailRows={medicalRecordDetails}
+              readOnly
+            />
+            <DataSection
+              title="Prescriptions"
+              rows={prescriptions}
+              detailRows={prescriptionDetails}
+              readOnly
+            />
           </>
         )}
       </div>

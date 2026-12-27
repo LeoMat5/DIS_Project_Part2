@@ -109,9 +109,35 @@ function mapPrescription(row, careArea, seedTime) {
     return {
         prescriptionId,
         ...data,
+        notes: row.Notes || "",
         createdAt: seedTime,
         updatedAt: seedTime
     };
+}
+
+async function seedPrescriptions(connection, documents) {
+    if (!documents.length) return;
+    const collection = connection.db.collection("prescriptions");
+    const operations = documents.map(document => {
+        const { notes, ...insert } = document;
+        return {
+            updateOne: {
+                filter: { prescriptionId: document.prescriptionId },
+                update: {
+                    $setOnInsert: insert,
+                    $set: { notes }
+                },
+                upsert: true
+            }
+        };
+    });
+
+    const result = await collection.bulkWrite(operations);
+    console.log(
+        connection.name + ".prescriptions: "
+        + result.upsertedCount + " inserted, "
+        + result.modifiedCount + " updated"
+    );
 }
 
 function mapServiceHistory(row, careArea, seedTime) {
@@ -545,10 +571,8 @@ async function main() {
             }));
         });
 
-        await insertMissing(
+        await seedPrescriptions(
             medicalConnection,
-            "prescriptions",
-            "prescriptionId",
             [...plan.prescriptions.ekarjala, ...plan.prescriptions.hus]
         );
         await insertMissing(

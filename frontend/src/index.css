@@ -512,6 +512,56 @@ td strong,
   font-family: "Inter:Medium", Arial, sans-serif;
   font-weight: 500;
 }
+.detail-row td {
+  height: auto;
+  padding: 0;
+  background: #f8fafc;
+}
+.record-detail-box {
+  margin: 16px 20px;
+  padding: 18px;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  background: white;
+}
+.record-detail-box h3 {
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+.record-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(180px, 1fr);
+  gap: 14px;
+  margin: 0;
+}
+.record-detail-grid > div {
+  min-width: 0;
+}
+.record-detail-grid dt {
+  color: #63738a;
+  font-size: 14px;
+}
+.record-detail-grid dd {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+}
+.record-detail-grid > .detail-notes {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  min-height: 180px;
+  padding: 16px;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+.record-detail-grid > .detail-notes dd {
+  font-size: 18px;
+  line-height: 1.55;
+}
+.record-detail-grid > .detail-small {
+  grid-column: 2;
+}
 .patient-content {
   gap: 22px;
 }
@@ -794,6 +844,14 @@ small {
     align-items: flex-start;
     flex-direction: column;
     gap: 10px;
+  }
+  .record-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .record-detail-grid > .detail-notes,
+  .record-detail-grid > .detail-small {
+    grid-column: 1;
+    grid-row: auto;
   }
 }
 

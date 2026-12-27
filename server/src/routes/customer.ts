@@ -62,7 +62,8 @@ customerRouter.get("/prescriptions", async (req: CustomRequest, res: Response) =
 				Medicine: prescription.medicine,
 				RecordedBy: prescription.recordedBy,
 				Municipality: prescription.municipality,
-				details: prescription.details
+				details: prescription.details,
+				Notes: prescription.notes
 			}))
 		})
 	} catch (error) {
