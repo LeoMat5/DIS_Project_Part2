@@ -50,7 +50,7 @@ export default function DataSection({
           </thead>
           <tbody>
             {rows.map(([date, record, doctor, municipality, type, id], index) => {
-              const rowKey = id ?? `${date}-${record}-${doctor}-${municipality}-${type}-${index}`;
+              const rowKey = `${id ?? "row"}-${index}`;
               const expanded = expandedRows.has(rowKey);
               const details = detailRows?.[index] ?? [];
               const detailsId = `details-${title}-${rowKey}`.replace(/\s+/g, "-");
