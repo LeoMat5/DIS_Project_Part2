@@ -1,6 +1,9 @@
+// This file contains the customer services page
+// Note that it does not contain sidebar and other general components
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 
+// care area selection
 type CareArea = "hus" | "eKarjala";
 
 type ServiceHistory = {
@@ -20,6 +23,7 @@ type ServiceRequest = {
   Details?: string;
 };
 
+// date formatting because the date are stores as ISO strings in the database
 const formatDate = (date: string) => {
   const parsedDate = new Date(date);
   return Number.isNaN(parsedDate.getTime())
@@ -36,6 +40,7 @@ export default function CustomerServices({ careArea }: { careArea: CareArea }) {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
+  // gets the login token from local storage and uses it to fetch customer data
   useEffect(() => {
     const token = localStorage.getItem("token");
     if (!token) return;
@@ -48,6 +53,7 @@ export default function CustomerServices({ careArea }: { careArea: CareArea }) {
       return response.json();
     };
 
+    // Fetches service history and serviceRequests
     Promise.all([
       request<{ serviceHistory: ServiceHistory[] }>(
         `/api/customer/serviceHistory?careArea=${careArea}`,
@@ -67,6 +73,9 @@ export default function CustomerServices({ careArea }: { careArea: CareArea }) {
       });
   }, [careArea]);
 
+  // service request form
+  // sends request to the backend
+  // This should show in the service request history table after submission
   const submitRequest = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const token = localStorage.getItem("token");
@@ -108,6 +117,8 @@ export default function CustomerServices({ careArea }: { careArea: CareArea }) {
     }
   };
 
+  // Renders almost all of the frontend customer components
+  // but note that some components are in other files such as side bar
   return (
     <>
       {error && <p className="service-error" role="alert">{error}</p>}

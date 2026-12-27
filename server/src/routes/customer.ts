@@ -1,16 +1,20 @@
+// This file has all the routes customers uses when it logs in
+
 import { CustomRequest } from "../middleware/validators/authenticate"
 import { Customer } from "../models/customer"
 import { getRegionalServiceHistoryModel } from "../models/serviceHistory"
 import { getRegionalServiceRequestModel } from "../models/serviceRequest"
 import { databases } from "../server"
-
 import { Response, Router } from "express"
 
 const customerRouter: Router = Router()
 
+// gets the general information of a loggend in customer
+// This should always return something if there are no problems wiht the login
 customerRouter.get("/", async (req: CustomRequest, res: Response) => {
 	try {
 		if (!req.user) {
+			// checks for the login token
 			return res.status(401).json({ message: "Token not found." })
 		}
 
@@ -28,6 +32,7 @@ customerRouter.get("/", async (req: CustomRequest, res: Response) => {
 	}
 })
 
+// gets all of the prescription data
 customerRouter.get("/prescriptions", async (req: CustomRequest, res: Response) => {
 	try {
 		if (!req.user) {
@@ -49,6 +54,8 @@ customerRouter.get("/prescriptions", async (req: CustomRequest, res: Response) =
 			return res.status(503).json({ message: "Care area database unavailable." })
 		}
 
+		// fetches data either from HUS or eKarjala depending on the selected healthcare area
+		// HUS is the default
 		const databaseCareArea = careArea === "hus" ? "HUS" : "eKarjala"
 		const prescriptions = await connection.db.collection("prescriptions").find({
 			customerId: customer.userID,
@@ -72,6 +79,7 @@ customerRouter.get("/prescriptions", async (req: CustomRequest, res: Response) =
 	}
 })
 
+// fetches customer medical history
 customerRouter.get("/medicalHistory", async (req: CustomRequest, res: Response) => {
     try {
         if (!req.user) {
@@ -99,10 +107,11 @@ customerRouter.get("/medicalHistory", async (req: CustomRequest, res: Response) 
                 message: "Medical database unavailable."
             })
         }
-
+		// fetches data either from HUS or eKarjala depending on the selected healthcare area
+		// HUS is the default
         const databaseCareArea = careArea === "hus" ? "HUS" : "eKarjala"
 
-        // Retrieve existing medical record partitions.
+        // Retrieve existing medical record partitions
         const partitions = await db.listCollections(
             {
                 name: /^medicalrecords_(adult|minor)_\d{4}_(0[1-9]|1[0-2])$/,
@@ -111,7 +120,7 @@ customerRouter.get("/medicalHistory", async (req: CustomRequest, res: Response) 
             { nameOnly: true }
         ).toArray()
 
-        // Retrieve the customer's records from all medical partitions.
+        // Retrieve the customer's records from all medical partitions
         const results = await Promise.all(
             partitions.map(partition =>
                 db.collection(partition.name).find({
@@ -121,7 +130,7 @@ customerRouter.get("/medicalHistory", async (req: CustomRequest, res: Response) 
             )
         )
 
-        // Combine records from all partitions.
+        // Combine records from all partitions
         const medicalHistory = results.flat()
 
         return res.json({
@@ -145,6 +154,7 @@ customerRouter.get("/medicalHistory", async (req: CustomRequest, res: Response) 
     }
 })
 
+// gets the customer service history
 customerRouter.get("/serviceHistory", async (req: CustomRequest, res: Response) => {
 	try {
 		if (!req.user) {
@@ -178,6 +188,7 @@ customerRouter.get("/serviceHistory", async (req: CustomRequest, res: Response) 
 	}
 })
 
+// fetches the customer service requests or "services"
 customerRouter.get("/serviceRequests", async (req: CustomRequest, res: Response) => {
 	try {
 		if (!req.user) {
@@ -211,6 +222,7 @@ customerRouter.get("/serviceRequests", async (req: CustomRequest, res: Response)
 	}
 })
 
+// creates a new service request and saves it to the database (see frontend form in the services page)
 customerRouter.post("/serviceRequests", async (req: CustomRequest, res: Response) => {
 	try {
 		if (!req.user) {

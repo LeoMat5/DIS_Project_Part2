@@ -1,5 +1,5 @@
-// import React from 'react'
-// OTTO
+// This page is the main customer container
+// 
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
@@ -32,10 +32,11 @@ type Prescription = {
   details?: string;
   Notes?: string;
 };
-
+// care area selection
 type CareArea = "hus" | "eKarjala";
 type Detail = [label: string, value: string];
 
+// date formatting because the date are stores as ISO strings in the database
 const formatDate = (date: string) => {
   const parsedDate = new Date(date);
   return Number.isNaN(parsedDate.getTime())
@@ -70,6 +71,9 @@ export default function CustomerPageContainer() {
       return response.json();
     };
 
+    // Loads the profile and the selected care areas healthcare records
+    // Note that this container does not load the service stuff
+    // only cutomer, medical records and prescriptions
     Promise.all([
       request<{ customer: CustomerProfile }>("/api/customer/"),
       request<{ medicalHistory: MedicalRecord[] }>(`/api/customer/medicalHistory?careArea=${careArea}`),
@@ -79,6 +83,8 @@ export default function CustomerPageContainer() {
     ])
       .then(([profileData, medicalHistoryData, prescriptionsData]) => {
         setCustomer(profileData.customer);
+
+        // Builds summary rows for the table
         setMedicalRecords(
           medicalHistoryData.medicalHistory.map((record) => [
             formatDate(record.Date),
@@ -89,6 +95,7 @@ export default function CustomerPageContainer() {
             String(record.RecordID),
           ]),
         );
+        // Keeps the full information for the expandable View section.
         setMedicalRecordDetails(
           medicalHistoryData.medicalHistory.map((record) => [
             ["Details", record.Details ?? record.details ?? "—"],
@@ -99,6 +106,7 @@ export default function CustomerPageContainer() {
             ["Record ID", String(record.RecordID)],
           ]),
         );
+        // Builds prescription summary and detail rows.
         setPrescriptions(
           prescriptionsData.prescriptions.map((prescription) => [
             formatDate(prescription.Date),
@@ -122,6 +130,7 @@ export default function CustomerPageContainer() {
       });
   }, [careArea]);
 
+  // renders the main customer page and iincluding sidebar and services page 
   return (
     <main className="workspace">
       <Sidebar
