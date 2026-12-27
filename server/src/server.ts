@@ -65,12 +65,14 @@ app.use("/api/admin",
     adminRouter
 )
 
+// Restricts customer routes to authenticated users with the customer role.
 app.use("/api/customer",
     authenticate_token,
     authorize_role("customer"),
     customerRouter
 )
 
+// Restricts medical staff routes to authenticated users with the staff role.
 app.use("/api/staff",
     authenticate_token,
     authorize_role("staff"),

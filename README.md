@@ -120,6 +120,47 @@ npm run dev
 
 This starts the MongoDB instances, backend, and Vite frontend concurrently. Do not also run `npm run db:start` when using this command. Vite prints the frontend URL in the terminal. Press `Ctrl+C` to stop all processes.
 
+## Backend potentially crashing
+If the backend crashes during the run, it might be because the running PC can't manage the almost ten different databases within the same terminal. For example, laptops might have a problem with this. To get more stable backend, run each individually (see scripts in root level package.json) or few per terminal.
+
+## Databases
+The system consists of two logical databases:
+- loginDB – Stores user accounts and authentication-related information.
+- medicalDB – Stores distributed medical records and is accessed through a MongoDB router (mongos).
+
+## Replication
+
+Medical data is distributed between two regional MongoDB replica sets:
+1. husRS – HUS healthcare region.
+2. ekarjalaRS – Etelä-Karjala healthcare region.
+
+Each replica set consists of three MongoDB instances. One member acts as the primary, while the remaining members asynchronously replicate data as secondaries using MongoDB's operation log (oplog).
+
+If the primary becomes unavailable, an eligible secondary can be elected as the new primary, provided that a voting majority remains available.
+
+## Sharding
+
+The system implements native MongoDB zone-based sharding to distribute medical records between healthcare regions.
+
+Medical record partitions use a compound shard key consisting of careArea and recordId.
+MongoDB zones associate healthcare regions with their corresponding shards:
+HUS records are assigned to husRS.
+Etelä-Karjala records are assigned to ekarjalaRS.
+
+The backend accesses medical data through mongos, which routes database operations to the relevant shards.
+
+## Partitioning
+
+Medical records are partitioned at the collection level according to two criteria:
+Age group: Minor or adult, determined by the patient's age at the record date.
+Month: Determined by the date of the medical record.
+
+The following collection naming conventions are used:
+medicalrecords_adult_YYYY_MM
+medicalrecords_minor_YYYY_MM
+
+Each medical record partition is independently sharded according to the healthcare region.
+
 ## Newest and valid credentials
 Can be found from either data file (server) or from server/middleware/utility/dummyCredentials.ts
 
